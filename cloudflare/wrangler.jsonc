@@ -1,0 +1,12 @@
+{
+  "name": "viktordedek-web",
+  "account_id": "d857b07112b191b0603352a339e797ee",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "not_found_handling": "404-page", "html_handling": "none", "binding": "ASSETS" },
+  "routes": [
+    { "pattern": "viktordedek.com", "custom_domain": true },
+    { "pattern": "www.viktordedek.com", "custom_domain": true }
+  ],
+  "workers_dev": false
+}
