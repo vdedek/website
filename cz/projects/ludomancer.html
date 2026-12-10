@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Ludomancer - Viktor Dedek</title>
+  <meta name="description" content="Výstava se odehrála v gotickém sklepení Gočárovy galerie v Pardubicích, v jehož zadní části se skrýval opuštěný bar z devadesátých let. Ten se běžně používá ...">
+  <meta name="author" content="Viktor Dedek">
+  <meta name="keywords" content="installation, object, audio, AI, gaming, literature, narrative, player, Viktor Dedek, contemporary art, artistic research">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ludomancer - Viktor Dedek">
+  <meta property="og:description" content="Výstava se odehrála v gotickém sklepení Gočárovy galerie v Pardubicích, v jehož zadní části se skrýval opuštěný bar z devadesátých let. Ten se běžně používá ...">
+  <meta property="og:image" content="https://viktordedek.com/assets/images/Ludomancer/full/ludomancer-1-full.jpg">
+  <meta property="og:url" content="https://viktordedek.com/cz/projects/ludomancer.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ludomancer - Viktor Dedek">
+  <meta name="twitter:description" content="Výstava se odehrála v gotickém sklepení Gočárovy galerie v Pardubicích, v jehož zadní části se skrýval opuštěný bar z devadesátých let. Ten se běžně používá ...">
+  <meta name="twitter:image" content="https://viktordedek.com/assets/images/Ludomancer/full/ludomancer-1-full.jpg">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://viktordedek.com/cz/projects/ludomancer.html">
+  <!-- i18n:alternate -->
+  <link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/ludomancer.html">
+  <link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/ludomancer.html">
+  <link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/ludomancer.html">
+  <!-- /i18n:alternate -->
+  
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T3FQJZGC5M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T3FQJZGC5M');
+  </script>
+  
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "VisualArtwork",
+  "name": "Ludomancer",
+  "creator": {
+    "@type": "Person",
+    "name": "Viktor Dedek",
+    "url": "https://viktordedek.com"
+  },
+  "dateCreated": "2023",
+  "artMedium": "installation, audio",
+  "url": "https://viktordedek.com/cz/projects/ludomancer.html",
+  "image": "https://viktordedek.com/assets/images/Ludomancer/full/ludomancer-1-full.jpg",
+  "description": "pískovcové objekty, rádiový vysílač, rádiový přijímač, fotografie generované AI, třicetiminutová audio nahrávka",
+  "material": "pískovec, elektronika, AI, zvuk",
+  "workPresented": [
+    {
+      "@type": "ExhibitionEvent",
+      "name": "Září–listopad 2023: Samostatná výstava, Gočárova galerie (Dům U Jonáše), Pardubice",
+      "location": {
+        "@type": "Place",
+        "name": "Gočárova galerie, Dům U Jonáše",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Pardubice",
+          "addressCountry": "Česká republika"
+        }
+      },
+      "startDate": "Sep 20th, 2023",
+      "endDate": "Nov 26th, 2023"
+    },
+    {
+      "@type": "ExhibitionEvent",
+      "name": "Červenec–září 2024: Skupinová výstava „I'm Sorry You Feel That Way“, G99 / Dům umění města Brna",
+      "location": {
+        "@type": "Place",
+        "name": "G99 / Dům pánů z Kunštátu",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Brno",
+          "addressCountry": "Česká republika"
+        }
+      },
+      "startDate": "Jul 10th, 2024",
+      "endDate": "Sep 22nd, 2024"
+    }
+  ]
+}
+  </script>
+  
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="work-page project-page">
+  <!-- Rain Container -->
+  <div class="rain-container" id="rainContainer"></div>
+
+  <!-- Gallery Modal -->
+  <div id="galleryModal" class="gallery-modal">
+    <span class="gallery-close">&times;</span>
+    <button class="gallery-nav gallery-prev">&#10094;</button>
+    <button class="gallery-nav gallery-next">&#10095;</button>
+    <div class="gallery-modal-content">
+      <img id="galleryImage" src="" alt="">
+    </div>
+    <div class="gallery-counter">
+      <span id="galleryCounter">1 / 12</span>
+    </div>
+  </div>
+
+  <nav class="nav-area">
+    <table class="nav-table" cellspacing="1" cellpadding="0">
+      <tr>
+        <td class="nav-cell">
+          <a href="../work.html" class="nav-link">
+            <img src="../../assets/gif_intro/Lightningfast1.gif" alt="Work" class="nav-gif">
+          </a>
+        </td>
+        <td class="nav-cell">
+          <a href="../progress.html" class="nav-link">
+            <img src="../../assets/gif_intro/rollingpin_rolling_lg_clr.gif" alt="Progress" class="nav-gif">
+          </a>
+        </td>
+        <td class="nav-cell">
+          <a href="../about.html" class="nav-link">
+            <img src="../../assets/gif_intro/anm_torch.gif" alt="About" class="nav-gif">
+          </a>
+        </td>
+        <!-- i18n:switch -->
+        <td class="nav-cell lang-cell">
+          <a href="../../en/projects/ludomancer.html" class="nav-link lang-link" hreflang="en" lang="en" title="English version">EN</a>
+        </td>
+        <!-- /i18n:switch -->
+      </tr>
+    </table>
+    
+    <div class="filter-table-wrapper">
+      <div class="scroll-left"></div>
+      <div class="scroll-right"></div>
+      <table class="filter-table" cellspacing="1" cellpadding="0">
+        <tr>
+          <td class="filter-cell">Hidden</td>
+        </tr>
+      </table>
+    </div>
+  </nav>
+
+  <table class="projects-table" cellspacing="1" cellpadding="0">
+    <!-- Project Title -->
+    <tr>
+      <td class="content-cell">
+        <h1 class="project-title">▓ Ludomancer</h1>
+      </td>
+    </tr>
+    <!-- Hero Image -->
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <div class="hero-image" style="margin: 0; padding: 0;" onclick="openGallery(0)">
+          <img src="../../assets/images/Ludomancer/full/ludomancer-1-full.jpg" alt="Ludomancer úvodní fotografie" title="Skupinová výstava „I'm Sorry You Feel That Way“, G99 / Dům umění města Brna" style="width: 100%; height: auto; display: block;">
+        </div>
+      </td>
+    </tr>
+    <!-- Project Info -->
+    
+    <tr>
+      <td class="content-cell">
+        <div class="metadata-chips-container">
+          <span class="metadata-chip">Typ: Instalace, audio</span> <span class="metadata-chip">Rok: 2023</span> <span class="metadata-chip">Materiály: pískovec, elektronika, AI, zvuk</span> <span class="metadata-chip">Délka: 30min</span> <a href="https://soundcloud.com/viktor-dedek-106155248/ludomancer-radio-version/s-RvWXt6LwQt0?si=fbbcf1b3f8d4487c97fa9c135abed98a&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" target="_blank" class="metadata-chip metadata-chip-link"><span class="emoji-icon">🔊</span> Poslechnout si (CZ) ↗</a>
+        </div>
+      </td>
+    </tr>
+
+
+        <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Historie výstav</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="https://gocarovagalerie.cz/cs/vystavy/rabbit-hole-viktor-dedek-ludomancer" target="_blank" class="metadata-chip metadata-chip-link" style="display: block; text-align: left; padding: 12px 16px; margin: 8px 0;">
+          Září–listopad 2023: Samostatná výstava, Gočárova galerie (Dům U Jonáše), Pardubice<br>Gočárova galerie, Dům U Jonáše, Pardubice, Česká republika ↗
+        </a>
+        <a href="https://www.dum-umeni.cz/i-m-sorry-you-feel-that-way/t9654" target="_blank" class="metadata-chip metadata-chip-link" style="display: block; text-align: left; padding: 12px 16px; margin: 8px 0;">
+          Červenec–září 2024: Skupinová výstava „I'm Sorry You Feel That Way“, G99 / Dům umění města Brna<br>G99 / Dům pánů z Kunštátu, Brno, Česká republika ↗
+        </a>
+      </td>
+    </tr>
+
+    <!-- Kurátorský text Petry Filipové -->
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Kurátorský text Petry Filipové</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell spacer-after">
+        <div class="quote"><em>Ludomancer, titulní postava a ohnisko instalace Viktora Dedka, nás jakoby uvádí do světa minulých i budoucích mýtů, zároveň však zůstává vědomě uvězněn v banalitě dneška. První část tohoto neologismu odkazuje k prostředí her a hráčů (latinské ludus znamená hra), druhá ke středověkým nekromantům a nigromantům, černým kněžím, kteří zaklínali živé i mrtvé. Jako celek ale vyvolává i slavný kyberpunkový opus Williama Gibsona Neuromancer. A právě v tomto významovém rozpětí krouží nevyřčené příběhy Dedkovy instalace. Archaicko-futuristická kamenná křesla, opuštěný bar, rádiový přijímač, z něhož zaznívají reflexivní myšlenky ludomancera, ale i citace z Korektury Thomase Bernharda a z Gibsonova Neuromancera.</em></div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">Výstava se odehrála v gotickém sklepení Gočárovy galerie v Pardubicích, v jehož zadní části se skrýval opuštěný bar z devadesátých let. Ten se běžně používá jako sklad, pro výstavu se ale zpřístupnil. Vznikl tak prostor s několika časovými vrstvami, který se stal dějištěm site-specific výstavy.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">V první místnosti narazil divák na otočné křeslo z masivních, hrubě otesaných pískovcových balvanů. V propojovací chodbě stál rádiový vysílač v podobě několika plošných spojů zasazených do tesaných kamenných krabic. V poslední místnosti, v onom opuštěném baru, hrál rádiový přijímač třicetiminutovou zvukovou práci. Mezi prázdnými sklenicemi na policích a v nápojovém lístku byly nenápadně rozmístěné tisky fotografií lesních mýtin, vygenerovaných umělou inteligencí.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">Zvuková práce je vyprávění ve stylu audioknihy, proložené mezihrami ze samplů kamenné klávesnice. Silně se inspiruje románem Thomase Bernharda Korektura a na mnoha místech z něj cituje. Vyprávění se točí kolem hraní, jeho možných liminálních podob, jeho psychologie a psychologie vztahu mezi herními postavami a samotnými hráči, kolem útěku, samoty, odcizení, vztahu hraní k noci, nevytváření paměti, pokusu hraní porozumět, pokusu přestat – přestat se vším… Na rozdíl od románu tu není jasné, co se s hlavní postavou stalo.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="quote">„Ludomancer žije, řekli bychom, že přežívá jako idea. Ale je mnohem víc než to. Ludomancer si půjčuje hráče stejně, jako si hráči půjčují herní postavy. Odfiltruje všechny zbytky identity a pak klouže po hladké šedé ploše jejich vědomí. Jako vodoměrka, která klouže po hladině stojaté tůně.“</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="quote">„Všechno, co jsem popsal, je jinak. Nevím, co jsem vytvořil nebo zničil, a nevím, co jsem ztratil. Všechno je vždycky jinak, postava je vždycky jiná. Dokud hrajeme, můžeme ještě existovat v nejvyšším napětí. Konec hry není žádný proces.“</div>
+      </td>
+    </tr>
+
+    
+    <!-- Documentation Gallery -->
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Dokumentace</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="image-caption">Skupinová výstava „I'm Sorry You Feel That Way“, G99 / Dům umění města Brna ⤵</div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Ludomancer/full/ludomancer-2-full.jpg" alt="Ludomancer fotografie 1" title="Skupinová výstava „I'm Sorry You Feel That Way“, G99 / Dům umění města Brna" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(1)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Ludomancer/full/ludomancer-3-full.jpg" alt="Ludomancer fotografie 2" title="Skupinová výstava „I'm Sorry You Feel That Way“, G99 / Dům umění města Brna" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(2)">
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="image-caption">Samostatná výstava, Gočárova galerie (Dům U Jonáše), Pardubice ⤵</div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Ludomancer/full/ludomancer-4-full.jpg" alt="Ludomancer fotografie 3" title="Plakát samostatné výstavy v Gočárově galerii vygenerovaný AI" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(3)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Ludomancer/full/ludomancer-5-full.jpg" alt="Ludomancer fotografie 4" title="Samostatná výstava, Gočárova galerie (Dům U Jonáše), Pardubice" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(4)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Ludomancer/full/ludomancer-6-full.jpg" alt="Ludomancer fotografie 5" title="Samostatná výstava, Gočárova galerie (Dům U Jonáše), Pardubice" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(5)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Ludomancer/full/ludomancer-7-full.jpg" alt="Ludomancer fotografie 6" title="Samostatná výstava, Gočárova galerie (Dům U Jonáše), Pardubice" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(6)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Ludomancer/full/ludomancer-8-full.jpg" alt="Ludomancer fotografie 7" title="Rádiový vysílač. Samostatná výstava, Gočárova galerie (Dům U Jonáše), Pardubice" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(7)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Ludomancer/full/ludomancer-9-full.jpg" alt="Ludomancer fotografie 8" title="Rádiový vysílač. Samostatná výstava, Gočárova galerie (Dům U Jonáše), Pardubice" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(8)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Ludomancer/full/ludomancer-10-full.jpg" alt="Ludomancer fotografie 9" title="Zpřístupněný opuštěný bar z devadesátých let na konci galerijního sklepa. Samostatná výstava, Gočárova galerie (Dům U Jonáše), Pardubice" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(9)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Ludomancer/full/ludomancer-11-full.jpg" alt="Ludomancer fotografie 10" title="Detail rozmístěných AI fotografií lesních světel. Samostatná výstava, Gočárova galerie (Dům U Jonáše), Pardubice" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(10)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Ludomancer/full/ludomancer-12-full.jpg" alt="Ludomancer fotografie 11" title="Detail rozmístěných AI fotografií lesních světel. Samostatná výstava, Gočárova galerie (Dům U Jonáše), Pardubice" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(11)">
+      </td>
+    </tr>
+
+  
+  <!-- Related Projects Table (Auto-generated) -->
+  <table class="projects-table" cellspacing="1" cellpadding="0">
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Související projekty</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="ve-stinech-hlavni-postavy.html" class="related-project">
+          <span class="project-title">Ve stínech hlavní postavy</span>
+          <span class="project-year">2024-2025</span>
+        </a>
+        <div class="similarity-tags">#installation, #audio, #narrative</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="misto-rodiny.html" class="related-project">
+          <span class="project-title">Místo rodiny</span>
+          <span class="project-year">2019</span>
+        </a>
+        <div class="similarity-tags">#installation, #audio, #gaming</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="menavec.html" class="related-project">
+          <span class="project-title">Měňavec</span>
+          <span class="project-year">2024</span>
+        </a>
+        <div class="similarity-tags">#installation, #audio, #gaming</div>
+      </td>
+    </tr>
+  </table>
+
+
+  <script src="../../assets/js/work.js"></script>
+  <script>
+    // Gallery functionality
+    const galleryImages = [
+      "../../assets/images/Ludomancer/full/ludomancer-1-full.jpg",
+      "../../assets/images/Ludomancer/full/ludomancer-2-full.jpg",
+      "../../assets/images/Ludomancer/full/ludomancer-3-full.jpg",
+      "../../assets/images/Ludomancer/full/ludomancer-4-full.jpg",
+      "../../assets/images/Ludomancer/full/ludomancer-5-full.jpg",
+      "../../assets/images/Ludomancer/full/ludomancer-6-full.jpg",
+      "../../assets/images/Ludomancer/full/ludomancer-7-full.jpg",
+      "../../assets/images/Ludomancer/full/ludomancer-8-full.jpg",
+      "../../assets/images/Ludomancer/full/ludomancer-9-full.jpg",
+      "../../assets/images/Ludomancer/full/ludomancer-10-full.jpg",
+      "../../assets/images/Ludomancer/full/ludomancer-11-full.jpg",
+      "../../assets/images/Ludomancer/full/ludomancer-12-full.jpg"
+    ];
+    
+    let currentImageIndex = 0;
+    const modal = document.getElementById('galleryModal');
+    const modalImg = document.getElementById('galleryImage');
+    const counter = document.getElementById('galleryCounter');
+    
+    function openGallery(index) {
+      currentImageIndex = index;
+      modal.style.display = 'flex';
+      updateGalleryImage();
+    }
+    
+    function updateGalleryImage() {
+      modalImg.src = galleryImages[currentImageIndex];
+      counter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
+    }
+    
+    document.querySelector('.gallery-close').onclick = function() {
+      modal.style.display = 'none';
+    }
+    
+    document.querySelector('.gallery-prev').onclick = function() {
+      currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+      updateGalleryImage();
+    }
+    
+    document.querySelector('.gallery-next').onclick = function() {
+      currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+      updateGalleryImage();
+    }
+    
+    modal.onclick = function(event) {
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    }
+    
+    // Touch/Swipe support for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    modal.addEventListener('touchstart', function(event) {
+      touchStartX = event.changedTouches[0].screenX;
+    }, false);
+    
+    modal.addEventListener('touchend', function(event) {
+      touchEndX = event.changedTouches[0].screenX;
+      handleSwipe();
+    }, false);
+    
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      const diff = touchStartX - touchEndX;
+      
+      if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0) {
+          // Swipe left - next image
+          currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+          updateGalleryImage();
+        } else {
+          // Swipe right - previous image
+          currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+          updateGalleryImage();
+        }
+      }
+    }
+  </script>
+</body>
+</html>
+

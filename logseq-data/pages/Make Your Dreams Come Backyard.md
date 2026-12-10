@@ -8,7 +8,7 @@ author:: Viktor Dedek
 collaboration:: Dan (childhood friend), brother, mother
 materials:: Scaffolding, lacquered kappa boards, strings from PET bottles, solid wood, old floor boards, ladder
 description:: 1:1 model of childhood backyard, practical part of master's thesis exploring narrow-audience contemporary art
-pdf:: Master's Thesis (CZ) | https://www.viktordedek.com/assets/dedek_diplomova_prace.pdf
+pdf:: Master's Thesis (CZ) | ../../assets/pdf/dedek_diplomova_prace.pdf
 press:: https://artalk.info/news/diplomove-a-bakalarske-prace-studentu-katedry-volneho-umeni-na-umprum-v-praze
 tag:: #installation #speculative #text #voice #childhood #theory #memory #gaming
 featured:: no

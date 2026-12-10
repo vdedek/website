@@ -26,8 +26,12 @@ V markdown souboru překládej:
 - ✅ **Titulky obrázků** (pokud mají textový popis)
 
 **NEPŘEKLÁDEJ:**
-- ❌ Metadata (type::, year::, materials::, atd.) - zůstávají anglicky
-- ❌ Názvy sekcí (`#### Documentation`, `#### Credits`) - překládají se automaticky
+- ❌ Klíče metadat a hodnoty `type::`, `tag::`, `exhibition-context::`, `series::`, `featured::` – zůstávají anglicky (typ se přeloží přes `translations.json`)
+- ❌ Data `start::` / `end::` – zůstávají v anglickém formátu Logsequ
+- ❌ Řádek `#### Documentation` – galerie má vlastní přeložený nadpis
+- ❌ Pořadí obrázků – musí být stejné jako v anglické verzi (obrázky se sdílí podle pořadí)
+
+**Ostatní nadpisy sekcí piš rovnou česky** (`#### O projektu`, `#### Kurátorský text …`) – build je vypíše tak, jak jsou.
 - ❌ Labely ("Type:", "Year:", "Listen to audio") - překládají se automaticky
 
 ### 3. Použij české názvy a přelož metadata přímo v souboru
@@ -196,6 +200,20 @@ python build_smart.py "Changeling___CZ"
 ```bash
 python build_smart.py --build-work
 ```
+
+### Propojení jazykových verzí
+```bash
+python build_smart.py --i18n
+```
+Spouští se samo po každém buildu projektu i po `--build-work`, ručně jen po úpravě `cz/about.html` nebo `cz/progress.html`. Udělá:
+- `cz/work.html` z `en/work.html` (stejné projekty a pořadí, české názvy, typy a odkazy; texty filtrů v `translations.json` → `site`),
+- přepínač CZ/EN v navigaci každé stránky – vede na protějšek, ne na úvod,
+- `hreflang` odkazy v hlavičce,
+- na CZ projektech stejný typ a stejné (kurátorsky vybrané) související projekty jako v EN, s odkazy na české stránky,
+- odebere související projekty, které vedou na nepublikovanou stránku,
+- `sitemap.xml` včetně CZ stránek a `xhtml:link` alternates.
+
+Všechny zásahy jsou mezi značkami `<!-- i18n:… -->`, takže opakované spuštění nic nezdvojí. `cz/about.html` a `cz/progress.html` jsou ruční překlady – při změně EN verze je potřeba upravit i je.
 
 ---
 

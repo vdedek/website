@@ -25,7 +25,9 @@
         "close": "Close",
         "previous": "Previous",
         "next": "Next",
-        "of": "of"
+        "of": "of",
+        "image_view": "view",
+        "hero_image": "hero image"
       },
       
       "metadata": {
@@ -34,6 +36,26 @@
         "description_suffix": "by Viktor Dedek"
       },
       
+      "site": {
+        "work_title": "Work - Viktor Dedek",
+        "work_description": "Selected works and exhibitions by Viktor Dedek - artist exploring computer games, identity, and immersive installations through audio, performance, and digital media.",
+        "work_short_description": "Selected works and exhibitions by Viktor Dedek - artist exploring computer games, identity, and immersive installations.",
+        "work_ld_description": "Selected works and exhibitions by Viktor Dedek",
+        "nav_work": "Work",
+        "nav_progress": "Progress",
+        "nav_about": "About",
+        "filter_selected": "Selected Works",
+        "filter_solo": "Solo",
+        "filter_group": "Group",
+        "filter_collaboration": "Collaboration",
+        "filter_performance": "Performance",
+        "filter_writing": "Writing",
+        "filter_audio": "Audio",
+        "filter_saga": "Euromedieval Saga",
+        "switch_label": "EN",
+        "switch_title": "English version"
+      },
+
       "project_types": {
         "solo_exhibition": "Solo Exhibition",
         "group_exhibition": "Group Exhibition",
@@ -74,7 +96,9 @@
         "close": "Zavřít",
         "previous": "Předchozí",
         "next": "Další",
-        "of": "z"
+        "of": "z",
+        "image_view": "fotografie",
+        "hero_image": "úvodní fotografie"
       },
       
       "metadata": {
@@ -83,6 +107,26 @@
         "description_suffix": "od Viktora Dedka"
       },
       
+      "site": {
+        "work_title": "Práce - Viktor Dedek",
+        "work_description": "Vybrané práce a výstavy Viktora Dedka – umělce, který skrze zvuk, performance a digitální média zkoumá počítačové hry, identitu a imerzivní instalace.",
+        "work_short_description": "Vybrané práce a výstavy Viktora Dedka – umělce, který zkoumá počítačové hry, identitu a imerzivní instalace.",
+        "work_ld_description": "Vybrané práce a výstavy Viktora Dedka",
+        "nav_work": "Práce",
+        "nav_progress": "Rozpracované",
+        "nav_about": "O mně",
+        "filter_selected": "Vybrané práce",
+        "filter_solo": "Samostatné",
+        "filter_group": "Skupinové",
+        "filter_collaboration": "Spolupráce",
+        "filter_performance": "Performance",
+        "filter_writing": "Texty",
+        "filter_audio": "Audio",
+        "filter_saga": "Eurostředověká sága",
+        "switch_label": "CZ",
+        "switch_title": "Česká verze"
+      },
+
       "project_types": {
         "solo_exhibition": "samostatná výstava",
         "group_exhibition": "skupinová výstava",
@@ -97,7 +141,13 @@
         "lecture": "přednáška",
         "workshop": "workshop",
         "publication": "publikace",
-        "intervention": "intervence"
+        "intervention": "intervence",
+        "research": "výzkum",
+        "participatory_event": "participativní událost",
+        "text": "text",
+        "collaboration": "spolupráce",
+        "solo_&_group_exhibition": "samostatná i skupinová výstava",
+        "project": "projekt"
       }
     }
   }

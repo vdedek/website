@@ -6,6 +6,7 @@ Uses ludomancer.html as template and fills it with data from markdown files
 + Taxonomy system for project tagging and related projects
 """
 
+import os
 import re
 import sys
 import shutil
@@ -128,11 +129,13 @@ def translate_project_type(type_string: str, language: str, translations: Dict) 
     translated_parts = []
     
     for type_part in types:
-        # Try to get translation
-        translated = translate(type_part, language, translations, category='project_types')
+        # Try to get translation (keys use underscores: 'group exhibition' -> 'group_exhibition')
+        key = re.sub(r'\s+', '_', type_part)
+        translated = translate(key, language, translations, category='project_types')
         translated_parts.append(translated)
     
-    return ', '.join(translated_parts)
+    result = ', '.join(translated_parts)
+    return result[:1].upper() + result[1:]
 
 # ============================================================================
 # TAXONOMY SYSTEM FUNCTIONS
@@ -731,6 +734,30 @@ def slugify(text):
     slug = re.sub(r'^-+|-+$', '', slug)
     return slug
 
+def find_generated_image_versions(project_images_dir, project_slug_en, idx):
+    """Find already generated responsive versions of image number idx.
+
+    Returns a dict like copy_images_to_project_folder produces, or None.
+    Paths are relative to a page in <lang>/projects/.
+    """
+    folder = project_images_dir.name
+    base = f"{project_slug_en}-{idx}"
+    found = {}
+    for size in ('thumbnail', 'medium', 'full'):
+        matches = sorted((project_images_dir / size).glob(f"{base}-{size}.*"))
+        if matches:
+            found[size] = f"../../assets/images/{folder}/{size}/{matches[0].name}"
+    if 'medium' in found or 'full' in found:
+        found.setdefault('medium', found.get('full'))
+        found.setdefault('full', found.get('medium'))
+        return found
+    # GIFs are copied without responsive versions: <slug>-<idx>.gif
+    gifs = sorted(project_images_dir.glob(f"{base}.*"))
+    if gifs:
+        rel = f"../../assets/images/{folder}/{gifs[0].name}"
+        return {'medium': rel, 'full': rel, 'thumbnail': rel}
+    return None
+
 def copy_images_to_project_folder(images, project_slug_en):
     """
     Process images from logseq-data/assets to assets/images/ProjectName/
@@ -753,6 +780,14 @@ def copy_images_to_project_folder(images, project_slug_en):
     for idx, img_filename in enumerate(images, start=1):
         source = LOGSEQ_ASSETS / img_filename
         if not source.exists():
+            # Originals in logseq-data/assets are not in git. Reuse the responsive
+            # versions generated earlier (same project, same image order), so a page
+            # can be rebuilt (e.g. its Czech version) without the originals.
+            existing = find_generated_image_versions(project_images_dir, project_slug_en, idx)
+            if existing:
+                processed_images.append(existing)
+                print(f"    Reused generated versions: {project_slug_en}-{idx}")
+                continue
             print(f"    Warning: Image not found: {source}")
             # Fallback - return simple path
             processed_images.append({
@@ -832,13 +867,15 @@ def generate_meta_description(metadata, sections, max_length=160):
     # Last fallback: type and year
     return f"{metadata.get('type', 'Artwork')} by Viktor Dedek ({metadata.get('year', 'TBD')})"
 
-def generate_structured_data(metadata, sections, project_slug, image_paths):
+def generate_structured_data(metadata, sections, project_slug, image_paths, language='en'):
     """
     Generate JSON-LD structured data for artwork and exhibitions.
     Returns JSON string ready for insertion into <script type="application/ld+json">
     """
     project_name = metadata.get('name-en', project_slug)
-    project_url = f"https://viktordedek.com/en/projects/{project_slug}.html"
+    if language == 'cz' and metadata.get('name-cz'):
+        project_name = metadata['name-cz']
+    project_url = f"https://viktordedek.com/{language}/projects/{project_slug}.html"
     
     # Base artwork data
     artwork_data = {
@@ -930,8 +967,10 @@ def generate_project_from_template(md_file, template_content, project_slug, lang
     if 'year' not in metadata:
         return None, None
     
-    # Get project info
+    # Get project info (Czech pages use the Czech name when there is one)
     project_name = metadata.get('name-en', md_file.stem)
+    if language == 'cz' and metadata.get('name-cz'):
+        project_name = metadata['name-cz']
     project_type = metadata.get('type', 'exhibition')
     
     # Always use English name for image folder (to avoid duplication between language versions)
@@ -1291,7 +1330,7 @@ def generate_project_from_template(md_file, template_content, project_slug, lang
                 
                 gallery_html += f'''    <tr class="project-cell visible">
       <td style="padding: 0 1px 1px 0;">
-        <img src="{img_path_full}" alt="{project_name} view {idx}"{title_attr} style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery({idx})">
+        <img src="{img_path_full}" alt="{project_name} {t("image_view")} {idx}"{title_attr} style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery({idx})">
 '''
                 
                 # Add caption/link if exists (always with arrow ↪)
@@ -1431,7 +1470,7 @@ def generate_project_from_template(md_file, template_content, project_slug, lang
     project_url = f"https://viktordedek.com/{lang_folder}/projects/{project_slug}.html"
     
     # Generate structured data (JSON-LD)
-    structured_data = generate_structured_data(metadata, sections, project_slug, image_paths)
+    structured_data = generate_structured_data(metadata, sections, project_slug, image_paths, language=language)
     
     # Replace SEO placeholders in template
     html = html.replace('PROJECT_DESCRIPTION', meta_description)
@@ -1480,7 +1519,7 @@ def generate_project_from_template(md_file, template_content, project_slug, lang
         
         html = re.sub(
             r'<img src="[^"]*" alt="[^"]*hero image"[^>]*>',
-            f'<img src="{hero_img_path}" alt="{project_name} hero image"{hero_title_attr} style="width: 100%; height: auto; display: block;">',
+            f'<img src="{hero_img_path}" alt="{project_name} {t("hero_image")}"{hero_title_attr} style="width: 100%; height: auto; display: block;">',
             html
         )
     
@@ -1695,13 +1734,42 @@ def generate_sitemap():
         })
         print(f"  ✓ Added: en/projects/{html_file.name} (priority: {priority})")
     
+    # 4. Czech pages, plus hreflang alternates for pages that exist in both languages
+    page_pairs = list(I18N_STATIC_PAIRS)
+    page_pairs += [(f"en/projects/{p['en_slug']}.html", f"cz/projects/{p['cz_slug']}.html") for p in get_language_pairs()]
+    alternates = {}
+    en_for_cz = {}
+    for en_page, cz_page in page_pairs:
+        if Path(en_page).exists() and Path(cz_page).exists():
+            pair_urls = (f"{base_url}/{en_page}", f"{base_url}/{cz_page}")
+            alternates[pair_urls[0]] = alternates[pair_urls[1]] = pair_urls
+            en_for_cz[pair_urls[1]] = pair_urls[0]
+    en_priority = {e['loc']: (e['priority'], e['changefreq']) for e in sitemap_entries}
+    
+    cz_pages = [str(Path(cz)) for _, cz in I18N_STATIC_PAIRS]
+    cz_pages += [str(f) for f in sorted((CZ_DIR / 'projects').glob('*.html'))]
+    cz_count = 0
+    for page in cz_pages:
+        if not Path(page).exists():
+            continue
+        loc = f"{base_url}/{page}"
+        priority, freq = en_priority.get(en_for_cz.get(loc), ('0.7', 'monthly'))
+        sitemap_entries.append({'loc': loc, 'priority': priority, 'changefreq': freq})
+        cz_count += 1
+        print(f"  ✓ Added: {page} (priority: {priority})")
+    
     # Generate XML
     xml_content = '<?xml version="1.0" encoding="UTF-8"?>\n'
-    xml_content += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    xml_content += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     
     for entry in sitemap_entries:
         xml_content += '  <url>\n'
         xml_content += f'    <loc>{entry["loc"]}</loc>\n'
+        if entry['loc'] in alternates:
+            en_url, cz_url = alternates[entry['loc']]
+            xml_content += f'    <xhtml:link rel="alternate" hreflang="en" href="{en_url}"/>\n'
+            xml_content += f'    <xhtml:link rel="alternate" hreflang="cs" href="{cz_url}"/>\n'
+            xml_content += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{en_url}"/>\n'
         xml_content += f'    <changefreq>{entry["changefreq"]}</changefreq>\n'
         xml_content += f'    <priority>{entry["priority"]}</priority>\n'
         xml_content += '  </url>\n'
@@ -1722,6 +1790,7 @@ def generate_sitemap():
     print(f"  Homepage: 1")
     print(f"  Main pages: {len(main_pages)}")
     print(f"  Project pages: {len(project_files)}")
+    print(f"  Czech pages: {cz_count}")
     print()
     print("💡 Don't forget to:")
     print("   1. Add sitemap.xml to your robots.txt")
@@ -1954,11 +2023,228 @@ def generate_work_html():
     print(f"  Years covered: {', '.join(str(y) for y in sorted(years.keys(), reverse=True))}")
     print()
     
+    # Czech work page, language switcher and hreflang on all pages
+    build_i18n()
+    print()
+    
     # Automatically generate sitemap after work.html
     print("Updating sitemap...")
     print()
     generate_sitemap()
     
+    return True
+
+# ============================================================================
+# CZ / EN LANGUAGE VERSIONS (switcher, hreflang, cz/work.html, related links)
+# ============================================================================
+# Run after building project pages: `python build_smart.py --i18n`
+# (--build-work and single-project builds run it automatically).
+# Every change is wrapped in <!-- i18n:... --> markers, so running it again
+# replaces the previous output instead of duplicating it.
+
+SITE_URL = "https://viktordedek.com"
+
+# Static pages that exist in both languages (relative to repo root)
+I18N_STATIC_PAIRS = [
+    ('en/work.html', 'cz/work.html'),
+    ('en/about.html', 'cz/about.html'),
+    ('en/progress.html', 'cz/progress.html'),
+]
+
+def get_language_pairs() -> List[Dict]:
+    """
+    Pair every published EN project page with its CZ counterpart.
+    X.md + X___CZ.md form a pair; EN slug comes from name-en, CZ slug from name-cz.
+    Returns list of dicts: en_slug, cz_slug, en_name, cz_name (only pages that exist).
+    """
+    pairs = []
+    for cz_md in sorted(LOGSEQ_DIR.glob('*___CZ.md')):
+        en_md = cz_md.with_name(cz_md.name.replace('___CZ.md', '.md'))
+        if not en_md.exists():
+            continue
+        en_meta = parse_metadata(en_md.read_text(encoding='utf-8'))
+        cz_meta = parse_metadata(cz_md.read_text(encoding='utf-8'))
+        en_name = urllib.parse.unquote(en_meta.get('name-en', en_md.stem))
+        cz_name = cz_meta.get('name-cz') or cz_meta.get('name-en') or en_name
+        en_slug = slugify(en_name)
+        cz_slug = slugify(cz_name)
+        if (PROJECTS_DIR / f"{en_slug}.html").exists() and (CZ_DIR / 'projects' / f"{cz_slug}.html").exists():
+            pairs.append({'en_slug': en_slug, 'cz_slug': cz_slug, 'en_name': en_name, 'cz_name': cz_name})
+    return pairs
+
+def translate_type_display(type_display: str, translations: Dict) -> str:
+    """'Group Exhibition, Installation' -> 'Skupinová výstava, instalace'"""
+    parts = []
+    for part in [p.strip() for p in type_display.split(',') if p.strip()]:
+        key = re.sub(r'\s+', '_', part.lower())
+        parts.append(translations.get('cz', {}).get('project_types', {}).get(key, part.lower()))
+    result = ', '.join(parts)
+    return result[:1].upper() + result[1:]
+
+def _strip_i18n_blocks(html: str) -> str:
+    return re.sub(r'\n?[ \t]*<!-- i18n:(\w+) -->.*?<!-- /i18n:\1 -->', '', html, flags=re.DOTALL)
+
+def _set_alternates(html: str, en_path: str, cz_path: str) -> str:
+    block = (
+        '  <!-- i18n:alternate -->\n'
+        f'  <link rel="alternate" hreflang="en" href="{SITE_URL}/{en_path}">\n'
+        f'  <link rel="alternate" hreflang="cs" href="{SITE_URL}/{cz_path}">\n'
+        f'  <link rel="alternate" hreflang="x-default" href="{SITE_URL}/{en_path}">\n'
+        '  <!-- /i18n:alternate -->'
+    )
+    match = re.search(r'^[ \t]*<link rel="canonical"[^>]*>[ \t]*$', html, flags=re.MULTILINE)
+    if match:
+        return html[:match.end()] + '\n' + block + html[match.end():]
+    return html.replace('</head>', block + '\n</head>', 1)
+
+def _set_switch(html: str, href: str, target_lang: str, translations: Dict) -> str:
+    site = translations.get(target_lang, {}).get('site', {})
+    label = site.get('switch_label', target_lang.upper())
+    title = site.get('switch_title', label)
+    hreflang = 'cs' if target_lang == 'cz' else 'en'
+    cell = (
+        '        <!-- i18n:switch -->\n'
+        '        <td class="nav-cell lang-cell">\n'
+        f'          <a href="{href}" class="nav-link lang-link" hreflang="{hreflang}" lang="{hreflang}" title="{title}">{label}</a>\n'
+        '        </td>\n'
+        '        <!-- /i18n:switch -->'
+    )
+    pattern = r'(<table class="nav-table"[^>]*>.*?)(\n[ \t]*</tr>\s*</table>)'
+    return re.sub(pattern, lambda m: m.group(1) + '\n' + cell + m.group(2), html, count=1, flags=re.DOTALL)
+
+def _rel(target: str, page: str) -> str:
+    return os.path.relpath(target, start=str(Path(page).parent)).replace(os.sep, '/')
+
+RELATED_ROW = re.compile(
+    r'\n?[ \t]*<tr>\s*<td class="content-cell">\s*<a href="([^"]+)" class="related-project">\s*'
+    r'<span class="project-title">([^<]*)</span>.*?</tr>', re.DOTALL)
+
+def _drop_dead_related(html: str, page: str) -> str:
+    """Remove related-project rows whose target page does not exist (unpublished projects)."""
+    def keep(m):
+        target = (Path(page).parent / m.group(1)).resolve()
+        return m.group(0) if target.exists() else ''
+    return RELATED_ROW.sub(keep, html)
+
+def _sync_cz_project(cz_html: str, en_html: str, by_en: Dict, translations: Dict) -> str:
+    """Make a CZ project page match its EN counterpart: same type chip, same (curated) related projects."""
+    en_type = re.search(r'<span class="metadata-chip">Type: ([^<]*)</span>', en_html)
+    if en_type:
+        cz_type = translate_type_display(en_type.group(1), translations)
+        cz_html = re.sub(r'(<span class="metadata-chip">Typ: )[^<]*(</span>)',
+                         lambda m: m.group(1) + cz_type + m.group(2), cz_html, count=1)
+
+    def to_cz(m):
+        row, href = m.group(0), m.group(1)
+        slug = href[:-5] if href.endswith('.html') and '/' not in href else None
+        if slug and slug in by_en:
+            pair = by_en[slug]
+            row = row.replace(f'href="{href}"', f'href="{pair["cz_slug"]}.html"', 1)
+            row = row.replace(f'<span class="project-title">{m.group(2)}</span>',
+                              f'<span class="project-title">{pair["cz_name"]}</span>', 1)
+        elif slug:
+            row = row.replace(f'href="{href}"', f'href="../../en/projects/{href}" hreflang="en"', 1)
+        return row
+
+    en_rows = [to_cz(m) for m in RELATED_ROW.finditer(en_html)]
+    cz_rows = list(RELATED_ROW.finditer(cz_html))
+    if en_rows and cz_rows:
+        start, end = cz_rows[0].start(), cz_rows[-1].end()
+        cz_html = cz_html[:start] + ''.join(en_rows) + cz_html[end:]
+    return cz_html
+
+def generate_cz_work_html(pairs: List[Dict], translations: Dict) -> bool:
+    """cz/work.html = en/work.html with Czech labels, Czech names and links to CZ pages."""
+    en_file, cz_file = EN_DIR / 'work.html', CZ_DIR / 'work.html'
+    if not en_file.exists():
+        print("❌ ERROR: en/work.html not found")
+        return False
+    html = _strip_i18n_blocks(en_file.read_text(encoding='utf-8'))
+    en_site = translations['en']['site']
+    cz_site = translations['cz']['site']
+    by_en = {p['en_slug']: p for p in pairs}
+
+    html = html.replace('<html lang="en">', '<html lang="cs">', 1)
+    for key in ('work_title', 'work_description', 'work_short_description', 'work_ld_description'):
+        html = html.replace(f'"{en_site[key]}"', f'"{cz_site[key]}"')
+    html = html.replace(f'<title>{en_site["work_title"]}</title>', f'<title>{cz_site["work_title"]}</title>')
+    html = html.replace(f'{SITE_URL}/en/work.html', f'{SITE_URL}/cz/work.html')
+    for key in ('nav_work', 'nav_progress', 'nav_about'):
+        html = html.replace(f'alt="{en_site[key]}" class="nav-gif"', f'alt="{cz_site[key]}" class="nav-gif"')
+    for key in [k for k in en_site if k.startswith('filter_')]:
+        name = key[len('filter_'):]
+        html = re.sub(rf'(data-filter="{name}">)[^<]*(</td>)',
+                      lambda m: m.group(1) + cz_site[key] + m.group(2), html)
+
+    def project_row(m):
+        row = m.group(0)
+        slug = re.search(r'href="projects/([^"]+)\.html"', row).group(1)
+        meta = re.search(r'<div class="project-meta">([^<]*)</div>', row)
+        if meta:
+            row = row.replace(meta.group(0), f'<div class="project-meta">{translate_type_display(meta.group(1), translations)}</div>', 1)
+        if slug in by_en:
+            pair = by_en[slug]
+            row = row.replace(f'href="projects/{slug}.html"', f'href="projects/{pair["cz_slug"]}.html"', 1)
+            row = row.replace(f'<span class="project-title-text">{pair["en_name"]}</span>',
+                              f'<span class="project-title-text">{pair["cz_name"]}</span>', 1)
+            row = row.replace(f'alt="{pair["en_name"]} preview"', f'alt="{pair["cz_name"]}"', 1)
+        else:
+            row = row.replace(f'href="projects/{slug}.html"', f'href="../en/projects/{slug}.html" hreflang="en"', 1)
+        return row
+
+    html = re.sub(r'<tr class="project-cell[^"]*".*?</tr>', project_row, html, flags=re.DOTALL)
+    cz_file.write_text(html, encoding='utf-8')
+    print(f"  ✓ Generated: {cz_file}")
+    return True
+
+def build_i18n() -> bool:
+    """Link the CZ and EN versions of the site (see section comment above)."""
+    print("=" * 60)
+    print("Linking CZ / EN language versions")
+    print("=" * 60)
+    translations = load_translations()
+    pairs = get_language_pairs()
+    by_en = {p['en_slug']: p for p in pairs}
+    print(f"  ✓ {len(pairs)} project pages exist in both languages")
+
+    if not generate_cz_work_html(pairs, translations):
+        return False
+
+    page_pairs = list(I18N_STATIC_PAIRS)
+    page_pairs += [(f"en/projects/{p['en_slug']}.html", f"cz/projects/{p['cz_slug']}.html") for p in pairs]
+    paired_en = {en for en, _ in page_pairs}
+    paired_cz = {cz for _, cz in page_pairs}
+
+    # Pages without a counterpart: switch to the other language's work page, no hreflang
+    for f in sorted(PROJECTS_DIR.glob('*.html')):
+        if str(f) not in paired_en:
+            page_pairs.append((str(f), None))
+    for f in sorted((CZ_DIR / 'projects').glob('*.html')):
+        if str(f) not in paired_cz:
+            page_pairs.append((None, str(f)))
+
+    updated = 0
+    for en_page, cz_page in page_pairs:
+        for page, other, lang in ((en_page, cz_page, 'en'), (cz_page, en_page, 'cz')):
+            if not page or not Path(page).exists():
+                continue
+            target_lang = 'cz' if lang == 'en' else 'en'
+            html = original = Path(page).read_text(encoding='utf-8')
+            html = _strip_i18n_blocks(html)
+            if lang == 'cz' and other and '/projects/' in page and Path(other).exists():
+                html = _sync_cz_project(html, Path(other).read_text(encoding='utf-8'), by_en, translations)
+            html = _drop_dead_related(html, page)
+            if other and Path(other).exists():
+                en_path, cz_path = (page, other) if lang == 'en' else (other, page)
+                html = _set_alternates(html, en_path, cz_path)
+                switch_target = other
+            else:
+                switch_target = f"{'cz' if target_lang == 'cz' else 'en'}/work.html"
+            html = _set_switch(html, _rel(switch_target, page), target_lang, translations)
+            if html != original:
+                Path(page).write_text(html, encoding='utf-8')
+                updated += 1
+    print(f"  ✓ Updated {updated} pages")
     return True
 
 def find_markdown_file(project_name):
@@ -2068,6 +2354,9 @@ def build_single_project(project_name):
         print(f"  Type: {metadata.get('type', 'Unknown')}")
         print()
         
+        # Keep the language switcher, hreflang and cz/work.html in sync
+        build_i18n()
+        
         return True
     
     except Exception as e:
@@ -2101,8 +2390,9 @@ The script will:
   1. Find the markdown file in logseq-data/pages/
   2. Copy images to assets/images/ProjectName/
   3. Generate HTML with auto-generated Related Projects
-  4. (--build-work) Generate work.html with all projects + sitemap.xml
+  4. (--build-work) Generate work.html with all projects + cz/work.html + sitemap.xml
   5. (--build-sitemap) Generate sitemap.xml with all pages
+  6. (--i18n) Link CZ/EN versions (switcher, hreflang, cz/work.html) + sitemap.xml
         '''
     )
     
@@ -2135,6 +2425,12 @@ The script will:
         '--build-work',
         action='store_true',
         help='Generate work.html from all projects (also updates sitemap)'
+    )
+    
+    parser.add_argument(
+        '--i18n',
+        action='store_true',
+        help='Link CZ/EN versions: cz/work.html, language switcher, hreflang, CZ related projects'
     )
     
     parser.add_argument(
@@ -2326,6 +2622,10 @@ The script will:
         
         print("✅ Audit complete")
         sys.exit(0)
+    
+    elif args.i18n:
+        success = build_i18n() and generate_sitemap()
+        sys.exit(0 if success else 1)
     
     elif args.build_sitemap:
         # Generate sitemap only

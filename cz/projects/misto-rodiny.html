@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Místo rodiny - Viktor Dedek</title>
+  <meta name="description" content="installation, audio by Viktor Dedek (2019)">
+  <meta name="author" content="Viktor Dedek">
+  <meta name="keywords" content="installation, audio, voice, motion-capture, gaming, TeamFortress2, narrative, 3d, childhood, speculative, Viktor Dedek, contemporary art, artistic research">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Místo rodiny - Viktor Dedek">
+  <meta property="og:description" content="installation, audio by Viktor Dedek (2019)">
+  <meta property="og:image" content="https://viktordedek.com/assets/images/Place-of-family/full/place-of-family-1-full.jpg">
+  <meta property="og:url" content="https://viktordedek.com/cz/projects/misto-rodiny.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Místo rodiny - Viktor Dedek">
+  <meta name="twitter:description" content="installation, audio by Viktor Dedek (2019)">
+  <meta name="twitter:image" content="https://viktordedek.com/assets/images/Place-of-family/full/place-of-family-1-full.jpg">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://viktordedek.com/cz/projects/misto-rodiny.html">
+  <!-- i18n:alternate -->
+  <link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/place-of-family.html">
+  <link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/misto-rodiny.html">
+  <link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/place-of-family.html">
+  <!-- /i18n:alternate -->
+  
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T3FQJZGC5M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T3FQJZGC5M');
+  </script>
+  
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "VisualArtwork",
+  "name": "Místo rodiny",
+  "creator": {
+    "@type": "Person",
+    "name": "Viktor Dedek",
+    "url": "https://viktordedek.com"
+  },
+  "dateCreated": "2019",
+  "artMedium": "installation, audio",
+  "url": "https://viktordedek.com/cz/projects/misto-rodiny.html",
+  "image": "https://viktordedek.com/assets/images/Place-of-family/full/place-of-family-1-full.jpg",
+  "material": "instalace, audio, modely krajiny, 3D tisky",
+  "workPresented": [
+    {
+      "@type": "ExhibitionEvent",
+      "name": "Březen–červenec 2019: Samostatná výstava, Národní galerie Praha (Veletržní palác)",
+      "location": {
+        "@type": "Place",
+        "name": "Národní galerie Praha, Veletržní palác",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Praha",
+          "addressCountry": "Česká republika"
+        }
+      },
+      "startDate": "Mar 1st, 2019",
+      "endDate": "Jul 28th, 2019"
+    },
+    {
+      "@type": "ExhibitionEvent",
+      "name": "Červen–červenec 2022: Skupinová výstava „Other World Is Possible“, Galerie AVU, Praha",
+      "location": {
+        "@type": "Place",
+        "name": "Galerie AVU",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Praha",
+          "addressCountry": "Česká republika"
+        }
+      }
+    }
+  ]
+}
+  </script>
+  
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="work-page project-page">
+  <!-- Rain Container -->
+  <div class="rain-container" id="rainContainer"></div>
+
+  <!-- Gallery Modal -->
+  <div id="galleryModal" class="gallery-modal">
+    <span class="gallery-close">&times;</span>
+    <button class="gallery-nav gallery-prev">&#10094;</button>
+    <button class="gallery-nav gallery-next">&#10095;</button>
+    <div class="gallery-modal-content">
+      <img id="galleryImage" src="" alt="">
+    </div>
+    <div class="gallery-counter">
+      <span id="galleryCounter">1 / 7</span>
+    </div>
+  </div>
+
+  <nav class="nav-area">
+    <table class="nav-table" cellspacing="1" cellpadding="0">
+      <tr>
+        <td class="nav-cell">
+          <a href="../work.html" class="nav-link">
+            <img src="../../assets/gif_intro/Lightningfast1.gif" alt="Work" class="nav-gif">
+          </a>
+        </td>
+        <td class="nav-cell">
+          <a href="../progress.html" class="nav-link">
+            <img src="../../assets/gif_intro/rollingpin_rolling_lg_clr.gif" alt="Progress" class="nav-gif">
+          </a>
+        </td>
+        <td class="nav-cell">
+          <a href="../about.html" class="nav-link">
+            <img src="../../assets/gif_intro/anm_torch.gif" alt="About" class="nav-gif">
+          </a>
+        </td>
+        <!-- i18n:switch -->
+        <td class="nav-cell lang-cell">
+          <a href="../../en/projects/place-of-family.html" class="nav-link lang-link" hreflang="en" lang="en" title="English version">EN</a>
+        </td>
+        <!-- /i18n:switch -->
+      </tr>
+    </table>
+    
+    <div class="filter-table-wrapper">
+      <div class="scroll-left"></div>
+      <div class="scroll-right"></div>
+      <table class="filter-table" cellspacing="1" cellpadding="0">
+        <tr>
+          <td class="filter-cell">Hidden</td>
+        </tr>
+      </table>
+    </div>
+  </nav>
+
+  <table class="projects-table" cellspacing="1" cellpadding="0">
+    <!-- Project Title -->
+    <tr>
+      <td class="content-cell">
+        <h1 class="project-title">▓ Místo rodiny</h1>
+      </td>
+    </tr>
+    <!-- Hero Image -->
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <div class="hero-image" style="margin: 0; padding: 0;" onclick="openGallery(0)">
+          <img src="../../assets/images/Place-of-family/full/place-of-family-1-full.jpg" alt="Místo rodiny úvodní fotografie" title="Místo rodiny" style="width: 100%; height: auto; display: block;">
+        </div>
+      </td>
+    </tr>
+    <!-- Project Info -->
+    
+    <tr>
+      <td class="content-cell">
+        <div class="metadata-chips-container">
+          <span class="metadata-chip">Typ: Instalace, audio</span> <span class="metadata-chip">Rok: 2019</span> <span class="metadata-chip">Materiály: instalace, audio, modely krajiny, 3D tisky</span> <span class="metadata-chip">Délka: 3× 9 min</span>
+        </div>
+      </td>
+    </tr>
+
+
+        <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Historie výstav</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="https://www.ngprague.cz/udalost/235/predstavujeme-viktor-dedek-misto-rodiny" target="_blank" class="metadata-chip metadata-chip-link" style="display: block; text-align: left; padding: 12px 16px; margin: 8px 0;">
+          Březen–červenec 2019: Samostatná výstava, Národní galerie Praha (Veletržní palác)<br>Národní galerie Praha, Veletržní palác, Praha, Česká republika<br>Curated by: Adam Budak ↗
+        </a>
+        <div class="metadata-chip" style="display: block; padding: 12px 16px; margin: 8px 0;">
+          Červen–červenec 2022: Skupinová výstava „Other World Is Possible“, Galerie AVU, Praha<br>Galerie AVU, Praha, Česká republika
+        </div>
+      </td>
+    </tr>
+
+    <!-- Kurátorský text Adama Budaka (Read More) -->
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Kurátorský text Adama Budaka</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell read-more-cell">
+        <div class="body-text">Věčný snílek a občasný podfukář, Viktor Dedek, je donkichotským režisérem vícehlasých, paralelních světů, uvízlých v prostoru mezi nekonečnou představivostí počítačové hry a neukázněnými zákony obrazotvornosti.</div>
+        <details class="read-more-section">
+          <summary class="read-more-tab">
+            <svg class="read-more-borders" viewBox="0 0 100 25" preserveAspectRatio="none">
+              <line x1="12" y1="0" x2="88" y2="0" stroke="white" stroke-width="2" />
+              <line x1="12" y1="0" x2="0" y2="25" stroke="white" stroke-width="2" />
+              <line x1="88" y1="0" x2="100" y2="25" stroke="#808080" stroke-width="2" />
+            </svg>
+            <span class="read-more-text"></span>
+          </summary>
+          <div class="read-more-hidden">
+            <div class="body-text">Jako umělec odvážně proniká mimo zónu performativního, vstříc mnohasmyslové zkušenosti rozšířené reality. Fiktivní příběhy přízračných protagonistů se střetávají s vizuálními kolážemi fantasmagorických míst, volně ukotvených v selhávající paměti – neidentifikovaných kartografiích ztracené mysli. Umělcův vesmír je utopií neznámého a současně komfortní zónou jeho vlastního sebevědomí. Dedek, coby strážce kognitivního bludiště, diváka navádí i svádí z cesty iluze (nebo dobrovolného zmatení) pečlivě vystavěné ve scénografii post-pravdy. Jeho konceptuální praxe, zdánlivě těžko srozumitelná a hermetická, napodobuje slovník počítačově generovaných hypersvětů nadlidských a vetřeleckých taktik. Klade nemalé nároky na schopnost percepce a zkoumá (ne)schopnost člověka pamatovat si, představovat si a konat. Dedek diváka provokuje, znejišťuje jeho zkušenost s kdysi důvěrně známou realitou a uvádí v pochybnost danosti dnešního světa. Podněcuje tak zájem o dosud neosvojenou citlivost umělé inteligence a hardwarovou logiku nových myslí. Že bychom už dorazili na území až příliš dobře známé a předvídatelné budoucnosti? Nebo ještě stále obýváme extrémní současnost, kterou charakterizuje <em>zwischendinge</em> a <em>deselfing</em>? Umělec je post-romantický bard technizovaného snění, zprostředkovatel zrevidovaného vznešena pro (on-line) věk nevyhnutelného úpadku lidstva.</div><div class="body-text">Ve svém novém projektu nazvaném Místo rodiny, který vznikl přímo pro prostory prezidentského salonku Veletržního paláce, se Viktor Dedek vydává po stopách vlastní identity. Divákovi předkládá topografii (biografické) utopie, načrtnutou vzpomínkami z dětství a přefiltrovanou sociálním aparátem vzdělávacího pokroku. Zrcadla umocňují pocit (záměrné) ztracenosti, který prostupuje umělcův prostorový narativ fragmentovaného já prodělávajícího přestavbu. Odcizené zóny heterotopie a nositelé lacanovské hry mezi sebepoznáním a sebeobrazem usnadňují cestu na imaginární místa vícečetných možností a kladou odpor jednodimenzionální realitě i uzavřeným scénářům. Místo rodiny je anti-oidipovské snažení, terapie svého druhu, která vede k osvobození a emancipaci utlačovaného subjektu.</div><div class="body-text">Nejednoznačnost obsažená v názvu instalace (místo jako území, ale i role či náhrada) je zdůrazněním strategie „zvol si svou vlastní cestu“, užívané často v počítačových hrách. Divák se v Dedkově instalaci stává hráčem a jedná jako duchampovský celibátnický stroj (<em>machine célibataire</em>), což podle Deleuze a Guattariho vede ke genezi nového subjektu a čistých intenzivních kvalit prostřednictvím své vlastní produkce tužeb a autoerotismu. Zdá se, že umělcovu intimnímu vyprávění o rozluce a lásce dominuje prazvláštní zakoušení podvojné touhy po přítomnosti a nepřítomnosti. A přesto i zde, v tomto imerzivním denním snění, je patrný Dedkův investigativní zápal, odkrývající další vrstvu palimpsestu a zobrazující to, co ukazuje celá umělcova dosavadní praxe: křehkost mezilidské interakce a deflaci komunikace v dobách odcizování plných alternativních realit a vícečetných já.</div>
+          </div>
+        </details>
+      </td>
+    </tr>
+
+    <!-- O projektu -->
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">O projektu</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">Výstava o těžko představitelných vztazích mezi hráči, herními postavami a herci, kteří postavám propůjčují hlas a nahrávají jejich pohyby – a kteří jsou často jejich předobrazem i tvůrci. Vztahy, které se všechny potkávají v události počítačové hry. Vztahy, pro které se těžko hledá jméno, a přece připomínají příbuzenské vazby – avatary, rodiče, sourozence, dvojníky. Vztahy, které naznačují, že počítačová hra je v jistém smyslu Místem rodiny – v obou významech: hra místo rodiny (namísto ní) i hra jako místo, kde se jistý typ rodiny nachází.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">Zakřivené lamelové stěny tvoří dvě zrcadlově souměrné kabiny jako z konferenční budovy. Za nimi si návštěvník může poslechnout dva rozhovory napsané podle skutečných postav: herečky, která nahrává pohyby pro motion capture, a dabéra.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">V obou případech můžeme sledovat, jak se vztahují k rodinným motivům. Ať už jde o setkání herních postav, jejichž hlasy patří hercům, kteří jsou ve skutečnosti manželé. Nebo o dceru motion capture herečky, která při hraní poznává v pohybech svého avatara pohyby vlastní matky.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">Mimo zvukové kabiny jsou vystavené dva modely map ze hry Team Fortress 2. Osově souměrná, zrcadlená krajina vychází ze sportovní povahy hry. Jenže zatímco fotbalové hřiště je souměrné jen v čárách, v počítačové hře je souměrné všechno – od řek a hor po domy a drobné rekvizity. Od středu mapy běží hráč zpátky stejnou krajinou, jen zrcadlově obrácenou.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">Zrcadlová krajina připomíná naprostou fikci počítačové hry a zároveň zrcadlové stadium – velmi skutečný psychologický význam fikce pro utváření subjektu.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell spacer-after">
+        <div class="body-text">Posledním prvkem výstavy jsou tři vitríny s 3D tisky klobouků ze stejné hry, které si hráči mohou nasadit na své avatary. Jejich osobitost, jedinečnost a vynalézavost i jejich množství jsou dalším střípkem složité představy takového Místa rodiny.</div>
+      </td>
+    </tr>
+
+    <!-- Poslechněte si zvuk z výstavy ⤵ -->
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Poslechněte si zvuk z výstavy ⤵</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">Rozhovor s dabérkou (EN) <a href="https://soundcloud.com/poznamkyproni/voice-actress/s-qi6OE" target="_blank">▶︎ •၊၊||၊|။||||။‌‌‌‌‌၊|• 8:54</a></div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">Rozhovor s motion capture herečkou (EN) <a href="https://soundcloud.com/poznamkyproni/motion-capture-actress/s-DDzXL" target="_blank">▶︎ •၊၊||၊|။||||။‌‌‌‌‌၊|• 8:54</a></div>
+      </td>
+    </tr>
+
+    
+    <!-- Documentation Gallery -->
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Dokumentace</h2>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Place-of-family/full/place-of-family-2-full.jpg" alt="Místo rodiny fotografie 1" title="Místo rodiny" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(1)">
+        <div class="image-caption">↪ <span>Mapa cp_standin_final ze hry Team Fortress 2</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Place-of-family/full/place-of-family-3-full.jpg" alt="Místo rodiny fotografie 2" title="Místo rodiny" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(2)">
+        <div class="image-caption">↪ <span>Mapa cp_process_final ze hry Team Fortress 2</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Place-of-family/full/place-of-family-4-full.jpg" alt="Místo rodiny fotografie 3" title="Místo rodiny" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(3)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Place-of-family/full/place-of-family-5-full.jpg" alt="Místo rodiny fotografie 4" title="Místo rodiny" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(4)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Place-of-family/full/place-of-family-6-full.jpg" alt="Místo rodiny fotografie 5" title="Místo rodiny" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(5)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Place-of-family/full/place-of-family-7-full.jpg" alt="Místo rodiny fotografie 6" title="Místo rodiny" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(6)">
+      </td>
+    </tr>
+
+  
+  <!-- Related Projects Table (Auto-generated) -->
+  <table class="projects-table" cellspacing="1" cellpadding="0">
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Související projekty</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="ludomancer.html" class="related-project">
+          <span class="project-title">Ludomancer</span>
+          <span class="project-year">2023</span>
+        </a>
+        <div class="similarity-tags">#installation, #audio, #gaming</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="ve-stinech-hlavni-postavy.html" class="related-project">
+          <span class="project-title">Ve stínech hlavní postavy</span>
+          <span class="project-year">2024-2025</span>
+        </a>
+        <div class="similarity-tags">#installation, #audio, #narrative</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="dialog-herci.html" class="related-project">
+          <span class="project-title">Dialog (herci)</span>
+          <span class="project-year">2017</span>
+        </a>
+        <div class="similarity-tags">#actors, #performance, #public-space</div>
+      </td>
+    </tr>
+  </table>
+
+
+  <script src="../../assets/js/work.js"></script>
+  <script>
+    // Gallery functionality
+    const galleryImages = [
+      "../../assets/images/Place-of-family/full/place-of-family-1-full.jpg",
+      "../../assets/images/Place-of-family/full/place-of-family-2-full.jpg",
+      "../../assets/images/Place-of-family/full/place-of-family-3-full.jpg",
+      "../../assets/images/Place-of-family/full/place-of-family-4-full.jpg",
+      "../../assets/images/Place-of-family/full/place-of-family-5-full.jpg",
+      "../../assets/images/Place-of-family/full/place-of-family-6-full.jpg",
+      "../../assets/images/Place-of-family/full/place-of-family-7-full.jpg"
+    ];
+    
+    let currentImageIndex = 0;
+    const modal = document.getElementById('galleryModal');
+    const modalImg = document.getElementById('galleryImage');
+    const counter = document.getElementById('galleryCounter');
+    
+    function openGallery(index) {
+      currentImageIndex = index;
+      modal.style.display = 'flex';
+      updateGalleryImage();
+    }
+    
+    function updateGalleryImage() {
+      modalImg.src = galleryImages[currentImageIndex];
+      counter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
+    }
+    
+    document.querySelector('.gallery-close').onclick = function() {
+      modal.style.display = 'none';
+    }
+    
+    document.querySelector('.gallery-prev').onclick = function() {
+      currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+      updateGalleryImage();
+    }
+    
+    document.querySelector('.gallery-next').onclick = function() {
+      currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+      updateGalleryImage();
+    }
+    
+    modal.onclick = function(event) {
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    }
+    
+    // Touch/Swipe support for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    modal.addEventListener('touchstart', function(event) {
+      touchStartX = event.changedTouches[0].screenX;
+    }, false);
+    
+    modal.addEventListener('touchend', function(event) {
+      touchEndX = event.changedTouches[0].screenX;
+      handleSwipe();
+    }, false);
+    
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      const diff = touchStartX - touchEndX;
+      
+      if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0) {
+          // Swipe left - next image
+          currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+          updateGalleryImage();
+        } else {
+          // Swipe right - previous image
+          currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+          updateGalleryImage();
+        }
+      }
+    }
+  </script>
+</body>
+</html>
+

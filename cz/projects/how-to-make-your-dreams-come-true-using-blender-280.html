@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>How to Make Your Dreams Come True Using Blender 2.80 - Viktor Dedek</title>
+  <meta name="description" content="veřejný coworking zdarma – nábytek, wifi, káva; pravidelné živé tutoriály, projekce, obsah pro sociální sítě">
+  <meta name="author" content="Viktor Dedek">
+  <meta name="keywords" content="installation, performance, 3d, dream, interactive, Viktor Dedek, contemporary art, artistic research">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How to Make Your Dreams Come True Using Blender 2.80 - Viktor Dedek">
+  <meta property="og:description" content="veřejný coworking zdarma – nábytek, wifi, káva; pravidelné živé tutoriály, projekce, obsah pro sociální sítě">
+  <meta property="og:image" content="https://viktordedek.com/assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-1-full.jpg">
+  <meta property="og:url" content="https://viktordedek.com/cz/projects/how-to-make-your-dreams-come-true-using-blender-280.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Make Your Dreams Come True Using Blender 2.80 - Viktor Dedek">
+  <meta name="twitter:description" content="veřejný coworking zdarma – nábytek, wifi, káva; pravidelné živé tutoriály, projekce, obsah pro sociální sítě">
+  <meta name="twitter:image" content="https://viktordedek.com/assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-1-full.jpg">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://viktordedek.com/cz/projects/how-to-make-your-dreams-come-true-using-blender-280.html">
+  <!-- i18n:alternate -->
+  <link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/how-to-make-your-dreams-come-true-using-blender-280.html">
+  <link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/how-to-make-your-dreams-come-true-using-blender-280.html">
+  <link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/how-to-make-your-dreams-come-true-using-blender-280.html">
+  <!-- /i18n:alternate -->
+  
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T3FQJZGC5M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T3FQJZGC5M');
+  </script>
+  
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "VisualArtwork",
+  "name": "How to Make Your Dreams Come True Using Blender 2.80",
+  "creator": {
+    "@type": "Person",
+    "name": "Viktor Dedek",
+    "url": "https://viktordedek.com"
+  },
+  "dateCreated": "2019",
+  "artMedium": "exhibition",
+  "url": "https://viktordedek.com/cz/projects/how-to-make-your-dreams-come-true-using-blender-280.html",
+  "image": "https://viktordedek.com/assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-1-full.jpg",
+  "description": "veřejný coworking zdarma – nábytek, wifi, káva; pravidelné živé tutoriály, projekce, obsah pro sociální sítě",
+  "material": "nábytek, projektory, počítače, 3D software, coworkingový prostor",
+  "workPresented": [
+    {
+      "@type": "ExhibitionEvent",
+      "name": "Září–říjen 2019: Samostatná výstava „How to Make Your Dreams Come True Using Blender 2.80“",
+      "location": {
+        "@type": "Place",
+        "name": "Galerie UM",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Praha",
+          "addressCountry": "Česká republika"
+        }
+      },
+      "startDate": "Sep 6th, 2019",
+      "endDate": "Oct 5th, 2019"
+    }
+  ]
+}
+  </script>
+  
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="work-page project-page">
+  <!-- Rain Container -->
+  <div class="rain-container" id="rainContainer"></div>
+
+  <!-- Gallery Modal -->
+  <div id="galleryModal" class="gallery-modal">
+    <span class="gallery-close">&times;</span>
+    <button class="gallery-nav gallery-prev">&#10094;</button>
+    <button class="gallery-nav gallery-next">&#10095;</button>
+    <div class="gallery-modal-content">
+      <img id="galleryImage" src="" alt="">
+    </div>
+    <div class="gallery-counter">
+      <span id="galleryCounter">1 / 12</span>
+    </div>
+  </div>
+
+  <nav class="nav-area">
+    <table class="nav-table" cellspacing="1" cellpadding="0">
+      <tr>
+        <td class="nav-cell">
+          <a href="../work.html" class="nav-link">
+            <img src="../../assets/gif_intro/Lightningfast1.gif" alt="Work" class="nav-gif">
+          </a>
+        </td>
+        <td class="nav-cell">
+          <a href="../progress.html" class="nav-link">
+            <img src="../../assets/gif_intro/rollingpin_rolling_lg_clr.gif" alt="Progress" class="nav-gif">
+          </a>
+        </td>
+        <td class="nav-cell">
+          <a href="../about.html" class="nav-link">
+            <img src="../../assets/gif_intro/anm_torch.gif" alt="About" class="nav-gif">
+          </a>
+        </td>
+        <!-- i18n:switch -->
+        <td class="nav-cell lang-cell">
+          <a href="../../en/projects/how-to-make-your-dreams-come-true-using-blender-280.html" class="nav-link lang-link" hreflang="en" lang="en" title="English version">EN</a>
+        </td>
+        <!-- /i18n:switch -->
+      </tr>
+    </table>
+    
+    <div class="filter-table-wrapper">
+      <div class="scroll-left"></div>
+      <div class="scroll-right"></div>
+      <table class="filter-table" cellspacing="1" cellpadding="0">
+        <tr>
+          <td class="filter-cell">Hidden</td>
+        </tr>
+      </table>
+    </div>
+  </nav>
+
+  <table class="projects-table" cellspacing="1" cellpadding="0">
+    <!-- Project Title -->
+    <tr>
+      <td class="content-cell">
+        <h1 class="project-title">▓ How to Make Your Dreams Come True Using Blender 2.80</h1>
+      </td>
+    </tr>
+    <!-- Hero Image -->
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <div class="hero-image" style="margin: 0; padding: 0;" onclick="openGallery(0)">
+          <img src="../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-1-full.jpg" alt="How to Make Your Dreams Come True Using Blender 2.80 úvodní fotografie" title="Performance s tutoriálem v Blenderu" style="width: 100%; height: auto; display: block;">
+        </div>
+      </td>
+    </tr>
+    <!-- Project Info -->
+    
+    <tr>
+      <td class="content-cell">
+        <div class="metadata-chips-container">
+          <span class="metadata-chip">Typ: Samostatná výstava</span> <span class="metadata-chip">Rok: 2019</span> <span class="metadata-chip">Materiály: nábytek, projektory, počítače, 3D software, coworkingový prostor</span>
+        </div>
+      </td>
+    </tr>
+
+
+        <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Historie výstav</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="https://www.instagram.com/makeyourdreamscomebackyard/" target="_blank" class="metadata-chip metadata-chip-link" style="display: block; text-align: left; padding: 12px 16px; margin: 8px 0;">
+          Září–říjen 2019: Samostatná výstava „How to Make Your Dreams Come True Using Blender 2.80“<br>Galerie UM, Praha, Česká republika<br>Curated by: Jen Kratochvíl ↗
+        </a>
+      </td>
+    </tr>
+
+    <!-- Kurátorský text Jena Kratochvíla (Read More) -->
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Kurátorský text Jena Kratochvíla</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell read-more-cell spacer-after">
+        <div class="quote">Viktor Dedek reaguje na nové technologie i pracovní trendy a odkazuje k touhám, které jsou nám ze všech stran zdůrazňovány, a radí, jak si takové přání splnit. Toto téma doslova zpracovává, zhmotňuje a modeluje své sny pomocí nejrůznějších počítačových programů a aplikací. Projekt navazuje na jeho výstavní performanci v galerii Kostka, kde své sny modeloval ve 3D programu Blender.</div>
+        <details class="read-more-section">
+          <summary class="read-more-tab">
+            <svg class="read-more-borders" viewBox="0 0 100 25" preserveAspectRatio="none">
+              <line x1="12" y1="0" x2="88" y2="0" stroke="white" stroke-width="2" />
+              <line x1="12" y1="0" x2="0" y2="25" stroke="white" stroke-width="2" />
+              <line x1="88" y1="0" x2="100" y2="25" stroke="#808080" stroke-width="2" />
+            </svg>
+            <span class="read-more-text"></span>
+          </summary>
+          <div class="read-more-hidden">
+            <div class="quote">Vystavený projekt vznikl přímo pro Galerii UM a Dedek v něm rozvíjí svou předchozí zkušenost s participativní performancí. Odehrává se v kulisách coworkingové kanceláře, která je relativně novým typem sdíleného prostoru a zároveň symbolem stále důležitějšího fenoménu prekarity a ekonomické nejistoty v době pozdního kapitalismu. Galerie UM se promění ve výukové a pracovní prostředí. Umělec vystoupí jako lektor několika veřejných tutoriálů a představí širokému publiku možnost uskutečnit vlastní sny; diváci si tuto zkušenost uloží do paměti.</div><div class="quote">„Chystané performance vycházejí z formátu youtubových tutoriálů, ve kterých lektor nahrazuje vlastní hlas komunikací přes textový editor, do kterého píše v reálném čase. Celý akt tak probíhá v naprostém tichu, a přestože je lektor fyzicky v prostoru, jeho přítomnost se redukuje na pohyb kurzoru myši. Toto odcizení ale znovu a znovu narušuje náhoda, vliv vzpomínek a okamžitá rozhodnutí, která do procesu vstupují a mění tutoriál ve spontánní proud osobního vědomí,“ říká Viktor Dedek.</div><div class="quote">„Viktor Dedek tu sen nechápe jen jako stav nevědomé projekce, ale i jako vědomou konstrukci jednotlivých přání, představ a tužeb. Používá k tomu volně dostupný software a webové nástroje. Jmenujme nejnovější verzi 3D programu Blender 2.80 z názvu projektu, obyčejný textový editor, youtubové kanály, sociální sítě, Google Překladač nebo freeware na jednoduché vývojové diagramy,“ vysvětluje kurátor výstavy Jen Kratochvíl.</div><div class="quote">Kromě ohlášených tutoriálů, které proběhnou vždy mezi 16. a 17. hodinou, bude galerijní prostor sloužit jako coworkingová kancelář. Za předem daných pravidel bude k dispozici i návštěvníkům, kteří v ní mohou skládat své snové fragmenty do použitelných 3D modelových bank sdílitelných online.</div>
+          </div>
+        </details>
+      </td>
+    </tr>
+
+    
+    <!-- Documentation Gallery -->
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Dokumentace</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="image-caption">Pohled do galerie – performance s tutoriálem ⤵</div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-2-full.jpg" alt="How to Make Your Dreams Come True Using Blender 2.80 fotografie 1" title="Živý tutoriál" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(1)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-3-full.jpg" alt="How to Make Your Dreams Come True Using Blender 2.80 fotografie 2" title="Zapojení publika" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(2)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-4-full.jpg" alt="How to Make Your Dreams Come True Using Blender 2.80 fotografie 3" title="Coworkingový prostor" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(3)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-5-full.jpg" alt="How to Make Your Dreams Come True Using Blender 2.80 fotografie 4" title="Detail performance" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(4)">
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="image-caption">Obsah pro sociální sítě a dokumentace ⤵</div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-6-full.jpg" alt="How to Make Your Dreams Come True Using Blender 2.80 fotografie 5" title="Příspěvek na Instagramu" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(5)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-7-full.jpg" alt="How to Make Your Dreams Come True Using Blender 2.80 fotografie 6" title="Příspěvek na sociálních sítích" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(6)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-8-full.jpg" alt="How to Make Your Dreams Come True Using Blender 2.80 fotografie 7" title="Příspěvek – Keep calm" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(7)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-9-full.jpg" alt="How to Make Your Dreams Come True Using Blender 2.80 fotografie 8" title="3D model – skleněná váza z tutoriálu" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(8)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-10-full.jpg" alt="How to Make Your Dreams Come True Using Blender 2.80 fotografie 9" title="Výsledek tutoriálu – barevná skleněná váza" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(9)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-11-full.jpg" alt="How to Make Your Dreams Come True Using Blender 2.80 fotografie 10" title="Příspěvek – Dream big" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(10)">
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-12-full.jpg" alt="How to Make Your Dreams Come True Using Blender 2.80 fotografie 11" title="Instagram story – sny" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(11)">
+      </td>
+    </tr>
+
+  
+  <!-- Related Projects Table (Auto-generated) -->
+  <table class="projects-table" cellspacing="1" cellpadding="0">
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Související projekty</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="nechte-sve-sny-prijit-na-dvorek.html" class="related-project">
+          <span class="project-title">Nechte své sny přijít na dvorek</span>
+          <span class="project-year">2020</span>
+        </a>
+        <div class="similarity-tags">#installation</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="nechte-sve-sny-prijit-na-dvorek-dota.html" class="related-project">
+          <span class="project-title">Nechte své sny přijít na dvorek – DotA</span>
+          <span class="project-year">2021</span>
+        </a>
+        <div class="similarity-tags">#installation</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="misto-rodiny.html" class="related-project">
+          <span class="project-title">Místo rodiny</span>
+          <span class="project-year">2019</span>
+        </a>
+        <div class="similarity-tags">#installation, #3d</div>
+      </td>
+    </tr>
+  </table>
+
+
+  <script src="../../assets/js/work.js"></script>
+  <script>
+    // Gallery functionality
+    const galleryImages = [
+      "../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-1-full.jpg",
+      "../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-2-full.jpg",
+      "../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-3-full.jpg",
+      "../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-4-full.jpg",
+      "../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-5-full.jpg",
+      "../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-6-full.jpg",
+      "../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-7-full.jpg",
+      "../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-8-full.jpg",
+      "../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-9-full.jpg",
+      "../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-10-full.jpg",
+      "../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-11-full.jpg",
+      "../../assets/images/How-to-make-your-dreams-come-true-using-blender-280/full/how-to-make-your-dreams-come-true-using-blender-280-12-full.jpg"
+    ];
+    
+    let currentImageIndex = 0;
+    const modal = document.getElementById('galleryModal');
+    const modalImg = document.getElementById('galleryImage');
+    const counter = document.getElementById('galleryCounter');
+    
+    function openGallery(index) {
+      currentImageIndex = index;
+      modal.style.display = 'flex';
+      updateGalleryImage();
+    }
+    
+    function updateGalleryImage() {
+      modalImg.src = galleryImages[currentImageIndex];
+      counter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
+    }
+    
+    document.querySelector('.gallery-close').onclick = function() {
+      modal.style.display = 'none';
+    }
+    
+    document.querySelector('.gallery-prev').onclick = function() {
+      currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+      updateGalleryImage();
+    }
+    
+    document.querySelector('.gallery-next').onclick = function() {
+      currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+      updateGalleryImage();
+    }
+    
+    modal.onclick = function(event) {
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    }
+    
+    // Touch/Swipe support for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    modal.addEventListener('touchstart', function(event) {
+      touchStartX = event.changedTouches[0].screenX;
+    }, false);
+    
+    modal.addEventListener('touchend', function(event) {
+      touchEndX = event.changedTouches[0].screenX;
+      handleSwipe();
+    }, false);
+    
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      const diff = touchStartX - touchEndX;
+      
+      if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0) {
+          // Swipe left - next image
+          currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+          updateGalleryImage();
+        } else {
+          // Swipe right - previous image
+          currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+          updateGalleryImage();
+        }
+      }
+    }
+  </script>
+</body>
+</html>
+
