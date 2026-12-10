@@ -75,6 +75,6 @@ featured:: yes
   The run plaster block before the opening. Photo: Viktor Dedek
 - ![Placing Drawing Lessons on the plaster circle](../assets/menavec-gafu-16.jpg)
   Placing Drawing Lessons on the plaster circle. Photo: Viktor Dedek
-- ![Applying the lettering on the gallery window](../assets/menavec-gafu-17.jpg)
-  Applying the lettering on the gallery window. Photo: archive of the authors
+- ![Martin Netočný coating the gallery window with kefir](../assets/menavec-gafu-17.jpg)
+  Martin Netočný coating the gallery window with kefir. Photo: archive of the authors
 -

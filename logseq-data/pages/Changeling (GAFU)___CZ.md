@@ -75,6 +75,6 @@ featured:: yes
   Tažený sádrový kvádr před vernisáží. Foto: Viktor Dedek
 - ![Rozmisťování Hodin kresby na sádrovém kruhu](../assets/menavec-gafu-16.jpg)
   Rozmisťování Hodin kresby na sádrovém kruhu. Foto: Viktor Dedek
-- ![Lepení nápisu na okno galerie](../assets/menavec-gafu-17.jpg)
-  Lepení nápisu na okno galerie. Foto: archiv autorů
+- ![Martin Netočný natírá okno galerie kefírem](../assets/menavec-gafu-17.jpg)
+  Martin Netočný natírá okno galerie kefírem. Foto: archiv autorů
 -
