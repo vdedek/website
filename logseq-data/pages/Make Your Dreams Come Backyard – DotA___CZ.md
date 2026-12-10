@@ -3,7 +3,6 @@ exhibition-context:: group
 name-en:: Make Your Dreams Come Backyard – DotA
 name-cz:: Nechte své sny přijít na dvorek – DotA
 year:: 2021
-language:: Czech
 author:: Viktor Dedek
 materials:: železné sádrokartonové profily, bednicí desky, lešení, elektrická svíčka
 description:: instalace / dějiště setkání uzavřené skupiny hostů, kteří spolu hrají Dotu 2

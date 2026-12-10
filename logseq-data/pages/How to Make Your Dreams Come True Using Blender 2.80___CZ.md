@@ -3,7 +3,6 @@ exhibition-context:: solo
 name-en:: How to Make Your Dreams Come True Using Blender 2.80
 name-cz:: How to Make Your Dreams Come True Using Blender 2.80
 year:: 2019
-language:: Czech
 author:: Viktor Dedek
 materials:: nábytek, projektory, počítače, 3D software, coworkingový prostor
 description:: veřejný coworking zdarma – nábytek, wifi, káva; pravidelné živé tutoriály, projekce, obsah pro sociální sítě

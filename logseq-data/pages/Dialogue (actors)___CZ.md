@@ -3,7 +3,6 @@ exhibition-context:: group
 name-en:: Dialogue (actors)
 name-cz:: Dialog (herci)
 year:: 2017
-language:: Czech
 author:: Viktor Dedek
 materials:: živá performance pro dva herce, vodní plocha (jezero, rybník)
 description:: Performance o komunikaci a nedorozumění přes fyzickou překážku – vizuální dialog dvou herců oddělených vodou

@@ -3,7 +3,7 @@ exhibition-context:: group
 name-en:: Make Your Dreams Come Backyard
 name-cz:: Nechte své sny přijít na dvorek
 year:: 2020
-language:: Czech
+language:: English
 author:: Viktor Dedek
 collaboration:: Dan (kamarád z dětství), bratr, máma
 materials:: lešení, lakované kapa desky, provázky z PET lahví, masivní dřevo, stará podlahová prkna, žebřík

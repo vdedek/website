@@ -3,7 +3,6 @@ exhibition-context::
 name-en:: Skeleton. Episode Two of the Euromedieval Saga
 name-cz:: Kostlivec. Druhý díl z eurostředověké ságy
 year:: 2021, 2022
-language:: Czech
 author:: [[Jan Boháč]], [[Viktor Dedek]]
 collaboration:: [[Jan Boháč]]
 curated-by:: Edith Jeřábková

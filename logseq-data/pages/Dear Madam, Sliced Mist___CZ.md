@@ -1,7 +1,6 @@
 type:: exhibition, installation, performance
 exhibition-context:: group
 year:: 2016
-language:: Czech
 author:: Yuri Beryozkin, Vít Čechmánek, Viktor Dedek, Barbora Dayef, Linda Hauerová, Lukáš Hofmann, Jan Hrubeš, Adam Chmiel, Markéta Oplištilová, Sláva Sobotovičová
 curated-by:: Yuri Beryozkin, Vít Čechmánek, Viktor Dedek, Barbora Dayef, Linda Hauerová, Lukáš Hofmann, Jan Hrubeš, Adam Chmiel, Markéta Oplištilová, Sláva Sobotovičová
 name-en:: Dear Madam, Sliced Mist

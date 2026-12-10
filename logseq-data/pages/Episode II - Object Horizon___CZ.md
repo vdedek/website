@@ -3,7 +3,6 @@ exhibition-context:: group
 name-en:: Episode II - Object Horizon
 name-cz:: Epizoda II. – Horizont předmětu
 year:: 2015
-language:: Czech
 author:: Viktor Dedek
 collaboration:: Matěj Bílek, Jan Boháč, Josef Frühauf, Edith Jeřábková, Stanislava Karbušická, Martina Kocmanová, Kryštof Kučera, Dominik Lang, Jonáš Richter, Anna Ročňová, Tatiana Nikulina
 description:: pokračování výstavy Epizoda I. – Sbírka v muzeu

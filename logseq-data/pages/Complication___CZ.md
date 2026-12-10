@@ -3,7 +3,7 @@ exhibition-context:: solo
 name-en:: Complication
 name-cz:: Komplikace
 year:: 2018
-language:: Czech
+language:: English
 author:: [[Viktor Dedek]]
 collaboration:: 
 curated-by:: Jonáš Richter

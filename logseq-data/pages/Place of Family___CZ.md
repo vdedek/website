@@ -1,7 +1,6 @@
 type:: installation, audio
 exhibition-context:: solo, group
 year:: 2019
-language:: Czech
 name-en:: Place of Family
 name-cz:: Místo rodiny
 author:: [[Viktor Dedek]]
