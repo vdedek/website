@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Changeling (GAFU) - Viktor Dedek</title>
+  <meta name="description" content="výstava ve dvojici s Romanem Štětinou, kurátor Martin Netočný; Dedkův zvukový cyklus Měňavec z osobních rádií, Štětinův objektový soubor Hodiny kresby">
+  <meta name="author" content="Viktor Dedek">
+  <meta name="keywords" content="installation, object, audio, voice, gaming, narrative, player, transformation, collaboration, Viktor Dedek, contemporary art, artistic research">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Changeling (GAFU) - Viktor Dedek">
+  <meta property="og:description" content="výstava ve dvojici s Romanem Štětinou, kurátor Martin Netočný; Dedkův zvukový cyklus Měňavec z osobních rádií, Štětinův objektový soubor Hodiny kresby">
+  <meta property="og:image" content="https://viktordedek.com/assets/images/Changeling-gafu/full/changeling-gafu-1-full.jpg">
+  <meta property="og:url" content="https://viktordedek.com/cz/projects/menavec-gafu.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Changeling (GAFU) - Viktor Dedek">
+  <meta name="twitter:description" content="výstava ve dvojici s Romanem Štětinou, kurátor Martin Netočný; Dedkův zvukový cyklus Měňavec z osobních rádií, Štětinův objektový soubor Hodiny kresby">
+  <meta name="twitter:image" content="https://viktordedek.com/assets/images/Changeling-gafu/full/changeling-gafu-1-full.jpg">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://viktordedek.com/cz/projects/menavec-gafu.html">
+  
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T3FQJZGC5M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T3FQJZGC5M');
+  </script>
+  
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "VisualArtwork",
+  "name": "Changeling (GAFU)",
+  "creator": {
+    "@type": "Person",
+    "name": "Viktor Dedek",
+    "url": "https://viktordedek.com"
+  },
+  "dateCreated": "2026",
+  "artMedium": "installation, audio",
+  "url": "https://viktordedek.com/en/projects/menavec-gafu.html",
+  "image": "https://viktordedek.com/assets/images/Changeling-gafu/full/changeling-gafu-1-full.jpg",
+  "description": "výstava ve dvojici s Romanem Štětinou, kurátor Martin Netočný; Dedkův zvukový cyklus Měňavec z osobních rádií, Štětinův objektový soubor Hodiny kresby",
+  "material": "dvě platformy odvozené z eukleidovské geometrie, dvě osobní rádia, audio, sádrové objekty, silikonový polymer",
+  "workPresented": [
+    {
+      "@type": "ExhibitionEvent",
+      "name": "Listopad-Prosinec 2026: Výstava ve dvojici \"Měňavec\", GAFU, Ostrava",
+      "location": {
+        "@type": "Place",
+        "name": "GAFU – Galerie Fakulty umění Ostravské univerzity (budova CU)",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ostrava",
+          "addressCountry": "Česká republika"
+        }
+      },
+      "startDate": "Nov 11th, 2026",
+      "endDate": "Dec 18th, 2026"
+    }
+  ]
+}
+  </script>
+  
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="work-page project-page">
+  <!-- Rain Container -->
+  <div class="rain-container" id="rainContainer"></div>
+
+  <!-- Gallery Modal -->
+  <div id="galleryModal" class="gallery-modal">
+    <span class="gallery-close">&times;</span>
+    <button class="gallery-nav gallery-prev">&#10094;</button>
+    <button class="gallery-nav gallery-next">&#10095;</button>
+    <div class="gallery-modal-content">
+      <img id="galleryImage" src="" alt="">
+    </div>
+    <div class="gallery-counter">
+      <span id="galleryCounter">1 / 17</span>
+    </div>
+  </div>
+
+  <nav class="nav-area">
+    <table class="nav-table" cellspacing="1" cellpadding="0">
+      <tr>
+        <td class="nav-cell">
+          <a href="../work.html" class="nav-link">
+            <img src="../../assets/gif_intro/Lightningfast1.gif" alt="Work" class="nav-gif">
+          </a>
+        </td>
+        <td class="nav-cell">
+          <a href="../progress.html" class="nav-link">
+            <img src="../../assets/gif_intro/rollingpin_rolling_lg_clr.gif" alt="Progress" class="nav-gif">
+          </a>
+        </td>
+        <td class="nav-cell">
+          <a href="../about.html" class="nav-link">
+            <img src="../../assets/gif_intro/anm_torch.gif" alt="About" class="nav-gif">
+          </a>
+        </td>
+      </tr>
+    </table>
+    
+    <div class="filter-table-wrapper">
+      <div class="scroll-left"></div>
+      <div class="scroll-right"></div>
+      <table class="filter-table" cellspacing="1" cellpadding="0">
+        <tr>
+          <td class="filter-cell">Hidden</td>
+        </tr>
+      </table>
+    </div>
+  </nav>
+
+  <table class="projects-table" cellspacing="1" cellpadding="0">
+    <!-- Project Title -->
+    <tr>
+      <td class="content-cell">
+        <h1 class="project-title">▓ Changeling (GAFU)</h1>
+      </td>
+    </tr>
+    <!-- Hero Image -->
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <div class="hero-image" style="margin: 0; padding: 0;" onclick="openGallery(0)">
+          <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-1-full.jpg" alt="Changeling (GAFU) hero image" title="Měňavec, nápis na skle galerie" style="width: 100%; height: auto; display: block;">
+        </div>
+      </td>
+    </tr>
+    <!-- Project Info -->
+    
+    <tr>
+      <td class="content-cell">
+        <div class="metadata-chips-container">
+          <span class="metadata-chip">Typ: Group Exhibition</span> <span class="metadata-chip">Rok: 2026</span> <span class="metadata-chip">Autoři: Viktor Dedek, Roman Štětina</span> <span class="metadata-chip">Materiály: dvě platformy odvozené z eukleidovské geometrie, dvě osobní rádia, audio, sádrové objekty, silikonový polymer</span> <a href="https://soundcloud.com/viktor-dedek-106155248/menavec-changeling-radio-cut" target="_blank" class="metadata-chip metadata-chip-link"><span class="emoji-icon">🔊</span> Poslechnout si (CZ) ↗</a>
+        </div>
+      </td>
+    </tr>
+
+
+        <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Historie výstav</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="https://fu.osu.cz/33785/roman-stetina-a-viktor-dedek-menavec/" target="_blank" class="metadata-chip metadata-chip-link" style="display: block; text-align: left; padding: 12px 16px; margin: 8px 0;">
+          Listopad-Prosinec 2026: Výstava ve dvojici "Měňavec", GAFU, Ostrava<br>GAFU – Galerie Fakulty umění Ostravské univerzity (budova CU), Ostrava, Česká republika<br>Curated by: Martin Netočný ↗
+        </a>
+      </td>
+    </tr>
+
+    <!-- O výstavě -->
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">O výstavě</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">Měňavec je výstava Viktora Dedka a Romana Štětiny v kurátorské koncepci Martina Netočného v GAFU, Galerii Fakulty umění Ostravské univerzity. Jejím tematickým východiskem je formování identity jedince ve virtuálním světě, které ohledává pomocí strategií stínujících digitální povahu mediasféry analogově: z odstupu rozhlasového pořadu (Dedek) a skrze kineticky aktivní objekty (Štětina).</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">Výstavu tvoří dvě platformy odvozené z tvarosloví eukleidovské geometrie, kruhová a podélný kvádr. Jejich svrchní plochy slouží jako místa k sezení, jako piedestal pro mnohačetný objektový soubor Romana Štětiny Hodiny kresby (2015, sádrové objekty, silikonový polymer) a jako místo pro malá osobní rádia, která přehrávají zvukový cyklus Viktora Dedka Měňavec. Návštěvník je vtažen blíž, posadí se a rozhlédne: ocitá se uprostřed konstelace Štětinových objektů a z osobního rádia k němu doznívá Dedkova zvuková stopa.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">Název výstavy vychází z Dedkova díla <a href="menavec.html" target="_blank">Měňavec</a> (2024): vyprávění ve stylu rozhlasové hry o herní postavě, která umí přejímat vlastnosti jiných postav, metafoře proměnlivého pojetí identity v digitálním věku.</div>
+      </td>
+    </tr>
+
+    <!-- Kurátorský text, Martin Netočný (Read More) -->
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Kurátorský text, Martin Netočný</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell read-more-cell spacer-after">
+        <div class="body-text">Při základní kalkulaci rádiového signálu si inženýři povětšinou vystačí se zcela jednoduchou eukleidovskou geometrií. Čela vln emitovaných anténou je totiž možné chápat jako soustředné kružnice, které se od svého středu postupně rozpínají časem a prostorem. Na tomto principu jsou následně určovány dílčí parametry rádiových soustav, jako třeba vzdálenost mezi vysílačem a přijímačem, směr a úhel šíření signálu či odhad jeho intenzity. Eukleidovská geometrie však při navrhování těchto komunikačních technologií naráží také na své limity. Vlny se totiž při bližším pohledu nechovají pouze jako ohraničitelné a uzavřené objekty, jejichž dynamiku je možné přesně předpovídat.</div>
+        <details class="read-more-section">
+          <summary class="read-more-tab">
+            <svg class="read-more-borders" viewBox="0 0 100 25" preserveAspectRatio="none">
+              <line x1="12" y1="0" x2="88" y2="0" stroke="white" stroke-width="2" />
+              <line x1="12" y1="0" x2="0" y2="25" stroke="white" stroke-width="2" />
+              <line x1="88" y1="0" x2="100" y2="25" stroke="#808080" stroke-width="2" />
+            </svg>
+            <span class="read-more-text"></span>
+          </summary>
+          <div class="read-more-hidden">
+            <div class="body-text">Inženýři proto musí do svých výpočtů zahrnovat také situace, v nichž vlna vstupuje do vztahů se sebou samou a mění tak své vlastnosti. Tyto procesy se projevují zejména při jevech jako difrakce a interference, během kterých signál dosahuje míst, jež by v eukleidovském pohledu zůstávala zastíněná, a nabývá intenzit, jež by tento přístup nedokázal předpovědět. Navrhovat stabilní a funkční rádiové spojení tak zkrátka neznamená chápat vlnu výhradně jako pasivní objekt, ale rovněž jako fenomén s určitým vnitřním potenciálem, jehož vlastní fyzikální povaha spoluutváří způsoby, jimiž se šíří napříč světem.</div><div class="body-text">Pohrajme si nyní s vlastní představivostí: vykročme ze světa radiokomunikací do světa politické ekonomie a podívejme se na nastíněnou situaci prizmatem produkce a ziskovosti. S trochou nadsázky bychom totiž mohli tvrdit, že imanentní povaha vlny při pohybu časem a prostorem vytváří něco, co lze v analogii s ekonomickým slovníkem chápat jako nadhodnotu. Je však žádoucí hovořit o stejném typu nadhodnoty, o jejíž přivlastnění se po staletí vedl lítý sociální boj a jejíž produkci se soustavně dařilo zvyšovat zefektivňováním továrních postupů? Můžeme vnitřní potenciál difrakce a interference rádiového signálu srovnat s industriálním spojováním různých kusů materiálu do celistvých a obchodovatelných tovarů?</div><div class="body-text">Odpovězme, že spíše nikoliv. Montážní linka totiž už od pohledu představuje odlišnou strategii zhodnocování, která ze své podstaty vyrůstá z praxe šroubování, bušení a ohýbání – tedy z cíleného působení jedné síly proti druhé. Produktivním momentem je zde vnější formování, nikoli vnitřní a do jisté míry autonomní sebeproměňování. Eukleidovská geometrie a mechanika těles zkrátka při fabrikaci hrají prim. Jako by navzdory svému kulturnímu stáří i nadále určovaly organizaci práce napříč posledními staletími. Jako by bylo možné do světa chrlit stále vyšší počty rychlých aut, nepromokavých bot či levných pecnů chleba – a to především díky vynalézání stále důmyslnějších kombinací v abstraktních modelech.</div><div class="body-text">Patrné je to rovněž v myšlení průkopníků vědeckého řízení práce, jakými byli Frederick Winslow Taylor či Frank a Lillian Gilbrethovi. Ti totiž předpokládali, že pracovní činnost lze za účelem zvýšení produktivity rozložit na jednotlivé úkony a optimalizovat jejich uspořádání. Praktické vědění dělníků proto převáděli do mechanických postupů, které byly lépe měřitelné a řiditelné. Přehlíželi přitom však, že produktivita vyrůstá i ze zkušeností, které si pracující osvojují v průběhu činnosti podvědomě a které se podílejí na jejich jednání, aniž by je bylo možné racionalizovat. Každá choreografická sestava u výrobního pásu aplikovaná z vnějšku totiž stimuluje tvorbu vnitřního poznání, jež vzdoruje převedení do explicitních pravidel.</div><div class="body-text">Rozpoznání drobné závady dle změn ve vibracích stroje či intuitivní odhad tlaku potřebného k ohnutí plechu – to jsou příklady produkce nadhodnoty, o nichž chce tato výstava uvažovat pomocí difrakce a interference rádiových vln. Jde právě o ten typ nadhodnoty, která vzniká jako vedlejší produkt mechanizace továrního provozu. Nadhodnoty, jejíž plný význam zůstává – tak jako šíření signálu za hranicemi eukleidovské geometrie – mimo uplatňované abstraktní principy. Nadhodnoty, která v podmínkách, kdy lidskou choreografickou sestavu u výrobního pásu střídá robotická, představuje poslední zdroj ekonomického zisku, na němž se i nadále může podílet člověk. Nikoli však už jako cvičenec, nýbrž jako člověk-měňavec.</div><div class="body-text">Tak jako galerií prostupuje struktura eukleidovské architektury a rádiové vlny v jejích záhybech vytvářejí pomyslnou difrakční a interferenční nadhodnotu, je i současná ekonomika rozdělena mezi dvě odlišné, ovšem vzájemně podmíněné sady praktik. Stejně jako v případě protagonistou prezentovaného narativu však ani dnes není rozhodnuto, zda lze pozici cvičence přenechat robotům a nadobro zaujmout pozici měňavce. Zda se dokážeme vyčlenit z mechanizovaného kolotoče výrobních směn a soustředit se na tvorbu zisku rozvíjením těch návyků, které nelze z podstaty řídit, nýbrž pouze iniciovat zvenčí. Skoro to vypadá, že se bojíme opustit staré a zakusit nové. Že jsme uvízli kdesi mezi Skyllou a Charybdou.</div><div class="body-text">A právě v tomto interregnu se chceme zastavit a podrobněji zkoumat, co vlastně znamená stávat se měňavcem.</div>
+          </div>
+        </details>
+      </td>
+    </tr>
+
+    
+    <!-- Documentation Gallery -->
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Dokumentace</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="image-caption">Instalace ⤵</div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-2-full.jpg" alt="Changeling (GAFU) view 1" title="Měňavec, GAFU Ostrava 2026" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(1)">
+        <div class="image-caption">↪ <span>Foto: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-3-full.jpg" alt="Changeling (GAFU) view 2" title="Měňavec, GAFU Ostrava 2026" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(2)">
+        <div class="image-caption">↪ <span>Foto: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-4-full.jpg" alt="Changeling (GAFU) view 3" title="Měňavec, GAFU Ostrava 2026" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(3)">
+        <div class="image-caption">↪ <span>Foto: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-5-full.jpg" alt="Changeling (GAFU) view 4" title="Měňavec, GAFU Ostrava 2026" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(4)">
+        <div class="image-caption">↪ <span>Foto: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-6-full.jpg" alt="Changeling (GAFU) view 5" title="Roman Štětina, Hodiny kresby (2015), na platformě" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(5)">
+        <div class="image-caption">↪ <span>Roman Štětina, Hodiny kresby (2015). Foto: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-7-full.jpg" alt="Changeling (GAFU) view 6" title="Osobní rádio přehrávající Měňavce" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(6)">
+        <div class="image-caption">↪ <span>Osobní rádio přehrávající Měňavce. Foto: Roman Štětina</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-8-full.jpg" alt="Changeling (GAFU) view 7" title="Kruhová platforma shora" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(7)">
+        <div class="image-caption">↪ <span>Kruhová platforma shora. Foto: archiv autorů</span></div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="image-caption">Vernisáž 11. listopadu 2026 ⤵</div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-9-full.jpg" alt="Changeling (GAFU) view 8" title="Vernisáž" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(8)">
+        <div class="image-caption">↪ <span>Foto: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-10-full.jpg" alt="Changeling (GAFU) view 9" title="Vernisáž" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(9)">
+        <div class="image-caption">↪ <span>Foto: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-11-full.jpg" alt="Changeling (GAFU) view 10" title="Vernisáž" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(10)">
+        <div class="image-caption">↪ <span>Foto: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="image-caption">Stavba výstavy ⤵</div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-12-full.jpg" alt="Changeling (GAFU) view 11" title="Stavba kruhové platformy" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(11)">
+        <div class="image-caption">↪ <span>Stavba kruhové platformy. Foto: archiv autorů</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-13-full.jpg" alt="Changeling (GAFU) view 12" title="Stavba platforem" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(12)">
+        <div class="image-caption">↪ <span>Foto: archiv autorů</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-14-full.jpg" alt="Changeling (GAFU) view 13" title="Práce na podélné platformě" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(13)">
+        <div class="image-caption">↪ <span>Foto: archiv autorů</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-15-full.jpg" alt="Changeling (GAFU) view 14" title="Podélná platforma před vernisáží" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(14)">
+        <div class="image-caption">↪ <span>Foto: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-16-full.jpg" alt="Changeling (GAFU) view 15" title="Rozmisťování Hodin kresby na kruhové platformě" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(15)">
+        <div class="image-caption">↪ <span>Rozmisťování Hodin kresby na kruhové platformě. Foto: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-17-full.jpg" alt="Changeling (GAFU) view 16" title="Lepení nápisu na okno galerie" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(16)">
+        <div class="image-caption">↪ <span>Lepení nápisu na okno galerie. Foto: archiv autorů</span></div>
+      </td>
+    </tr>
+
+  
+  <!-- Related Projects Table (Auto-generated) -->
+  <table class="projects-table" cellspacing="1" cellpadding="0">
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Související projekty</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="changeling.html" class="related-project">
+          <span class="project-title">Changeling</span>
+          <span class="project-year">2024</span>
+        </a>
+        <div class="similarity-tags">#gaming, #narrative, #voice</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="you-open-your-mouth-and-eye-and-a-feeling-of-fear-grows-in-you-as-the-strong-hands-of-the-executioner-with-the-blue-hood-and-the-golden-hammer-take-hold-of-you.html" class="related-project">
+          <span class="project-title">YOU OPEN YOUR MOUTH AND EYE AND A FEELING OF FEAR GROWS IN YOU AS THE STRONG HANDS OF THE EXECUTIONER WITH THE BLUE HOOD AND THE GOLDEN HAMMER TAKE HOLD OF YOU</span>
+          <span class="project-year">2023</span>
+        </a>
+        <div class="similarity-tags">#collaboration, #narrative, #voice</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="ludomancer.html" class="related-project">
+          <span class="project-title">Ludomancer</span>
+          <span class="project-year">2023</span>
+        </a>
+        <div class="similarity-tags">#gaming, #narrative, #audio</div>
+      </td>
+    </tr>
+  </table>
+
+
+  <script src="../../assets/js/work.js"></script>
+  <script>
+    // Gallery functionality
+    const galleryImages = [
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-1-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-2-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-3-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-4-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-5-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-6-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-7-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-8-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-9-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-10-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-11-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-12-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-13-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-14-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-15-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-16-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-17-full.jpg"
+    ];
+    
+    let currentImageIndex = 0;
+    const modal = document.getElementById('galleryModal');
+    const modalImg = document.getElementById('galleryImage');
+    const counter = document.getElementById('galleryCounter');
+    
+    function openGallery(index) {
+      currentImageIndex = index;
+      modal.style.display = 'flex';
+      updateGalleryImage();
+    }
+    
+    function updateGalleryImage() {
+      modalImg.src = galleryImages[currentImageIndex];
+      counter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
+    }
+    
+    document.querySelector('.gallery-close').onclick = function() {
+      modal.style.display = 'none';
+    }
+    
+    document.querySelector('.gallery-prev').onclick = function() {
+      currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+      updateGalleryImage();
+    }
+    
+    document.querySelector('.gallery-next').onclick = function() {
+      currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+      updateGalleryImage();
+    }
+    
+    modal.onclick = function(event) {
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    }
+    
+    // Touch/Swipe support for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    modal.addEventListener('touchstart', function(event) {
+      touchStartX = event.changedTouches[0].screenX;
+    }, false);
+    
+    modal.addEventListener('touchend', function(event) {
+      touchEndX = event.changedTouches[0].screenX;
+      handleSwipe();
+    }, false);
+    
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      const diff = touchStartX - touchEndX;
+      
+      if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0) {
+          // Swipe left - next image
+          currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+          updateGalleryImage();
+        } else {
+          // Swipe right - previous image
+          currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+          updateGalleryImage();
+        }
+      }
+    }
+  </script>
+</body>
+</html>
+

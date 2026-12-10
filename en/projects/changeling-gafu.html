@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Changeling (GAFU) - Viktor Dedek</title>
+  <meta name="description" content="Changeling (Měňavec) is a two-person exhibition by Viktor Dedek and Roman Štětina, curated by Martin Netočný, at GAFU, the gallery of the Faculty of Fine Art...">
+  <meta name="author" content="Viktor Dedek">
+  <meta name="keywords" content="installation, object, audio, voice, gaming, narrative, player, transformation, collaboration, Viktor Dedek, contemporary art, artistic research">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Changeling (GAFU) - Viktor Dedek">
+  <meta property="og:description" content="Changeling (Měňavec) is a two-person exhibition by Viktor Dedek and Roman Štětina, curated by Martin Netočný, at GAFU, the gallery of the Faculty of Fine Art...">
+  <meta property="og:image" content="https://viktordedek.com/assets/images/Changeling-gafu/full/changeling-gafu-1-full.jpg">
+  <meta property="og:url" content="https://viktordedek.com/en/projects/changeling-gafu.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Changeling (GAFU) - Viktor Dedek">
+  <meta name="twitter:description" content="Changeling (Měňavec) is a two-person exhibition by Viktor Dedek and Roman Štětina, curated by Martin Netočný, at GAFU, the gallery of the Faculty of Fine Art...">
+  <meta name="twitter:image" content="https://viktordedek.com/assets/images/Changeling-gafu/full/changeling-gafu-1-full.jpg">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://viktordedek.com/en/projects/changeling-gafu.html">
+  
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T3FQJZGC5M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T3FQJZGC5M');
+  </script>
+  
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "VisualArtwork",
+  "name": "Changeling (GAFU)",
+  "creator": {
+    "@type": "Person",
+    "name": "Viktor Dedek",
+    "url": "https://viktordedek.com"
+  },
+  "dateCreated": "2026",
+  "artMedium": "installation, audio",
+  "url": "https://viktordedek.com/en/projects/changeling-gafu.html",
+  "image": "https://viktordedek.com/assets/images/Changeling-gafu/full/changeling-gafu-1-full.jpg",
+  "description": "two-person exhibition with Roman Štětina, curated by Martin Netočný; Dedek's audio cycle Changeling on personal radios, Štětina's object series Drawing Lessons",
+  "material": "two platforms derived from Euclidean geometry, two personal radios, audio, plaster objects, silicone polymer",
+  "workPresented": [
+    {
+      "@type": "ExhibitionEvent",
+      "name": "Nov-Dec 2026: Two-person exhibition \"Měňavec\", GAFU, Ostrava",
+      "location": {
+        "@type": "Place",
+        "name": "GAFU – Gallery of the Faculty of Fine Arts, University of Ostrava (CU building)",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ostrava",
+          "addressCountry": "Czech Republic"
+        }
+      },
+      "startDate": "Nov 11th, 2026",
+      "endDate": "Dec 18th, 2026"
+    }
+  ]
+}
+  </script>
+  
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="work-page project-page">
+  <!-- Rain Container -->
+  <div class="rain-container" id="rainContainer"></div>
+
+  <!-- Gallery Modal -->
+  <div id="galleryModal" class="gallery-modal">
+    <span class="gallery-close">&times;</span>
+    <button class="gallery-nav gallery-prev">&#10094;</button>
+    <button class="gallery-nav gallery-next">&#10095;</button>
+    <div class="gallery-modal-content">
+      <img id="galleryImage" src="" alt="">
+    </div>
+    <div class="gallery-counter">
+      <span id="galleryCounter">1 / 17</span>
+    </div>
+  </div>
+
+  <nav class="nav-area">
+    <table class="nav-table" cellspacing="1" cellpadding="0">
+      <tr>
+        <td class="nav-cell">
+          <a href="../work.html" class="nav-link">
+            <img src="../../assets/gif_intro/Lightningfast1.gif" alt="Work" class="nav-gif">
+          </a>
+        </td>
+        <td class="nav-cell">
+          <a href="../progress.html" class="nav-link">
+            <img src="../../assets/gif_intro/rollingpin_rolling_lg_clr.gif" alt="Progress" class="nav-gif">
+          </a>
+        </td>
+        <td class="nav-cell">
+          <a href="../about.html" class="nav-link">
+            <img src="../../assets/gif_intro/anm_torch.gif" alt="About" class="nav-gif">
+          </a>
+        </td>
+      </tr>
+    </table>
+    
+    <div class="filter-table-wrapper">
+      <div class="scroll-left"></div>
+      <div class="scroll-right"></div>
+      <table class="filter-table" cellspacing="1" cellpadding="0">
+        <tr>
+          <td class="filter-cell">Hidden</td>
+        </tr>
+      </table>
+    </div>
+  </nav>
+
+  <table class="projects-table" cellspacing="1" cellpadding="0">
+    <!-- Project Title -->
+    <tr>
+      <td class="content-cell">
+        <h1 class="project-title">▓ Changeling (GAFU)</h1>
+      </td>
+    </tr>
+    <!-- Hero Image -->
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <div class="hero-image" style="margin: 0; padding: 0;" onclick="openGallery(0)">
+          <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-1-full.jpg" alt="Changeling (GAFU) hero image" title="Měňavec, lettering on the gallery glass" style="width: 100%; height: auto; display: block;">
+        </div>
+      </td>
+    </tr>
+    <!-- Project Info -->
+    
+    <tr>
+      <td class="content-cell">
+        <div class="metadata-chips-container">
+          <span class="metadata-chip">Type: Group Exhibition</span> <span class="metadata-chip">Year: 2026</span> <span class="metadata-chip">Authors: Viktor Dedek, Roman Štětina</span> <span class="metadata-chip">Materials: two platforms derived from Euclidean geometry, two personal radios, audio, plaster objects, silicone polymer</span> <a href="https://soundcloud.com/viktor-dedek-106155248/menavec-changeling-radio-cut" target="_blank" class="metadata-chip metadata-chip-link"><span class="emoji-icon">🔊</span> Listen here (CZ) ↗</a>
+        </div>
+      </td>
+    </tr>
+
+
+        <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Exhibition History</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="https://fu.osu.cz/33785/roman-stetina-a-viktor-dedek-menavec/" target="_blank" class="metadata-chip metadata-chip-link" style="display: block; text-align: left; padding: 12px 16px; margin: 8px 0;">
+          Nov-Dec 2026: Two-person exhibition "Měňavec", GAFU, Ostrava<br>GAFU – Gallery of the Faculty of Fine Arts, University of Ostrava (CU building), Ostrava, Czech Republic<br>Curated by: Martin Netočný ↗
+        </a>
+      </td>
+    </tr>
+
+    <!-- About the exhibition -->
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">About the exhibition</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">Changeling (Měňavec) is a two-person exhibition by Viktor Dedek and Roman Štětina, curated by Martin Netočný, at GAFU, the gallery of the Faculty of Fine Arts of the University of Ostrava. Its starting point is the forming of an individual's identity in the virtual world, approached through strategies that shadow the digital nature of the mediasphere with analogue means: through the distance of a radio programme (Dedek) and through kinetically active objects (Štětina).</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">The exhibition is built from two platforms derived from the vocabulary of Euclidean geometry, a circular one and an elongated block. Their top surfaces serve as places to sit, as a pedestal for Roman Štětina's multi-part object series Drawing Lessons (2015, plaster objects, silicone polymer), and as the place for small personal radios playing Viktor Dedek's audio cycle Changeling. The visitor is drawn closer, sits down and looks around: they find themselves in the middle of a constellation of Štětina's objects, while Dedek's sound track fades in from a personal radio.</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="body-text">The title comes from Dedek's audio work <a href="changeling.html" target="_blank">Changeling</a> (2024): a radio-drama-style narrative about a game character able to take on the traits of other characters, a metaphor for the changeable concept of identity in the digital age.</div>
+      </td>
+    </tr>
+
+    <!-- Curatorial text by Martin Netočný (translated from Czech) (Read More) -->
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Curatorial text by Martin Netočný (translated from Czech)</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell read-more-cell spacer-after">
+        <div class="body-text">When calculating a radio signal, engineers mostly make do with entirely simple Euclidean geometry. The wavefronts emitted by an antenna can be understood as concentric circles that gradually expand from their centre through time and space. Partial parameters of radio systems are then determined on this principle, such as the distance between transmitter and receiver, the direction and angle of the signal's propagation or an estimate of its intensity. In designing these communication technologies, however, Euclidean geometry also runs into its limits. On closer inspection, waves do not behave only as delimitable and closed objects whose dynamics can be predicted precisely.</div>
+        <details class="read-more-section">
+          <summary class="read-more-tab">
+            <svg class="read-more-borders" viewBox="0 0 100 25" preserveAspectRatio="none">
+              <line x1="12" y1="0" x2="88" y2="0" stroke="white" stroke-width="2" />
+              <line x1="12" y1="0" x2="0" y2="25" stroke="white" stroke-width="2" />
+              <line x1="88" y1="0" x2="100" y2="25" stroke="#808080" stroke-width="2" />
+            </svg>
+            <span class="read-more-text"></span>
+          </summary>
+          <div class="read-more-hidden">
+            <div class="body-text">Engineers must therefore also include in their calculations situations in which a wave enters into relations with itself and thus changes its properties. These processes manifest especially in phenomena such as diffraction and interference, during which the signal reaches places that would remain shadowed in the Euclidean view, and attains intensities this approach could not predict. Designing a stable and functional radio link thus simply does not mean understanding the wave solely as a passive object, but also as a phenomenon with a certain inner potential, whose own physical nature co-shapes the ways in which it spreads across the world.</div><div class="body-text">Let us now play with our imagination: let us step out of the world of radio communications into the world of political economy and look at the outlined situation through the prism of production and profitability. With a bit of exaggeration we could claim that the immanent nature of the wave, moving through time and space, creates something that, by analogy with economic vocabulary, can be understood as surplus value. But is it desirable to speak of the same type of surplus value over whose appropriation a fierce social struggle has been waged for centuries, and whose production was steadily increased by making factory processes more efficient? Can we compare the inner potential of diffraction and interference of a radio signal with the industrial joining of different pieces of material into whole, tradeable commodities?</div><div class="body-text">Let us answer that we rather cannot. The assembly line represents, at first sight, a different strategy of valorisation, one that grows by its nature out of the practice of screwing, hammering and bending – that is, out of the targeted action of one force against another. The productive moment here is external forming, not inner and to some extent autonomous self-transformation. Euclidean geometry and the mechanics of bodies simply play first fiddle in fabrication. As if, despite their cultural age, they continued to determine the organisation of labour across recent centuries. As if it were possible to pour ever greater numbers of fast cars, waterproof shoes or cheap loaves of bread into the world – mainly thanks to inventing ever more ingenious combinations in abstract models.</div><div class="body-text">This is also evident in the thinking of the pioneers of scientific management, such as Frederick Winslow Taylor or Frank and Lillian Gilbreth. They assumed that, in order to increase productivity, work could be broken down into individual operations whose arrangement could be optimised. They therefore converted the practical knowledge of workers into mechanical procedures that were easier to measure and control. In doing so, however, they overlooked that productivity also grows out of experience that workers acquire subconsciously in the course of their activity, and that takes part in their actions without it being possible to rationalise it. Every choreographic routine at the production line applied from outside stimulates the creation of inner knowledge that resists translation into explicit rules.</div><div class="body-text">Recognising a small defect by changes in a machine's vibrations, or an intuitive estimate of the pressure needed to bend a sheet of metal – these are examples of the production of surplus value that this exhibition wants to think about through the diffraction and interference of radio waves. It is precisely the type of surplus value that arises as a by-product of the mechanisation of factory operation. A surplus value whose full meaning remains – like the spreading of a signal beyond the limits of Euclidean geometry – outside the abstract principles applied. A surplus value that, under conditions in which the human choreographic routine at the production line is replaced by a robotic one, represents the last source of economic profit in which a human can still take part. No longer, however, as a drill performer, but as a human-changeling.</div><div class="body-text">Just as the structure of Euclidean architecture permeates the gallery and radio waves create an imaginary diffraction and interference surplus value in its folds, today's economy too is divided between two different, yet mutually conditioned sets of practices. As in the case of the narrative presented by the protagonist, however, it is not decided even today whether the position of the drill performer can be left to robots and the position of the changeling taken up for good. Whether we can step out of the mechanised carousel of production shifts and concentrate on creating profit by developing those habits that by their nature cannot be controlled, only initiated from outside. It almost looks as if we are afraid to leave the old and experience the new. That we are stuck somewhere between Scylla and Charybdis.</div><div class="body-text">And it is precisely in this interregnum that we want to pause and examine more closely what it actually means to become a changeling.</div>
+          </div>
+        </details>
+      </td>
+    </tr>
+
+    
+    <!-- Documentation Gallery -->
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Documentation</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="image-caption">Installation ⤵</div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-2-full.jpg" alt="Changeling (GAFU) view 1" title="Changeling, GAFU Ostrava 2026" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(1)">
+        <div class="image-caption">↪ <span>Photo: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-3-full.jpg" alt="Changeling (GAFU) view 2" title="Changeling, GAFU Ostrava 2026" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(2)">
+        <div class="image-caption">↪ <span>Photo: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-4-full.jpg" alt="Changeling (GAFU) view 3" title="Changeling, GAFU Ostrava 2026" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(3)">
+        <div class="image-caption">↪ <span>Photo: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-5-full.jpg" alt="Changeling (GAFU) view 4" title="Changeling, GAFU Ostrava 2026" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(4)">
+        <div class="image-caption">↪ <span>Photo: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-6-full.jpg" alt="Changeling (GAFU) view 5" title="Roman Štětina, Drawing Lessons (2015), on the platform" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(5)">
+        <div class="image-caption">↪ <span>Roman Štětina, Drawing Lessons (2015). Photo: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-7-full.jpg" alt="Changeling (GAFU) view 6" title="Personal radio playing Changeling" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(6)">
+        <div class="image-caption">↪ <span>Personal radio playing Changeling. Photo: Roman Štětina</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-8-full.jpg" alt="Changeling (GAFU) view 7" title="The circular platform from above" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(7)">
+        <div class="image-caption">↪ <span>The circular platform from above. Photo: archive of the authors</span></div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="image-caption">Opening, 11 November 2026 ⤵</div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-9-full.jpg" alt="Changeling (GAFU) view 8" title="Opening" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(8)">
+        <div class="image-caption">↪ <span>Photo: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-10-full.jpg" alt="Changeling (GAFU) view 9" title="Opening" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(9)">
+        <div class="image-caption">↪ <span>Photo: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-11-full.jpg" alt="Changeling (GAFU) view 10" title="Opening" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(10)">
+        <div class="image-caption">↪ <span>Photo: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <div class="image-caption">Building the exhibition ⤵</div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-12-full.jpg" alt="Changeling (GAFU) view 11" title="Building the circular platform" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(11)">
+        <div class="image-caption">↪ <span>Building the circular platform. Photo: archive of the authors</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-13-full.jpg" alt="Changeling (GAFU) view 12" title="Building the platforms" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(12)">
+        <div class="image-caption">↪ <span>Photo: archive of the authors</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-14-full.jpg" alt="Changeling (GAFU) view 13" title="Working on the elongated platform" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(13)">
+        <div class="image-caption">↪ <span>Photo: archive of the authors</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-15-full.jpg" alt="Changeling (GAFU) view 14" title="The elongated platform before the opening" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(14)">
+        <div class="image-caption">↪ <span>Photo: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-16-full.jpg" alt="Changeling (GAFU) view 15" title="Placing Drawing Lessons on the circular platform" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(15)">
+        <div class="image-caption">↪ <span>Placing Drawing Lessons on the circular platform. Photo: Viktor Dedek</span></div>
+      </td>
+    </tr>
+    <tr class="project-cell visible">
+      <td style="padding: 0 1px 1px 0;">
+        <img src="../../assets/images/Changeling-gafu/full/changeling-gafu-17-full.jpg" alt="Changeling (GAFU) view 16" title="Applying the lettering on the gallery window" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(16)">
+        <div class="image-caption">↪ <span>Applying the lettering on the gallery window. Photo: archive of the authors</span></div>
+      </td>
+    </tr>
+
+  
+  <!-- Related Projects Table (Auto-generated) -->
+  <table class="projects-table" cellspacing="1" cellpadding="0">
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Related Projects</h2>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="changeling.html" class="related-project">
+          <span class="project-title">Changeling</span>
+          <span class="project-year">2024</span>
+        </a>
+        <div class="similarity-tags">#installation, #player, #audio</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="you-open-your-mouth-and-eye-and-a-feeling-of-fear-grows-in-you-as-the-strong-hands-of-the-executioner-with-the-blue-hood-and-the-golden-hammer-take-hold-of-you.html" class="related-project">
+          <span class="project-title">YOU OPEN YOUR MOUTH AND EYE AND A FEELING OF FEAR GROWS IN YOU AS THE STRONG HANDS OF THE EXECUTIONER WITH THE BLUE HOOD AND THE GOLDEN HAMMER TAKE HOLD OF YOU</span>
+          <span class="project-year">2023</span>
+        </a>
+        <div class="similarity-tags">#audio, #collaboration, #transformation</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <a href="ludomancer.html" class="related-project">
+          <span class="project-title">Ludomancer</span>
+          <span class="project-year">2023</span>
+        </a>
+        <div class="similarity-tags">#installation, #player, #object</div>
+      </td>
+    </tr>
+  </table>
+
+
+  <script src="../../assets/js/work.js"></script>
+  <script>
+    // Gallery functionality
+    const galleryImages = [
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-1-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-2-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-3-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-4-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-5-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-6-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-7-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-8-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-9-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-10-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-11-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-12-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-13-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-14-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-15-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-16-full.jpg",
+      "../../assets/images/Changeling-gafu/full/changeling-gafu-17-full.jpg"
+    ];
+    
+    let currentImageIndex = 0;
+    const modal = document.getElementById('galleryModal');
+    const modalImg = document.getElementById('galleryImage');
+    const counter = document.getElementById('galleryCounter');
+    
+    function openGallery(index) {
+      currentImageIndex = index;
+      modal.style.display = 'flex';
+      updateGalleryImage();
+    }
+    
+    function updateGalleryImage() {
+      modalImg.src = galleryImages[currentImageIndex];
+      counter.textContent = `${currentImageIndex + 1} / ${galleryImages.length}`;
+    }
+    
+    document.querySelector('.gallery-close').onclick = function() {
+      modal.style.display = 'none';
+    }
+    
+    document.querySelector('.gallery-prev').onclick = function() {
+      currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+      updateGalleryImage();
+    }
+    
+    document.querySelector('.gallery-next').onclick = function() {
+      currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+      updateGalleryImage();
+    }
+    
+    modal.onclick = function(event) {
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    }
+    
+    // Touch/Swipe support for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    modal.addEventListener('touchstart', function(event) {
+      touchStartX = event.changedTouches[0].screenX;
+    }, false);
+    
+    modal.addEventListener('touchend', function(event) {
+      touchEndX = event.changedTouches[0].screenX;
+      handleSwipe();
+    }, false);
+    
+    function handleSwipe() {
+      const swipeThreshold = 50;
+      const diff = touchStartX - touchEndX;
+      
+      if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0) {
+          // Swipe left - next image
+          currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+          updateGalleryImage();
+        } else {
+          // Swipe right - previous image
+          currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+          updateGalleryImage();
+        }
+      }
+    }
+  </script>
+</body>
+</html>
+
