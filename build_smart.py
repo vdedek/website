@@ -1713,7 +1713,7 @@ def generate_sitemap():
         for potential_md in LOGSEQ_DIR.glob('*.md'):
             if potential_md.stem.startswith('_'):
                 continue
-            potential_slug = slugify(potential_md.stem)
+            potential_slug = slugify(urllib.parse.unquote(potential_md.stem))
             if potential_slug == html_slug:
                 try:
                     with open(potential_md, 'r', encoding='utf-8') as f:
@@ -1843,7 +1843,7 @@ def generate_work_html():
         for potential_md in LOGSEQ_DIR.glob('*.md'):
             if potential_md.stem.startswith('_'):
                 continue
-            potential_slug = slugify(potential_md.stem)
+            potential_slug = slugify(urllib.parse.unquote(potential_md.stem))
             if potential_slug == html_slug:
                 md_file = potential_md
                 break
