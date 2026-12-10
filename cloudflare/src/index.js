@@ -1,8 +1,10 @@
-// Runs only for requests that match no static file (html_handling is "none",
+// Runs for every request that matches no static file (html_handling is "none",
 // so every page is served at its .html URL, with no redirect).
+// not_found_handling must stay "none": with "404-page", Cloudflare answers
+// browser navigations itself and never calls this Worker, so "/" became a 404.
 //   /some/dir/    -> /some/dir/index.html, if it exists
 //   /en/work      -> 301 to /en/work.html, if that page exists
-//   anything else -> the 404 page
+//   anything else -> /404.html with status 404
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -15,6 +17,7 @@ export default {
       const res = await get(url.pathname + ".html");
       if (res.ok) return Response.redirect(url.origin + url.pathname + ".html" + url.search, 301);
     }
-    return env.ASSETS.fetch(request);
+    const page = await env.ASSETS.fetch(new Request(new URL("/404.html", url.origin), request));
+    return new Response(page.body, { status: 404, headers: page.headers });
   },
 };
