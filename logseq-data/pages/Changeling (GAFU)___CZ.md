@@ -6,7 +6,7 @@ year:: 2026
 language:: Czech
 author:: Viktor Dedek, Roman Štětina
 curated-by:: Martin Netočný
-materials:: dvě platformy odvozené z eukleidovské geometrie, dvě osobní rádia, audio, sádrové objekty, silikonový polymer
+materials:: tažený a točený sádrový profil (kruh o průměru asi 2 m, kvádr dlouhý asi 2,5 m), dvě osobní rádia, audio, sádrové objekty, silikonový polymer
 description:: výstava ve dvojici s Romanem Štětinou, kurátor Martin Netočný; Dedkův zvukový cyklus Měňavec z osobních rádií, Štětinův objektový soubor Hodiny kresby
 audio-url-cz:: https://soundcloud.com/viktor-dedek-106155248/menavec-changeling-radio-cut
 link:: [Roman Štětina a Viktor Dedek: Měňavec | Fakulta umění OU](https://fu.osu.cz/33785/roman-stetina-a-viktor-dedek-menavec/)
@@ -18,7 +18,7 @@ featured:: yes
 - exhibitions::
 	- Listopad-Prosinec 2026: Výstava ve dvojici "Měňavec", GAFU, Ostrava
 	  start:: [[Nov 11th, 2026]]
-	  end:: [[Dec 18th, 2026]]
+	  end:: [[Dec 12th, 2026]]
 	  place:: GAFU – Galerie Fakulty umění Ostravské univerzity (budova CU)
 	  town:: Ostrava
 	  country:: Česká republika
@@ -26,8 +26,9 @@ featured:: yes
 	  curated-by:: Martin Netočný
 	  link:: [Roman Štětina a Viktor Dedek: Měňavec](https://fu.osu.cz/33785/roman-stetina-a-viktor-dedek-menavec/)
 - #### O výstavě
-	- Měňavec je výstava Viktora Dedka a Romana Štětiny v kurátorské koncepci Martina Netočného v GAFU, Galerii Fakulty umění Ostravské univerzity. Jejím tematickým východiskem je formování identity jedince ve virtuálním světě, které ohledává pomocí strategií stínujících digitální povahu mediasféry analogově: z odstupu rozhlasového pořadu (Dedek) a skrze kineticky aktivní objekty (Štětina).
-	- Výstavu tvoří dvě platformy odvozené z tvarosloví eukleidovské geometrie, kruhová a podélný kvádr. Jejich svrchní plochy slouží jako místa k sezení, jako piedestal pro mnohačetný objektový soubor Romana Štětiny Hodiny kresby (2015, sádrové objekty, silikonový polymer) a jako místo pro malá osobní rádia, která přehrávají zvukový cyklus Viktora Dedka Měňavec. Návštěvník je vtažen blíž, posadí se a rozhlédne: ocitá se uprostřed konstelace Štětinových objektů a z osobního rádia k němu doznívá Dedkova zvuková stopa.
+	- Měňavec je výstava Viktora Dedka a Romana Štětiny v kurátorské koncepci Martina Netočného v GAFU, Galerii Fakulty umění Ostravské univerzity (11. 11. – 12. 12. 2026). Jejím tematickým východiskem je formování identity jedince ve virtuálním světě, které ohledává pomocí strategií stínujících digitální povahu mediasféry analogově: z odstupu rozhlasového pořadu (Dedek) a skrze kineticky aktivní objekty (Štětina).
+	- Výstavu tvoří dva velké objekty obřího měřítka, tažený a točený sádrový profil: kruh o průměru asi 2 m a kvádr dlouhý asi 2,5 m. Viktor Dedek je táhl a točil přímo na místě v galerii; udělat je takto byla jeho iniciativa. Dá se na nich sedět a poslouchat osobní rádia, která přehrávají Dedkův zvukový cyklus Měňavec.
+	- Na obou sádrových tvarech jsou rozmístěné objekty Romana Štětiny z cyklu Hodiny kresby (2015), po kterých se rozlévá „inteligentní plastelína“ (silikonový polymer).
 	- Název výstavy vychází z Dedkova díla [Měňavec](menavec.html) (2024): vyprávění ve stylu rozhlasové hry o herní postavě, která umí přejímat vlastnosti jiných postav, metafoře proměnlivého pojetí identity v digitálním věku.
 - #### Kurátorský text, Martin Netočný:
   show-first-paragraph:: true
@@ -50,12 +51,12 @@ featured:: yes
   Foto: Viktor Dedek
 - ![Měňavec, GAFU Ostrava 2026](../assets/menavec-gafu-05.jpg)
   Foto: Viktor Dedek
-- ![Roman Štětina, Hodiny kresby (2015), na platformě](../assets/menavec-gafu-06.jpg)
-  Roman Štětina, Hodiny kresby (2015). Foto: Viktor Dedek
+- ![Roman Štětina, Hodiny kresby (2015), na sádrovém kvádru](../assets/menavec-gafu-06.jpg)
+  Roman Štětina, Hodiny kresby (2015), na taženém sádrovém kvádru. Foto: Viktor Dedek
 - ![Osobní rádio přehrávající Měňavce](../assets/menavec-gafu-07.jpg)
-  Osobní rádio přehrávající Měňavce. Foto: Roman Štětina
-- ![Kruhová platforma shora](../assets/menavec-gafu-08.jpg)
-  Kruhová platforma shora. Foto: archiv autorů
+  Osobní rádio přehrávající Měňavce na sádrovém kvádru. Foto: Roman Štětina
+- ![Točený sádrový kruh shora](../assets/menavec-gafu-08.jpg)
+  Točený sádrový kruh (průměr asi 2 m) s Hodinami kresby, pohled shora. Foto: archiv autorů
 - Vernisáž 11. listopadu 2026
 - ![Vernisáž](../assets/menavec-gafu-09.jpg)
   Foto: Viktor Dedek
@@ -64,16 +65,16 @@ featured:: yes
 - ![Vernisáž](../assets/menavec-gafu-11.jpg)
   Foto: Viktor Dedek
 - Stavba výstavy
-- ![Stavba kruhové platformy](../assets/menavec-gafu-12.jpg)
-  Stavba kruhové platformy. Foto: archiv autorů
-- ![Stavba platforem](../assets/menavec-gafu-13.jpg)
-  Foto: archiv autorů
-- ![Práce na podélné platformě](../assets/menavec-gafu-14.jpg)
-  Foto: archiv autorů
-- ![Podélná platforma před vernisáží](../assets/menavec-gafu-15.jpg)
-  Foto: Viktor Dedek
-- ![Rozmisťování Hodin kresby na kruhové platformě](../assets/menavec-gafu-16.jpg)
-  Rozmisťování Hodin kresby na kruhové platformě. Foto: Viktor Dedek
+- ![Příprava točení sádrového kruhu na místě](../assets/menavec-gafu-12.jpg)
+  Příprava točení sádrového kruhu na místě. Foto: archiv autorů
+- ![Točení sádrového kruhu na místě](../assets/menavec-gafu-13.jpg)
+  Točení sádrového kruhu na místě. Foto: archiv autorů
+- ![Tažení sádrového kvádru na místě](../assets/menavec-gafu-14.jpg)
+  Tažení sádrového kvádru (asi 2,5 m) na místě. Foto: archiv autorů
+- ![Sádrový kvádr před vernisáží](../assets/menavec-gafu-15.jpg)
+  Tažený sádrový kvádr před vernisáží. Foto: Viktor Dedek
+- ![Rozmisťování Hodin kresby na sádrovém kruhu](../assets/menavec-gafu-16.jpg)
+  Rozmisťování Hodin kresby na sádrovém kruhu. Foto: Viktor Dedek
 - ![Lepení nápisu na okno galerie](../assets/menavec-gafu-17.jpg)
   Lepení nápisu na okno galerie. Foto: archiv autorů
 -

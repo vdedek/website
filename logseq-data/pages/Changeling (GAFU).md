@@ -6,7 +6,7 @@ year:: 2026
 language:: Czech
 author:: Viktor Dedek, Roman Štětina
 curated-by:: Martin Netočný
-materials:: two platforms derived from Euclidean geometry, two personal radios, audio, plaster objects, silicone polymer
+materials:: run and turned plaster profiles (circle approx. 2 m in diameter, block approx. 2.5 m long), two personal radios, audio, plaster objects, silicone polymer
 description:: two-person exhibition with Roman Štětina, curated by Martin Netočný; Dedek's audio cycle Changeling on personal radios, Štětina's object series Drawing Lessons
 audio-url-cz:: Listen here (CZ) | https://soundcloud.com/viktor-dedek-106155248/menavec-changeling-radio-cut
 link:: [Roman Štětina a Viktor Dedek: Měňavec | Faculty of Fine Arts, University of Ostrava](https://fu.osu.cz/33785/roman-stetina-a-viktor-dedek-menavec/)
@@ -18,7 +18,7 @@ featured:: yes
 - exhibitions::
 	- Nov-Dec 2026: Two-person exhibition "Měňavec", GAFU, Ostrava
 	  start:: [[Nov 11th, 2026]]
-	  end:: [[Dec 18th, 2026]]
+	  end:: [[Dec 12th, 2026]]
 	  place:: GAFU – Gallery of the Faculty of Fine Arts, University of Ostrava (CU building)
 	  town:: Ostrava
 	  country:: Czech Republic
@@ -26,10 +26,11 @@ featured:: yes
 	  curated-by:: Martin Netočný
 	  link:: [Roman Štětina a Viktor Dedek: Měňavec](https://fu.osu.cz/33785/roman-stetina-a-viktor-dedek-menavec/)
 - #### About the exhibition
-	- Changeling (Měňavec) is a two-person exhibition by Viktor Dedek and Roman Štětina, curated by Martin Netočný, at GAFU, the gallery of the Faculty of Fine Arts of the University of Ostrava. Its starting point is the forming of an individual's identity in the virtual world, approached through strategies that shadow the digital nature of the mediasphere with analogue means: through the distance of a radio programme (Dedek) and through kinetically active objects (Štětina).
-	- The exhibition is built from two platforms derived from the vocabulary of Euclidean geometry, a circular one and an elongated block. Their top surfaces serve as places to sit, as a pedestal for Roman Štětina's multi-part object series Drawing Lessons (2015, plaster objects, silicone polymer), and as the place for small personal radios playing Viktor Dedek's audio cycle Changeling. The visitor is drawn closer, sits down and looks around: they find themselves in the middle of a constellation of Štětina's objects, while Dedek's sound track fades in from a personal radio.
+	- Changeling (Měňavec) is a two-person exhibition by Viktor Dedek and Roman Štětina, curated by Martin Netočný, at GAFU, the gallery of the Faculty of Fine Arts of the University of Ostrava, from 11 November to 12 December 2026. Its starting point is the forming of an individual's identity in the virtual world, approached through strategies that shadow the digital nature of the mediasphere with analogue means: through the distance of a radio programme (Dedek) and through kinetically active objects (Štětina).
+	- The exhibition is built around two large objects of giant scale, run and turned plaster profiles: a circle about 2 m in diameter and a block about 2.5 m long. Viktor Dedek ran and turned them directly on site in the gallery; making them this way was his initiative. Visitors can sit on them and listen to the personal radios playing Dedek's audio cycle Changeling.
+	- Roman Štětina's objects from the series Drawing Lessons (2015) are placed on the two plaster forms, with "intelligent plasticine" (silicone polymer) slowly spreading over them.
 	- The title comes from Dedek's audio work [Changeling](changeling.html) (2024): a radio-drama-style narrative about a game character able to take on the traits of other characters, a metaphor for the changeable concept of identity in the digital age.
-- #### Curatorial text by Martin Netočný (translated from Czech):
+- #### Curatorial text by Martin Netočný (translated with AI):
   show-first-paragraph:: true
 	- When calculating a radio signal, engineers mostly make do with entirely simple Euclidean geometry. The wavefronts emitted by an antenna can be understood as concentric circles that gradually expand from their centre through time and space. Partial parameters of radio systems are then determined on this principle, such as the distance between transmitter and receiver, the direction and angle of the signal's propagation or an estimate of its intensity. In designing these communication technologies, however, Euclidean geometry also runs into its limits. On closer inspection, waves do not behave only as delimitable and closed objects whose dynamics can be predicted precisely.
 	- Engineers must therefore also include in their calculations situations in which a wave enters into relations with itself and thus changes its properties. These processes manifest especially in phenomena such as diffraction and interference, during which the signal reaches places that would remain shadowed in the Euclidean view, and attains intensities this approach could not predict. Designing a stable and functional radio link thus simply does not mean understanding the wave solely as a passive object, but also as a phenomenon with a certain inner potential, whose own physical nature co-shapes the ways in which it spreads across the world.
@@ -50,12 +51,12 @@ featured:: yes
   Photo: Viktor Dedek
 - ![Changeling, GAFU Ostrava 2026](../assets/menavec-gafu-05.jpg)
   Photo: Viktor Dedek
-- ![Roman Štětina, Drawing Lessons (2015), on the platform](../assets/menavec-gafu-06.jpg)
-  Roman Štětina, Drawing Lessons (2015). Photo: Viktor Dedek
+- ![Roman Štětina, Drawing Lessons (2015), on the plaster block](../assets/menavec-gafu-06.jpg)
+  Roman Štětina, Drawing Lessons (2015), on the run plaster block. Photo: Viktor Dedek
 - ![Personal radio playing Changeling](../assets/menavec-gafu-07.jpg)
-  Personal radio playing Changeling. Photo: Roman Štětina
-- ![The circular platform from above](../assets/menavec-gafu-08.jpg)
-  The circular platform from above. Photo: archive of the authors
+  Personal radio playing Changeling on the plaster block. Photo: Roman Štětina
+- ![The turned plaster circle from above](../assets/menavec-gafu-08.jpg)
+  The turned plaster circle (approx. 2 m in diameter) with Drawing Lessons, from above. Photo: archive of the authors
 - Opening, 11 November 2026
 - ![Opening](../assets/menavec-gafu-09.jpg)
   Photo: Viktor Dedek
@@ -64,16 +65,16 @@ featured:: yes
 - ![Opening](../assets/menavec-gafu-11.jpg)
   Photo: Viktor Dedek
 - Building the exhibition
-- ![Building the circular platform](../assets/menavec-gafu-12.jpg)
-  Building the circular platform. Photo: archive of the authors
-- ![Building the platforms](../assets/menavec-gafu-13.jpg)
-  Photo: archive of the authors
-- ![Working on the elongated platform](../assets/menavec-gafu-14.jpg)
-  Photo: archive of the authors
-- ![The elongated platform before the opening](../assets/menavec-gafu-15.jpg)
-  Photo: Viktor Dedek
-- ![Placing Drawing Lessons on the circular platform](../assets/menavec-gafu-16.jpg)
-  Placing Drawing Lessons on the circular platform. Photo: Viktor Dedek
+- ![Preparing the turning of the plaster circle on site](../assets/menavec-gafu-12.jpg)
+  Preparing the turning of the plaster circle on site. Photo: archive of the authors
+- ![Turning the plaster circle on site](../assets/menavec-gafu-13.jpg)
+  Turning the plaster circle on site. Photo: archive of the authors
+- ![Running the plaster block on site](../assets/menavec-gafu-14.jpg)
+  Running the plaster block (approx. 2.5 m) on site. Photo: archive of the authors
+- ![The plaster block before the opening](../assets/menavec-gafu-15.jpg)
+  The run plaster block before the opening. Photo: Viktor Dedek
+- ![Placing Drawing Lessons on the plaster circle](../assets/menavec-gafu-16.jpg)
+  Placing Drawing Lessons on the plaster circle. Photo: Viktor Dedek
 - ![Applying the lettering on the gallery window](../assets/menavec-gafu-17.jpg)
   Applying the lettering on the gallery window. Photo: archive of the authors
 -
