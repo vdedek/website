@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   
-  <title>Viktor Dedek - Artist Portfolio</title>
+  <title>Viktor Dedek – umělec / artist</title>
   <meta name="description" content="Viktor Dedek is an artist exploring computer games, identity, and immersive installations through audio, performance, and digital media.">
   <meta name="author" content="Viktor Dedek">
   <meta name="keywords" content="Viktor Dedek, contemporary art, installation art, audio art, gaming art, new media, interactive art, artistic research, Prague artist">
   
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Viktor Dedek - Artist Portfolio">
+  <meta property="og:title" content="Viktor Dedek – umělec / artist">
   <meta property="og:description" content="Artist exploring computer games, identity, and immersive installations through audio, performance, and digital media.">
   <meta property="og:image" content="https://viktordedek.com/assets/images/og-home-preview.jpg">
   <meta property="og:url" content="https://viktordedek.com/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Viktor Dedek - Artist Portfolio">
+  <meta name="twitter:title" content="Viktor Dedek – umělec / artist">
   <meta name="twitter:description" content="Artist exploring computer games, identity, and immersive installations.">
   <meta name="twitter:image" content="https://viktordedek.com/assets/images/og-home-preview.jpg">
   
@@ -85,7 +85,7 @@
 
     #randomGif {
       max-width: 100%;
-      max-height: calc(100% - 40px);
+      max-height: calc(100% - 150px);
       height: auto;
       width: auto;
       object-fit: contain;
@@ -115,6 +115,30 @@
 
     .gif-info a:visited {
       color: #551A8B;
+    }
+
+    /* Name and one line about the work, under the GIF */
+    .intro {
+      max-width: 560px;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .intro h1 {
+      font-family: 'times_regular', serif;
+      font-size: 20px;
+      font-weight: normal;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .intro p {
+      font-size: 14px;
+    }
+
+    .intro p + p {
+      color: #444;
+      margin-top: 2px;
     }
 
     /* Language selection nav */
@@ -203,6 +227,15 @@
         max-height: calc(100% - 30px);
       }
 
+      /* Room for the intro text above the fixed nav at the bottom */
+      .gif-container {
+        padding-bottom: 90px;
+      }
+
+      .intro p {
+        font-size: 13px;
+      }
+
       .gif-info {
         font-size: 11px;
       }
@@ -286,6 +319,11 @@
     <img id="randomGif" src="" alt="Random GIF">
     <div class="gif-info" id="gifInfo">
       Loading GIF information...
+    </div>
+    <div class="intro">
+      <h1>Viktor Dedek</h1>
+      <p lang="cs">Umělec z Prahy. Instalace, zvuk a performance o počítačových hrách, hráčích a postavách, které v nich žijí.</p>
+      <p lang="en">Artist based in Prague. Installations, audio and performance about computer games, players and the characters who live in them.</p>
     </div>
   </div>
   
