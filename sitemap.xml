@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://viktordedek.com/</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -10,6 +11,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/work.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/work.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/work.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -18,22 +20,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/about.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://viktordedek.com/en/progress.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/progress.html"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/progress.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/progress.html"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://viktordedek.com/en/projects/changeling-gafu.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/changeling-gafu.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/menavec-gafu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/changeling-gafu.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -42,6 +38,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/changeling.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/menavec.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/changeling.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -50,6 +47,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/complication.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/komplikace.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/complication.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -58,6 +56,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/dear-madam-sliced-mist.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/vazena-pani-krajena-mlha.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/dear-madam-sliced-mist.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -66,6 +65,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/dialogue-actors.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/dialog-herci.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/dialogue-actors.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -74,6 +74,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/episode-i-collection-in-the-museum.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/epizoda-i-sbirka-v-muzeu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/episode-i-collection-in-the-museum.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -82,6 +83,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/episode-ii-object-horizon.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/epizoda-ii-horizont-predmetu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/episode-ii-object-horizon.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -90,6 +92,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/escape-a-search-for-elves-in-the-age-of-computer-games.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/utek-hledani-elfu-v-case-videoher.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/escape-a-search-for-elves-in-the-age-of-computer-games.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -98,6 +101,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/how-to-make-your-dreams-come-true-using-blender-280.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/how-to-make-your-dreams-come-true-using-blender-280.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/how-to-make-your-dreams-come-true-using-blender-280.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -106,6 +110,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/in-the-shadows-of-the-main-character.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/ve-stinech-hlavni-postavy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/in-the-shadows-of-the-main-character.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -114,6 +119,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/lady-in-the-lake.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/pani-v-jezere.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/lady-in-the-lake.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -122,6 +128,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/ludomancer.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/ludomancer.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/ludomancer.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -130,6 +137,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/make-your-dreams-come-backyard-dota.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/nechte-sve-sny-prijit-na-dvorek-dota.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/make-your-dreams-come-backyard-dota.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -138,6 +146,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/make-your-dreams-come-backyard.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/nechte-sve-sny-prijit-na-dvorek.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/make-your-dreams-come-backyard.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -146,6 +155,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/place-of-family.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/misto-rodiny.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/place-of-family.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -154,6 +164,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/skeleton-episode-two-of-the-euromedieval-saga.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/kostlivec-druhy-dil-z-eurostredoveke-sagy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/skeleton-episode-two-of-the-euromedieval-saga.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -162,6 +173,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/the-boar-attack-the-first-episode-of-the-euro-medieval-saga.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/napadeni-kancem-prvni-dil-eurostredoveke-sagy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/the-boar-attack-the-first-episode-of-the-euro-medieval-saga.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -170,6 +182,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/work.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/work.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/work.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -178,22 +191,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/about.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/about.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://viktordedek.com/cz/progress.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/progress.html"/>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/progress.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/progress.html"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://viktordedek.com/cz/projects/dialog-herci.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/dialogue-actors.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/dialog-herci.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/dialogue-actors.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -202,6 +209,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/episode-i-collection-in-the-museum.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/epizoda-i-sbirka-v-muzeu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/episode-i-collection-in-the-museum.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -210,6 +218,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/episode-ii-object-horizon.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/epizoda-ii-horizont-predmetu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/episode-ii-object-horizon.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -218,6 +227,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/how-to-make-your-dreams-come-true-using-blender-280.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/how-to-make-your-dreams-come-true-using-blender-280.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/how-to-make-your-dreams-come-true-using-blender-280.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -226,6 +236,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/complication.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/komplikace.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/complication.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -234,6 +245,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/skeleton-episode-two-of-the-euromedieval-saga.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/kostlivec-druhy-dil-z-eurostredoveke-sagy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/skeleton-episode-two-of-the-euromedieval-saga.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -242,6 +254,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/ludomancer.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/ludomancer.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/ludomancer.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -250,6 +263,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/changeling-gafu.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/menavec-gafu.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/changeling-gafu.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -258,6 +272,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/changeling.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/menavec.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/changeling.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -266,6 +281,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/place-of-family.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/misto-rodiny.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/place-of-family.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -274,6 +290,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/the-boar-attack-the-first-episode-of-the-euro-medieval-saga.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/napadeni-kancem-prvni-dil-eurostredoveke-sagy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/the-boar-attack-the-first-episode-of-the-euro-medieval-saga.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -282,6 +299,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/make-your-dreams-come-backyard-dota.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/nechte-sve-sny-prijit-na-dvorek-dota.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/make-your-dreams-come-backyard-dota.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -290,6 +308,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/make-your-dreams-come-backyard.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/nechte-sve-sny-prijit-na-dvorek.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/make-your-dreams-come-backyard.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -298,6 +317,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/lady-in-the-lake.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/pani-v-jezere.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/lady-in-the-lake.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -306,6 +326,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/escape-a-search-for-elves-in-the-age-of-computer-games.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/utek-hledani-elfu-v-case-videoher.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/escape-a-search-for-elves-in-the-age-of-computer-games.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -314,6 +335,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/dear-madam-sliced-mist.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/vazena-pani-krajena-mlha.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/dear-madam-sliced-mist.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -322,6 +344,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://viktordedek.com/en/projects/in-the-shadows-of-the-main-character.html"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/projects/ve-stinech-hlavni-postavy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://viktordedek.com/en/projects/in-the-shadows-of-the-main-character.html"/>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

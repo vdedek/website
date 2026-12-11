@@ -1,0 +1,13 @@
+# Cache rules for Cloudflare static assets (copied to cloudflare/public by deploy.sh).
+# File names are not fingerprinted, so photos get one day: a swapped photo shows up by the next day.
+/assets/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/gif_intro/*
+  Cache-Control: public, max-age=604800
+
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/favicon.ico
+  Cache-Control: public, max-age=604800

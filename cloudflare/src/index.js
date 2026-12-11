@@ -2,13 +2,24 @@
 // so every page is served at its .html URL, with no redirect).
 // not_found_handling must stay "none": with "404-page", Cloudflare answers
 // browser navigations itself and never calls this Worker, so "/" became a 404.
-//   /some/dir/    -> /some/dir/index.html, if it exists
-//   /en/work      -> 301 to /en/work.html, if that page exists
-//   anything else -> /404.html with status 404
+//   /en, /cz/, /cs -> 301 to that language's list of works
+//   /some/dir/     -> /some/dir/index.html, if it exists
+//   /en/work       -> 301 to /en/work.html, if that page exists
+//   anything else  -> /404.html with status 404
+const REDIRECTS = {
+  "/en": "/en/work.html",
+  "/cz": "/cz/work.html",
+  "/cs": "/cz/work.html",
+  "/en/welcome.html": "/", // old intro page, removed
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const get = (path) => env.ASSETS.fetch(new Request(new URL(path + url.search, url.origin), request));
+
+    const target = REDIRECTS[url.pathname.replace(/\/+$/, "")];
+    if (target) return Response.redirect(url.origin + target, 301);
 
     if (url.pathname.endsWith("/")) {
       const res = await get(url.pathname + "index.html");

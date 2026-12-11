@@ -1660,6 +1660,21 @@ def get_project_preview_image(project_slug: str) -> Optional[str]:
     
     return None
 
+def _page_lastmod(page: str) -> Optional[str]:
+    """
+    Date the page last changed, for <lastmod>: today if it has uncommitted changes,
+    otherwise the date of the last commit that touched it. None outside a git checkout.
+    """
+    import subprocess
+    try:
+        dirty = subprocess.run(['git', 'status', '--porcelain', '--', page], capture_output=True, text=True, check=True).stdout.strip()
+        if dirty:
+            return datetime.now().strftime('%Y-%m-%d')
+        committed = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', page], capture_output=True, text=True, check=True).stdout.strip()
+        return committed or None
+    except Exception:
+        return None
+
 def generate_sitemap():
     """
     Generate sitemap.xml with all pages on the website.
@@ -1690,6 +1705,8 @@ def generate_sitemap():
     
     for page, priority, freq in main_pages:
         page_path = Path(page)
+        if page in SEO_NOINDEX_PAGES:
+            continue
         if page_path.exists():
             sitemap_entries.append({
                 'loc': f"{base_url}/{page}",
@@ -1740,7 +1757,7 @@ def generate_sitemap():
     alternates = {}
     en_for_cz = {}
     for en_page, cz_page in page_pairs:
-        if Path(en_page).exists() and Path(cz_page).exists():
+        if Path(en_page).exists() and Path(cz_page).exists() and not {en_page, cz_page} & SEO_NOINDEX_PAGES:
             pair_urls = (f"{base_url}/{en_page}", f"{base_url}/{cz_page}")
             alternates[pair_urls[0]] = alternates[pair_urls[1]] = pair_urls
             en_for_cz[pair_urls[1]] = pair_urls[0]
@@ -1750,7 +1767,7 @@ def generate_sitemap():
     cz_pages += [str(f) for f in sorted((CZ_DIR / 'projects').glob('*.html'))]
     cz_count = 0
     for page in cz_pages:
-        if not Path(page).exists():
+        if not Path(page).exists() or page in SEO_NOINDEX_PAGES:
             continue
         loc = f"{base_url}/{page}"
         priority, freq = en_priority.get(en_for_cz.get(loc), ('0.7', 'monthly'))
@@ -1770,6 +1787,9 @@ def generate_sitemap():
             xml_content += f'    <xhtml:link rel="alternate" hreflang="en" href="{en_url}"/>\n'
             xml_content += f'    <xhtml:link rel="alternate" hreflang="cs" href="{cz_url}"/>\n'
             xml_content += f'    <xhtml:link rel="alternate" hreflang="x-default" href="{en_url}"/>\n'
+        lastmod = _page_lastmod('index.html' if entry['loc'] == f"{base_url}/" else entry['loc'][len(base_url) + 1:])
+        if lastmod:
+            xml_content += f'    <lastmod>{lastmod}</lastmod>\n'
         xml_content += f'    <changefreq>{entry["changefreq"]}</changefreq>\n'
         xml_content += f'    <priority>{entry["priority"]}</priority>\n'
         xml_content += '  </url>\n'
@@ -2026,6 +2046,8 @@ def generate_work_html():
     # Czech work page, language switcher and hreflang on all pages
     build_i18n()
     print()
+    build_seo()
+    print()
     
     # Automatically generate sitemap after work.html
     print("Updating sitemap...")
@@ -2247,6 +2269,529 @@ def build_i18n() -> bool:
     print(f"  ✓ Updated {updated} pages")
     return True
 
+# ============================================================================
+# SEO POST-PASS
+# ============================================================================
+# Runs over every public HTML page after the pages are built and linked
+# (`python build_smart.py --seo`; --build-work, --i18n and single-project
+# builds run it automatically). Like the i18n pass it works on the finished
+# HTML, so it also covers the hand-maintained pages (index, about, progress)
+# and project pages that were edited after they were generated.
+# It is idempotent: additions are wrapped in <!-- seo:... --> markers and
+# everything else is a deterministic in-place rewrite.
+#
+# What it does:
+#   - meta description / og:description / twitter:description of project pages
+#   - JSON-LD: Person + WebSite (home), ProfilePage (about), CollectionPage (work),
+#     VisualArtwork + ExhibitionEvent + BreadcrumbList (projects)
+#   - favicon links, og:site_name, og:locale, og:image size, 1200x630 preview images
+#   - robots noindex for SEO_NOINDEX_PAGES (also left out of sitemap.xml)
+#   - images: alt from the caption, width/height, lazy loading, srcset (medium + full)
+
+PERSON_ID = f"{SITE_URL}/#person"
+WEBSITE_ID = f"{SITE_URL}/#website"
+PERSON_NAME = "Viktor Dedek"
+# Spellings people search for; never shown on the pages.
+PERSON_ALTERNATE_NAMES = ["Viktor Dědek"]
+# Pages about the same person elsewhere (profiles only, not single events).
+PERSON_SAME_AS = [
+    "https://www.instagram.com/brother_of_dedek/",
+    "https://soundcloud.com/viktor-dedek-106155248",
+    "https://www.zhdk.ch/en/doctoralstudies/pre-doc-programme-transforming-environments-10710/participants-10717/viktor-dedek-19200",
+]
+PERSON_ALUMNI = [
+    {"@type": "CollegeOrUniversity", "name": "UMPRUM – Academy of Arts, Architecture and Design in Prague", "url": "https://www.umprum.cz/"},
+    {"@type": "CollegeOrUniversity", "name": "Zurich University of the Arts (ZHdK)", "url": "https://www.zhdk.ch/"},
+]
+PERSON_TEXT = {
+    'en': {'job': "Artist",
+           'description': "Contemporary artist based in Prague, exploring computer games, identity and immersive installations through audio, performance and digital media."},
+    'cz': {'job': "Umělec",
+           'description': "Současný umělec žijící v Praze, který skrze zvuk, performance a digitální média zkoumá počítačové hry, identitu a imerzivní instalace."},
+}
+# Pages kept out of search results and out of sitemap.xml.
+# progress.html only says "Under Construction"; take it off this list once it has content.
+SEO_NOINDEX_PAGES = {'en/progress.html', 'cz/progress.html'}
+SEO_DESCRIPTION_MAX = 160
+OG_IMAGE_SIZE = (1200, 630)
+# Project pages are at most 800 px wide (see .projects-table in style.css).
+IMG_SIZES = "(max-width: 800px) 100vw, 800px"
+COUNTRY_CODES = {
+    'czech republic': 'CZ', 'česká republika': 'CZ', 'česko': 'CZ', 'czechia': 'CZ',
+    'switzerland': 'CH', 'švýcarsko': 'CH', 'germany': 'DE', 'německo': 'DE',
+    'austria': 'AT', 'rakousko': 'AT', 'slovakia': 'SK', 'slovensko': 'SK',
+    'poland': 'PL', 'polsko': 'PL', 'france': 'FR', 'francie': 'FR',
+    'hungary': 'HU', 'maďarsko': 'HU', 'netherlands': 'NL', 'nizozemsko': 'NL',
+    'united kingdom': 'GB', 'uk': 'GB', 'velká británie': 'GB', 'usa': 'US', 'united states': 'US',
+}
+_MONTHS = {m: i + 1 for i, m in enumerate(
+    ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
+_IMG_SIZE_CACHE: Dict[str, Optional[Tuple[int, int]]] = {}
+
+
+def _attr(text: str) -> str:
+    """Escape text for use inside a double-quoted HTML attribute."""
+    import html as _html
+    return _html.escape(_html.unescape(text), quote=True)
+
+
+def _plain(text: str) -> str:
+    """Strip HTML tags, markdown links/emphasis and wiki links from a piece of source text."""
+    text = re.sub(r'<[^>]+>', '', text)
+    text = re.sub(r'\[\[([^\]]+)\]\]', r'\1', text)
+    text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)
+    text = re.sub(r'(\*\*|__|\*|`)', '', text)
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def _truncate(text: str, limit: int) -> str:
+    """Cut at a word boundary and end with an ellipsis; never cuts a word in half."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit - 1]
+    if ' ' in cut:
+        cut = cut[:cut.rfind(' ')]
+    return cut.rstrip(' ,;:–-(') + '…'
+
+
+def _iso_date(value: str) -> Optional[str]:
+    """'Nov 11th, 2026' (Logseq journal format) -> '2026-11-11'."""
+    m = re.search(r'([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})', value or '')
+    if m and m.group(1).lower() in _MONTHS:
+        return f"{int(m.group(3)):04d}-{_MONTHS[m.group(1).lower()]:02d}-{int(m.group(2)):02d}"
+    m = re.search(r'(\d{4})-(\d{2})-(\d{2})', value or '')
+    return m.group(0) if m else None
+
+
+def _project_authors(metadata: Dict) -> List[str]:
+    authors = [a.strip() for a in re.sub(r'[\[\]]', '', metadata.get('author', '')).split(',') if a.strip()]
+    return authors or [PERSON_NAME]
+
+
+def _project_type_tokens(metadata: Dict) -> List[str]:
+    """Medium/art form words from type:: ('exhibition, solo,' -> ['exhibition'])."""
+    tokens = [t.strip().lower() for t in metadata.get('type', '').split(',') if t.strip()]
+    return [t for t in tokens if t not in ('solo', 'group')]
+
+
+def _project_artform(metadata: Dict, language: str, translations: Dict) -> str:
+    tokens = _project_type_tokens(metadata)
+    if not tokens:
+        return ''
+    if language == 'cz':
+        return translate_project_type(', '.join(tokens), 'cz', translations)
+    text = ', '.join(tokens)
+    return text[:1].upper() + text[1:]
+
+
+def _first_text(sections: Dict) -> str:
+    """First paragraph of the 'about' section, else the first paragraph on the page."""
+    for section in sections.get('content', []):
+        if section['type'] == 'header' and section.get('content'):
+            title = section.get('title', '').lower()
+            if 'about' in title or title.startswith('o '):
+                return _plain(section['content'][0].get('text', ''))
+    for section in sections.get('content', []):
+        if section['type'] == 'paragraph' and section.get('text'):
+            return _plain(section['text'])
+        if section['type'] == 'header' and section.get('content'):
+            return _plain(section['content'][0].get('text', ''))
+    return ''
+
+
+def seo_project_description(metadata: Dict, sections: Dict, language: str, translations: Dict) -> str:
+    """
+    Search-result snippet for a project page, at most SEO_DESCRIPTION_MAX characters:
+      EN: 'Changeling, 2024. Installation, audio by Viktor Dedek. <summary>'
+      CZ: 'Měňavec, 2024. Instalace, audio – Viktor Dedek. <shrnutí>'
+    The summary is description:: from the page, else the first paragraph of its text.
+    """
+    name = metadata.get('name-cz') if language == 'cz' and metadata.get('name-cz') else metadata.get('name-en', '')
+    name = urllib.parse.unquote(name)
+    year = re.sub(r'\s*-\s*', '–', str(metadata.get('year', '')).strip().rstrip(','))
+    authors = _project_authors(metadata)
+    if len(authors) > 3:
+        others = 'a další' if language == 'cz' else 'and others'
+        authors_text = f"{PERSON_NAME} {others}"
+    elif len(authors) > 1:
+        joiner = ' a ' if language == 'cz' else ' and '
+        authors_text = ', '.join(authors[:-1]) + joiner + authors[-1]
+    else:
+        authors_text = authors[0]
+    artform = _project_artform(metadata, language, translations)
+    if language == 'cz':
+        credit = f"{artform} – {authors_text}." if artform else f"{authors_text}."
+    else:
+        credit = f"{artform} by {authors_text}." if artform else f"By {authors_text}."
+    lead = f"{name}, {year}. {credit}" if year else f"{name}. {credit}"
+
+    summary = _plain(metadata.get('description', ''))
+    if not summary or summary.lower() == 'short description':
+        summary = _first_text(sections)
+    if not summary:
+        return _truncate(lead, SEO_DESCRIPTION_MAX)
+    summary = summary[:1].upper() + summary[1:]
+    room = SEO_DESCRIPTION_MAX - len(lead) - 1
+    if room < 40:
+        return _truncate(lead, SEO_DESCRIPTION_MAX)
+    if len(summary) <= room:
+        if summary[-1] not in '.!?…':
+            summary = summary + '.' if len(summary) < room else summary
+        return f"{lead} {summary}"
+    return f"{lead} {_truncate(summary, room)}"
+
+
+def _person_node(language: str, full: bool = False) -> Dict:
+    """Person for JSON-LD. Short reference by default, the full record on home and about."""
+    node = {"@type": "Person", "@id": PERSON_ID, "name": PERSON_NAME, "url": f"{SITE_URL}/"}
+    if full:
+        text = PERSON_TEXT[language]
+        node.update({
+            "alternateName": PERSON_ALTERNATE_NAMES,
+            "jobTitle": text['job'],
+            "description": text['description'],
+            "email": "viktor@viktordedek.com",
+            "homeLocation": {"@type": "Place", "address": {
+                "@type": "PostalAddress", "addressLocality": "Praha" if language == 'cz' else "Prague", "addressCountry": "CZ"}},
+            "alumniOf": PERSON_ALUMNI,
+            "sameAs": PERSON_SAME_AS,
+        })
+    return node
+
+
+def _seo_project_index() -> Dict[str, Dict]:
+    """Map 'en/projects/slug.html' / 'cz/projects/slug.html' -> source data of that page."""
+    index = {}
+    for md_file in sorted(LOGSEQ_DIR.glob('*.md')):
+        content = md_file.read_text(encoding='utf-8')
+        metadata = parse_metadata(content)
+        if 'year' not in metadata:
+            continue
+        language = detect_language(md_file)
+        name_en = urllib.parse.unquote(metadata.get('name-en', md_file.stem.replace('___CZ', '')))
+        name = metadata.get('name-cz') if language == 'cz' and metadata.get('name-cz') else name_en
+        metadata['name-en'] = name_en
+        page = f"{language}/projects/{slugify(name)}.html"
+        if Path(page).exists():
+            index[page] = {'metadata': metadata, 'content': content, 'language': language,
+                           'name': name, 'name_en': name_en}
+    # Name of the same project in the other language (for alternateName)
+    for pair in get_language_pairs():
+        en_page, cz_page = f"en/projects/{pair['en_slug']}.html", f"cz/projects/{pair['cz_slug']}.html"
+        if en_page in index and cz_page in index:
+            index[en_page]['other_name'] = index[cz_page]['name']
+            index[cz_page]['other_name'] = index[en_page]['name']
+    return index
+
+
+def _page_images(html: str, page: str) -> List[str]:
+    """Absolute URLs of the documentation photos on a project page, in page order."""
+    urls = []
+    for src in re.findall(r'<img[^>]+src="([^"]*assets/images/[^"]+)"', html):
+        path = os.path.normpath(Path(page).parent / src).replace(os.sep, '/')
+        url = f"{SITE_URL}/{path}"
+        if url not in urls:
+            urls.append(url)
+    return urls
+
+
+def _project_ld(page: str, info: Dict, html: str, description: str, translations: Dict) -> List[Dict]:
+    metadata, language = info['metadata'], info['language']
+    lang_code = 'cs' if language == 'cz' else 'en'
+    url = f"{SITE_URL}/{page}"
+    work_id = f"{url}#work"
+    tokens = _project_type_tokens(metadata)
+    is_text = bool(tokens) and all(t in ('text', 'research', 'publication', 'essay') for t in tokens)
+
+    creators = []
+    for author in _project_authors(metadata):
+        creators.append(_person_node(language) if author == PERSON_NAME else {"@type": "Person", "name": author})
+    work = {
+        "@type": "CreativeWork" if is_text else "VisualArtwork",
+        "@id": work_id,
+        "name": info['name'],
+        "url": url,
+        "mainEntityOfPage": url,
+        "inLanguage": lang_code,
+        "creator": creators if len(creators) > 1 else creators[0],
+    }
+    if info.get('other_name') and info['other_name'] != info['name']:
+        work["alternateName"] = info['other_name']
+    year = re.search(r'(19|20)\d{2}', str(metadata.get('year', '')))
+    if year:
+        work["dateCreated"] = year.group(0)
+    artform = _project_artform(metadata, language, translations)
+    if artform:
+        work["genre" if is_text else "artform"] = artform
+    if metadata.get('materials') and not is_text:
+        work["artMedium"] = _plain(metadata['materials'])
+    work["description"] = description
+    images = _page_images(html, page)
+    if images:
+        work["image"] = images if len(images) > 1 else images[0]
+    graph = [work]
+
+    for i, exhibition in enumerate(metadata.get('exhibitions_list', []), 1):
+        props = exhibition.get('properties', {})
+        # 'Nov-Dec 2026: Two-person exhibition "Měňavec", GAFU, Ostrava' -> drop the date prefix
+        name = re.sub(r'^[^:]{0,40}\b(?:19|20)\d{2}[^:]{0,12}:\s*', '', _plain(exhibition['title'])) or _plain(exhibition['title'])
+        event = {"@type": "ExhibitionEvent", "@id": f"{url}#exhibition-{i}", "name": name}
+        start, end = _iso_date(props.get('start', '')), _iso_date(props.get('end', ''))
+        if start:
+            event["startDate"] = start
+        if end:
+            event["endDate"] = end
+        if props.get('place') or props.get('town'):
+            place = {"@type": "Place", "name": _plain(props.get('place') or props.get('town'))}
+            address = {"@type": "PostalAddress"}
+            if props.get('town'):
+                address["addressLocality"] = _plain(props['town'])
+            if props.get('country'):
+                country = _plain(props['country'])
+                address["addressCountry"] = COUNTRY_CODES.get(country.lower(), country)
+            if len(address) > 1:
+                place["address"] = address
+            event["location"] = place
+        link = re.search(r'\((https?://[^)\s]+)\)', props.get('link', '')) or re.search(r'(https?://\S+)', props.get('link', ''))
+        if link:
+            event["sameAs"] = link.group(1)
+        event["workFeatured"] = {"@id": work_id}
+        graph.append(event)
+
+    site = translations.get(language, {}).get('site', {})
+    graph.append({
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": PERSON_NAME, "item": f"{SITE_URL}/"},
+            {"@type": "ListItem", "position": 2, "name": site.get('nav_work', 'Work'), "item": f"{SITE_URL}/{language}/work.html"},
+            {"@type": "ListItem", "position": 3, "name": info['name'], "item": url},
+        ],
+    })
+    return graph
+
+
+def _static_ld(page: str, html: str, language: str, index: Dict) -> Optional[List[Dict]]:
+    lang_code = 'cs' if language == 'cz' else 'en'
+    url = f"{SITE_URL}/" if page == 'index.html' else f"{SITE_URL}/{page}"
+    title = re.search(r'<title>([^<]*)</title>', html)
+    desc = re.search(r'<meta name="description" content="([^"]*)"', html)
+    import html as _html
+    name = _html.unescape(title.group(1)) if title else PERSON_NAME
+    description = _html.unescape(desc.group(1)) if desc else ''
+    if page == 'index.html':
+        return [
+            {"@type": "WebSite", "@id": WEBSITE_ID, "url": f"{SITE_URL}/", "name": PERSON_NAME,
+             "alternateName": PERSON_ALTERNATE_NAMES, "inLanguage": ["en", "cs"],
+             "publisher": {"@id": PERSON_ID}},
+            _person_node('en', full=True),
+        ]
+    base = {"@id": url, "url": url, "name": name, "inLanguage": lang_code,
+            "isPartOf": {"@type": "WebSite", "@id": WEBSITE_ID, "url": f"{SITE_URL}/", "name": PERSON_NAME}}
+    if description:
+        base["description"] = description
+    if page.endswith('/about.html'):
+        return [{"@type": "ProfilePage", **base, "mainEntity": _person_node(language, full=True)}]
+    if page.endswith('/work.html'):
+        items = []
+        for slug in re.findall(r'href="projects/([^"]+\.html)"', html):
+            project = index.get(f"{language}/projects/{slug}")
+            item_url = f"{SITE_URL}/{language}/projects/{slug}"
+            if project and item_url not in [i['url'] for i in items]:
+                items.append({"@type": "ListItem", "position": len(items) + 1, "url": item_url, "name": project['name']})
+        node = {"@type": "CollectionPage", **base, "about": _person_node(language)}
+        if items:
+            node["mainEntity"] = {"@type": "ItemList", "itemListElement": items}
+        return [node]
+    if page.endswith('/progress.html'):
+        return [{"@type": "WebPage", **base, "author": _person_node(language)}]
+    return None
+
+
+def _set_ld(html: str, graph: Optional[List[Dict]]) -> str:
+    """Replace every JSON-LD block of the page with one @graph block."""
+    html = re.sub(r'\n?[ \t]*(?:<!-- Structured Data \(JSON-LD\) -->\s*)?<script type="application/ld\+json">.*?</script>',
+                  '', html, flags=re.DOTALL)
+    if not graph:
+        return html
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
+    data = data.replace('</', '<\\/')
+    block = ('  <!-- seo:ld -->\n  <script type="application/ld+json">\n'
+             + '\n'.join('  ' + line for line in data.split('\n'))
+             + '\n  </script>\n  <!-- /seo:ld -->\n')
+    return html.replace('</head>', block + '</head>', 1)
+
+
+def _set_meta(html: str, attr: str, key: str, value: str) -> str:
+    """Set the content of an existing <meta name=...> / <meta property=...> tag."""
+    return re.sub(rf'(<meta {attr}="{re.escape(key)}" content=")[^"]*(")',
+                  lambda m: m.group(1) + _attr(value) + m.group(2), html)
+
+
+def _image_size(path: str) -> Optional[Tuple[int, int]]:
+    if path not in _IMG_SIZE_CACHE:
+        try:
+            from PIL import Image
+            with Image.open(path) as im:
+                _IMG_SIZE_CACHE[path] = im.size
+        except Exception:
+            _IMG_SIZE_CACHE[path] = None
+    return _IMG_SIZE_CACHE[path]
+
+
+def _og_preview(image_url: str) -> Optional[str]:
+    """
+    Make (or reuse) a 1200x630 JPEG crop of a project photo for link previews.
+    Returns its absolute URL, or None when the source is missing or Pillow is not installed.
+    """
+    rel = image_url[len(SITE_URL) + 1:]
+    source = Path(rel)
+    m = re.match(r'(assets/images/[^/]+)/(?:full|medium)/(.+?)-(?:full|medium)\.\w+$', rel)
+    if not m or not source.exists():
+        return None
+    target = Path(m.group(1)) / 'og' / f"{m.group(2)}-og.jpg"
+    if not target.exists() or target.stat().st_mtime < source.stat().st_mtime:
+        try:
+            from PIL import Image, ImageOps
+            with Image.open(source) as im:
+                im = ImageOps.exif_transpose(im).convert('RGB')
+                target.parent.mkdir(parents=True, exist_ok=True)
+                ImageOps.fit(im, OG_IMAGE_SIZE, Image.LANCZOS, centering=(0.5, 0.5)).save(
+                    target, 'JPEG', quality=84, optimize=True, progressive=True)
+        except Exception as e:
+            print(f"  ⚠️  No preview image for {rel}: {e}")
+            return None
+    return f"{SITE_URL}/{target.as_posix()}"
+
+
+def _seo_head(html: str, page: str, language: str, is_project: bool, alt_text: str) -> str:
+    lines = [
+        '<link rel="icon" href="/favicon.ico" sizes="48x48">',
+        '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">',
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+    ]
+    if page in SEO_NOINDEX_PAGES:
+        lines.append('<meta name="robots" content="noindex, follow">')
+    og_image = re.search(r'<meta property="og:image" content="([^"]+)"', html)
+    if og_image:
+        image_url = og_image.group(1)
+        if is_project:
+            # A photo from the page, never an animated GIF; cropped to the size link previews expect
+            photos = [u for u in _page_images(html, page) if not u.lower().endswith('.gif')]
+            preview = _og_preview(photos[0]) if photos else None
+            if preview:
+                image_url = preview
+                html = _set_meta(html, 'property', 'og:image', image_url)
+                html = _set_meta(html, 'name', 'twitter:image', image_url)
+            html = _set_meta(html, 'property', 'og:type', 'article')
+        locale, other = ('cs_CZ', 'en_US') if language == 'cz' else ('en_US', 'cs_CZ')
+        lines.append(f'<meta property="og:site_name" content="{PERSON_NAME}">')
+        lines.append(f'<meta property="og:locale" content="{locale}">')
+        if 'hreflang="x-default"' in html or page == 'index.html':
+            lines.append(f'<meta property="og:locale:alternate" content="{other}">')
+        size = _image_size(image_url[len(SITE_URL) + 1:]) if image_url.startswith(SITE_URL + '/') else None
+        if size:
+            lines.append(f'<meta property="og:image:width" content="{size[0]}">')
+            lines.append(f'<meta property="og:image:height" content="{size[1]}">')
+        if alt_text:
+            lines.append(f'<meta property="og:image:alt" content="{_attr(alt_text)}">')
+    block = '  <!-- seo:head -->\n' + ''.join(f'  {line}\n' for line in lines) + '  <!-- /seo:head -->\n'
+    return html.replace('</head>', block + '</head>', 1)
+
+
+def _seo_images(html: str, page: str, language: str, translations: Dict, is_project: bool) -> str:
+    """alt from the caption, intrinsic size, lazy loading and srcset for photos; Czech alt for nav icons."""
+    if language == 'cz':
+        en_site, cz_site = translations['en']['site'], translations['cz']['site']
+        for key in ('nav_work', 'nav_progress', 'nav_about'):
+            html = html.replace(f'alt="{en_site[key]}" class="nav-gif"', f'alt="{cz_site[key]}" class="nav-gif"')
+
+    seen_alts: Dict[str, int] = {}
+    state = {'photos': 0}
+
+    def rewrite(match):
+        tag = match.group(0)
+        attrs = dict(re.findall(r'([\w:-]+)="([^"]*)"', tag))
+        src = attrs.get('src', '')
+        if 'assets/images/' not in src:
+            return tag
+        order = [k for k, _ in re.findall(r'([\w:-]+)="([^"]*)"', tag)]
+        state['photos'] += 1
+
+        if is_project and attrs.get('title', '').strip():
+            alt = attrs['title'].strip()
+            seen_alts[alt] = seen_alts.get(alt, 0) + 1
+            if seen_alts[alt] > 1:
+                alt = f"{alt} ({seen_alts[alt]})"
+            attrs['alt'] = alt
+
+        path = os.path.normpath(Path(page).parent / src)
+        size = _image_size(path)
+        if size:
+            attrs['width'], attrs['height'] = str(size[0]), str(size[1])
+        medium_src = re.sub(r'/full/(.+)-full(\.\w+)$', r'/medium/\1-medium\2', src)
+        if medium_src != src and size:
+            medium_size = _image_size(os.path.normpath(Path(page).parent / medium_src))
+            if medium_size and medium_size[0] < size[0]:
+                attrs['srcset'] = f"{medium_src} {medium_size[0]}w, {src} {size[0]}w"
+                attrs['sizes'] = IMG_SIZES
+        if is_project and state['photos'] == 1:
+            attrs.pop('loading', None)
+            attrs['fetchpriority'] = 'high'
+        else:
+            attrs['loading'] = 'lazy'
+        attrs['decoding'] = 'async'
+
+        wanted = ['src', 'srcset', 'sizes', 'alt', 'title', 'width', 'height', 'loading', 'fetchpriority', 'decoding']
+        keys = [k for k in wanted if k in attrs] + [k for k in order if k not in wanted]
+        return '<img ' + ' '.join(f'{k}="{attrs[k]}"' for k in keys) + '>'
+
+    return re.sub(r'<img\b[^>]*>', rewrite, html)
+
+
+def seo_public_pages() -> List[str]:
+    pages = ['index.html', '404.html']
+    for folder in (EN_DIR, CZ_DIR):
+        pages += sorted(str(f).replace(os.sep, '/') for f in folder.glob('*.html'))
+        pages += sorted(str(f).replace(os.sep, '/') for f in (folder / 'projects').glob('*.html'))
+    return [p for p in pages if Path(p).exists()]
+
+
+def build_seo() -> bool:
+    """Apply the SEO post-pass to every public page (see section comment above)."""
+    print("=" * 60)
+    print("SEO pass: descriptions, structured data, previews, images")
+    print("=" * 60)
+    translations = load_translations()
+    index = _seo_project_index()
+    updated = 0
+    for page in seo_public_pages():
+        html = original = Path(page).read_text(encoding='utf-8')
+        language = 'cz' if page.startswith('cz/') else 'en'
+        info = index.get(page)
+        html = re.sub(r'[ \t]*<!-- seo:(\w+) -->.*?<!-- /seo:\1 -->\n?', '', html, flags=re.DOTALL)
+
+        alt_text = ''
+        if info:
+            description = seo_project_description(info['metadata'], extract_content_sections(info['content']), language, translations)
+            html = _set_meta(html, 'name', 'description', description)
+            html = _set_meta(html, 'property', 'og:description', description)
+            html = _set_meta(html, 'name', 'twitter:description', description)
+        html = _seo_images(html, page, language, translations, is_project=bool(info))
+        if info:
+            first_alt = re.search(r'<img src="[^"]*assets/images/[^"]*"[^>]*? alt="([^"]*)"', html)
+            alt_text = first_alt.group(1) if first_alt else info['name']
+            html = _set_ld(html, _project_ld(page, info, html, description, translations))
+        elif page != '404.html':
+            graph = _static_ld(page, html, language, index)
+            if graph is not None:
+                html = _set_ld(html, graph)
+        html = _seo_head(html, page, language, is_project=bool(info), alt_text=alt_text)
+        if html != original:
+            Path(page).write_text(html, encoding='utf-8')
+            updated += 1
+    print(f"  ✓ Updated {updated} pages")
+    return True
+
 def find_markdown_file(project_name):
     """Find markdown file by project name or slug"""
     # Try direct match first
@@ -2356,6 +2901,8 @@ def build_single_project(project_name):
         
         # Keep the language switcher, hreflang and cz/work.html in sync
         build_i18n()
+        build_seo()
+        generate_sitemap()
         
         return True
     
@@ -2393,6 +2940,7 @@ The script will:
   4. (--build-work) Generate work.html with all projects + cz/work.html + sitemap.xml
   5. (--build-sitemap) Generate sitemap.xml with all pages
   6. (--i18n) Link CZ/EN versions (switcher, hreflang, cz/work.html) + sitemap.xml
+  7. (--seo) SEO pass over all pages (runs automatically after 1, 4 and 6) + sitemap.xml
         '''
     )
     
@@ -2431,6 +2979,12 @@ The script will:
         '--i18n',
         action='store_true',
         help='Link CZ/EN versions: cz/work.html, language switcher, hreflang, CZ related projects'
+    )
+    
+    parser.add_argument(
+        '--seo',
+        action='store_true',
+        help='SEO pass over all pages: descriptions, structured data, previews, image attributes + sitemap.xml'
     )
     
     parser.add_argument(
@@ -2624,7 +3178,11 @@ The script will:
         sys.exit(0)
     
     elif args.i18n:
-        success = build_i18n() and generate_sitemap()
+        success = build_i18n() and build_seo() and generate_sitemap()
+        sys.exit(0 if success else 1)
+    
+    elif args.seo:
+        success = build_seo() and generate_sitemap()
         sys.exit(0 if success else 1)
     
     elif args.build_sitemap:

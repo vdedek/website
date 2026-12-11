@@ -37,36 +37,78 @@
     gtag('config', 'G-T3FQJZGC5M');
   </script>
   
-  <!-- Structured Data (JSON-LD) -->
+  
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <!-- seo:ld -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "name": "About Viktor Dedek",
-    "description": "Biography, exhibitions, education, and publications",
-    "url": "https://viktordedek.com/en/about.html",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "Viktor Dedek",
-      "url": "https://viktordedek.com",
-      "jobTitle": "Artist",
-      "email": "viktor@viktordedek.com",
-      "workLocation": {
-        "@type": "Place",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Prague",
-          "addressCountry": "Czech Republic"
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://viktordedek.com/en/about.html",
+        "url": "https://viktordedek.com/en/about.html",
+        "name": "About - Viktor Dedek",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://viktordedek.com/#website",
+          "url": "https://viktordedek.com/",
+          "name": "Viktor Dedek"
+        },
+        "description": "Biography, exhibitions, education, and publications of Viktor Dedek - contemporary artist based in Prague working with installation, audio, and performance.",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://viktordedek.com/#person",
+          "name": "Viktor Dedek",
+          "url": "https://viktordedek.com/",
+          "alternateName": [
+            "Viktor Dědek"
+          ],
+          "jobTitle": "Artist",
+          "description": "Contemporary artist based in Prague, exploring computer games, identity and immersive installations through audio, performance and digital media.",
+          "email": "viktor@viktordedek.com",
+          "homeLocation": {
+            "@type": "Place",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Prague",
+              "addressCountry": "CZ"
+            }
+          },
+          "alumniOf": [
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "UMPRUM – Academy of Arts, Architecture and Design in Prague",
+              "url": "https://www.umprum.cz/"
+            },
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "Zurich University of the Arts (ZHdK)",
+              "url": "https://www.zhdk.ch/"
+            }
+          ],
+          "sameAs": [
+            "https://www.instagram.com/brother_of_dedek/",
+            "https://soundcloud.com/viktor-dedek-106155248",
+            "https://www.zhdk.ch/en/doctoralstudies/pre-doc-programme-transforming-environments-10710/participants-10717/viktor-dedek-19200"
+          ]
         }
-      },
-      "sameAs": [
-        "https://www.instagram.com/brother_of_dedek/"
-      ]
-    }
+      }
+    ]
   }
   </script>
-  
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <!-- /seo:ld -->
+  <!-- seo:head -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content="Viktor Dedek">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- /seo:head -->
 </head>
 <body class="work-page">
   <!-- Rain Container -->

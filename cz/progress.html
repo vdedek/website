@@ -37,23 +37,48 @@
     gtag('config', 'G-T3FQJZGC5M');
   </script>
   
-  <!-- Structured Data (JSON-LD) -->
+  
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <!-- seo:ld -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Rozpracované - Viktor Dedek",
-    "description": "Aktuální výzkum, rozpracované práce a probíhající projekty",
-    "url": "https://viktordedek.com/cz/progress.html",
-    "author": {
-      "@type": "Person",
-      "name": "Viktor Dedek",
-      "url": "https://viktordedek.com"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://viktordedek.com/cz/progress.html",
+        "url": "https://viktordedek.com/cz/progress.html",
+        "name": "Rozpracované - Viktor Dedek",
+        "inLanguage": "cs",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://viktordedek.com/#website",
+          "url": "https://viktordedek.com/",
+          "name": "Viktor Dedek"
+        },
+        "description": "Aktuální výzkum, rozpracované práce a probíhající projekty Viktora Dedka.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://viktordedek.com/#person",
+          "name": "Viktor Dedek",
+          "url": "https://viktordedek.com/"
+        }
+      }
+    ]
   }
   </script>
-  
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <!-- /seo:ld -->
+  <!-- seo:head -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="robots" content="noindex, follow">
+  <meta property="og:site_name" content="Viktor Dedek">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- /seo:head -->
 </head>
 <body class="work-page">
   <!-- Rain Container -->
