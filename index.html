@@ -85,7 +85,7 @@
 
     #randomGif {
       max-width: 100%;
-      max-height: calc(100% - 150px);
+      max-height: calc(100% - 40px);
       height: auto;
       width: auto;
       object-fit: contain;
@@ -117,28 +117,14 @@
       color: #551A8B;
     }
 
-    /* Name and one line about the work, under the GIF */
-    .intro {
-      max-width: 560px;
-      text-align: center;
-      line-height: 1.35;
-    }
-
-    .intro h1 {
-      font-family: 'times_regular', serif;
-      font-size: 20px;
-      font-weight: normal;
-      letter-spacing: 1px;
-      margin-bottom: 4px;
-    }
-
-    .intro p {
-      font-size: 14px;
-    }
-
-    .intro p + p {
-      color: #444;
-      margin-top: 2px;
+    /* Page heading for screen readers and search engines; the page itself shows only the GIF */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
 
     /* Language selection nav */
@@ -227,15 +213,6 @@
         max-height: calc(100% - 30px);
       }
 
-      /* Room for the intro text above the fixed nav at the bottom */
-      .gif-container {
-        padding-bottom: 90px;
-      }
-
-      .intro p {
-        font-size: 13px;
-      }
-
       .gif-info {
         font-size: 11px;
       }
@@ -315,15 +292,11 @@
   <!-- /seo:head -->
 </head>
 <body>
+  <h1 class="visually-hidden">Viktor Dedek</h1>
   <div class="gif-container" id="gifContainer">
     <img id="randomGif" src="" alt="Random GIF">
     <div class="gif-info" id="gifInfo">
       Loading GIF information...
-    </div>
-    <div class="intro">
-      <h1>Viktor Dedek</h1>
-      <p lang="cs">Umělec z Prahy. Instalace, zvuk a performance o počítačových hrách, hráčích a postavách, které v nich žijí.</p>
-      <p lang="en">Artist based in Prague. Installations, audio and performance about computer games, players and the characters who live in them.</p>
     </div>
   </div>
   
