@@ -18,7 +18,7 @@ featured:: yes
 - exhibitions::
 	- Listopad-Prosinec 2026: Výstava ve dvojici "Měňavec", GAFU, Ostrava
 	  start:: [[Nov 11th, 2026]]
-	  end:: [[Dec 12th, 2026]]
+	  end:: [[Dec 18th, 2026]]
 	  place:: GAFU – Galerie Fakulty umění Ostravské univerzity (budova CU)
 	  town:: Ostrava
 	  country:: Česká republika
@@ -26,8 +26,8 @@ featured:: yes
 	  curated-by:: Martin Netočný
 	  link:: [Roman Štětina a Viktor Dedek: Měňavec](https://fu.osu.cz/33785/roman-stetina-a-viktor-dedek-menavec/)
 - #### O výstavě
-	- Měňavec je výstava Viktora Dedka a Romana Štětiny v kurátorské koncepci Martina Netočného v GAFU, Galerii Fakulty umění Ostravské univerzity (11. 11. – 12. 12. 2026). Jejím tematickým východiskem je formování identity jedince ve virtuálním světě, které ohledává pomocí strategií stínujících digitální povahu mediasféry analogově: z odstupu rozhlasového pořadu (Dedek) a skrze kineticky aktivní objekty (Štětina).
-	- Výstavu tvoří dva velké objekty obřího měřítka, tažený a točený sádrový profil: kruh o průměru asi 2 m a kvádr dlouhý asi 2,5 m. Viktor Dedek je táhl a točil přímo na místě v galerii; udělat je takto byla jeho iniciativa. Dá se na nich sedět a poslouchat osobní rádia, která přehrávají Dedkův zvukový cyklus Měňavec.
+	- Měňavec je výstava Viktora Dedka a Romana Štětiny v kurátorské koncepci Martina Netočného v GAFU, Galerii Fakulty umění Ostravské univerzity (11. 11. – 18. 12. 2026). Jejím tematickým východiskem je formování identity jedince ve virtuálním světě, které ohledává pomocí strategií stínujících digitální povahu mediasféry analogově: z odstupu rozhlasového pořadu (Dedek) a skrze kineticky aktivní objekty (Štětina).
+	- Výstavu tvoří dva velké objekty obřího měřítka, tažený a točený sádrový profil: kruh o průměru asi 2 m a kvádr dlouhý asi 2,5 m. Viktor Dedek, Roman Štětina a Martin Netočný je táhli a točili společně přímo na místě v galerii. Dá se na nich sedět a poslouchat osobní rádia, která přehrávají Dedkův zvukový cyklus Měňavec.
 	- Na obou sádrových tvarech jsou rozmístěné objekty Romana Štětiny z cyklu Hodiny kresby (2015), po kterých se rozlévá „inteligentní plastelína“ (silikonový polymer).
 	- Název výstavy vychází z Dedkova díla [Měňavec](menavec.html) (2024): vyprávění ve stylu rozhlasové hry o herní postavě, která umí přejímat vlastnosti jiných postav, metafoře proměnlivého pojetí identity v digitálním věku.
 - #### Kurátorský text, Martin Netočný:

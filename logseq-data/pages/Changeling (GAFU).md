@@ -18,7 +18,7 @@ featured:: yes
 - exhibitions::
 	- Nov-Dec 2026: Two-person exhibition "Měňavec", GAFU, Ostrava
 	  start:: [[Nov 11th, 2026]]
-	  end:: [[Dec 12th, 2026]]
+	  end:: [[Dec 18th, 2026]]
 	  place:: GAFU – Gallery of the Faculty of Fine Arts, University of Ostrava (CU building)
 	  town:: Ostrava
 	  country:: Czech Republic
@@ -26,8 +26,8 @@ featured:: yes
 	  curated-by:: Martin Netočný
 	  link:: [Roman Štětina a Viktor Dedek: Měňavec](https://fu.osu.cz/33785/roman-stetina-a-viktor-dedek-menavec/)
 - #### About the exhibition
-	- Changeling (Měňavec) is a two-person exhibition by Viktor Dedek and Roman Štětina, curated by Martin Netočný, at GAFU, the gallery of the Faculty of Fine Arts of the University of Ostrava, from 11 November to 12 December 2026. Its starting point is the forming of an individual's identity in the virtual world, approached through strategies that shadow the digital nature of the mediasphere with analogue means: through the distance of a radio programme (Dedek) and through kinetically active objects (Štětina).
-	- The exhibition is built around two large objects of giant scale, run and turned plaster profiles: a circle about 2 m in diameter and a block about 2.5 m long. Viktor Dedek ran and turned them directly on site in the gallery; making them this way was his initiative. Visitors can sit on them and listen to the personal radios playing Dedek's audio cycle Changeling.
+	- Changeling (Měňavec) is a two-person exhibition by Viktor Dedek and Roman Štětina, curated by Martin Netočný, at GAFU, the gallery of the Faculty of Fine Arts of the University of Ostrava, from 11 November to 18 December 2026. Its starting point is the forming of an individual's identity in the virtual world, approached through strategies that shadow the digital nature of the mediasphere with analogue means: through the distance of a radio programme (Dedek) and through kinetically active objects (Štětina).
+	- The exhibition is built around two large objects of giant scale, run and turned plaster profiles: a circle about 2 m in diameter and a block about 2.5 m long. Viktor Dedek, Roman Štětina and Martin Netočný ran and turned them together directly on site in the gallery. Visitors can sit on them and listen to the personal radios playing Dedek's audio cycle Changeling.
 	- Roman Štětina's objects from the series Drawing Lessons (2015) are placed on the two plaster forms, with "intelligent plasticine" (silicone polymer) slowly spreading over them.
 	- The title comes from Dedek's audio work [Changeling](changeling.html) (2024): a radio-drama-style narrative about a game character able to take on the traits of other characters, a metaphor for the changeable concept of identity in the digital age.
 - #### Curatorial text by Martin Netočný (translated with AI):
