@@ -2120,19 +2120,17 @@ def _set_alternates(html: str, en_path: str, cz_path: str) -> str:
     return html.replace('</head>', block + '\n</head>', 1)
 
 def _set_switch(html: str, href: str, target_lang: str, translations: Dict) -> str:
+    """Language switch: a small button in the top-right corner of the page, outside the nav menu."""
     site = translations.get(target_lang, {}).get('site', {})
     label = site.get('switch_label', target_lang.upper())
     title = site.get('switch_title', label)
     hreflang = 'cs' if target_lang == 'cz' else 'en'
-    cell = (
-        '        <!-- i18n:switch -->\n'
-        '        <td class="nav-cell lang-cell">\n'
-        f'          <a href="{href}" class="nav-link lang-link" hreflang="{hreflang}" lang="{hreflang}" title="{title}">{label}</a>\n'
-        '        </td>\n'
-        '        <!-- /i18n:switch -->'
+    link = (
+        '\n  <!-- i18n:switch -->\n'
+        f'  <a href="{href}" class="lang-switch" hreflang="{hreflang}" lang="{hreflang}" title="{title}">{label}</a>\n'
+        '  <!-- /i18n:switch -->'
     )
-    pattern = r'(<table class="nav-table"[^>]*>.*?)(\n[ \t]*</tr>\s*</table>)'
-    return re.sub(pattern, lambda m: m.group(1) + '\n' + cell + m.group(2), html, count=1, flags=re.DOTALL)
+    return re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + link, html, count=1)
 
 def _rel(target: str, page: str) -> str:
     return os.path.relpath(target, start=str(Path(page).parent)).replace(os.sep, '/')
