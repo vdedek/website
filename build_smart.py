@@ -2304,10 +2304,10 @@ PERSON_ALUMNI = [
     {"@type": "CollegeOrUniversity", "name": "Zurich University of the Arts (ZHdK)", "url": "https://www.zhdk.ch/"},
 ]
 PERSON_TEXT = {
-    'en': {'job': "Artist",
-           'description': "Contemporary artist based in Prague, exploring computer games, identity and immersive installations through audio, performance and digital media."},
-    'cz': {'job': "Umělec",
-           'description': "Současný umělec žijící v Praze, který skrze zvuk, performance a digitální média zkoumá počítačové hry, identitu a imerzivní instalace."},
+    'en': {'job': "Contemporary artist",
+           'description': "Contemporary artist interested in what games and virtual worlds do to us."},
+    'cz': {'job': "Současný umělec",
+           'description': "Současný umělec, kterého zajímá, co s námi dělají hry a virtuální světy."},
 }
 # Pages kept out of search results and out of sitemap.xml.
 # progress.html only says "Under Construction"; take it off this list once it has content.
