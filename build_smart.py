@@ -2294,6 +2294,8 @@ PERSON_ALTERNATE_NAMES = ["Viktor Dědek"]
 # Pages about the same person elsewhere (profiles only, not single events).
 PERSON_SAME_AS = [
     "https://www.instagram.com/brother_of_dedek/",
+    "https://www.linkedin.com/in/viktor-dedek-5208a417b/",
+    "https://x.com/viktor_dedek",
     "https://soundcloud.com/viktor-dedek-106155248",
     "https://www.zhdk.ch/en/doctoralstudies/pre-doc-programme-transforming-environments-10710/participants-10717/viktor-dedek-19200",
 ]
