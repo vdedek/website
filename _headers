@@ -11,3 +11,8 @@
 
 /favicon.ico
   Cache-Control: public, max-age=604800
+
+# Previews for Viktor only (not linked, not in the sitemap).
+/nahled/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache

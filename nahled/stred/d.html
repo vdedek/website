@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fragmenty – náhled</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <style>
+    .nv-meta { font-size: 13px; color: #666; margin-bottom: 4px; }
+    .nv-title { font-family: times_b16, serif; font-weight: bold; margin-bottom: 4px; font-size: 16px; }
+    @media (max-width: 768px) { .nv-title { font-size: 19px; } }
+    .nv-img { display: block; max-width: 100%; max-height: 380px; margin-top: 8px; border: 1px solid var(--retro-border); }
+    .nv-row .body-text a { margin-top: 8px; }
+    .nv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .nv-tile { margin: 0; cursor: pointer; }
+    .nv-tile img, .nv-txt { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border: 2px outset var(--retro-button-bg); box-sizing: border-box; }
+    .nv-txt { display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-family: times_b16, serif; font-size: 15px; background: #e8e5de; }
+    .nv-tile figcaption { font-size: 12px; color: #666; margin-top: 3px; }
+    .nv-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.8); z-index: 9999; align-items: center; justify-content: center; padding: 20px; }
+    .nv-modal.open { display: flex; }
+    .nv-modal-in { max-width: 900px; width: 100%; text-align: center; color: #fff; font-family: times_b16, serif; }
+    .nv-modal-in img { max-width: 100%; max-height: 80vh; }
+    .nv-modal-in .nv-txt { aspect-ratio: auto; min-height: 200px; color: #000; font-size: 22px; }
+    @media (max-width: 768px) { .nv-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+  </style>
+</head>
+<body class="work-page">
+  <div class="rain-container" id="rainContainer"></div>
+  <nav class="nav-area">
+    <table class="nav-table" cellspacing="1" cellpadding="0">
+      <tr>
+        <td class="nav-cell"><a href="../../cz/work.html" class="nav-link"><img src="../../assets/gif_intro/Lightningfast1.gif" alt="Práce" class="nav-gif"></a></td>
+        <td class="nav-cell"><a href="d.html" class="nav-link"><img src="../../assets/gif_intro/rollingpin_rolling_lg_clr.gif" alt="Fragmenty" class="nav-gif"></a></td>
+        <td class="nav-cell"><a href="../../cz/about.html" class="nav-link"><img src="../../assets/gif_intro/anm_torch.gif" alt="O mně" class="nav-gif"></a></td>
+      </tr>
+    </table>
+
+  </nav>
+  <table class="projects-table" cellspacing="1" cellpadding="0"><tr><td class="content-cell">
+    <div class="nv-grid">
+      <figure class="nv-tile" data-i="0"><img src="../../assets/images/Changeling-gafu/medium/changeling-gafu-13-medium.jpg" alt="sádra praskla" loading="lazy"><figcaption>14. 12. · sádra praskla</figcaption></figure>
+      <figure class="nv-tile" data-i="1"><div class="nv-txt">„Aréna, hrací stůl, magický kruh.“</div><figcaption>2. 12. · Huizinga</figcaption></figure>
+      <figure class="nv-tile" data-i="2"><img src="../../assets/images/Changeling-gafu/medium/changeling-gafu-7-medium.jpg" alt="rádio" loading="lazy"><figcaption>11. 12. · rádio</figcaption></figure>
+      <figure class="nv-tile" data-i="3"><img src="../../assets/images/Make-your-dreams-come-backyard-dota/medium/make-your-dreams-come-backyard-dota-2-medium.jpg" alt="mlha" loading="lazy"><figcaption>8. 12. · mlha</figcaption></figure>
+      <figure class="nv-tile" data-i="4"><img src="../../assets/images/Skeleton-episode-two-of-the-euromedieval-saga/medium/skeleton-episode-two-of-the-euromedieval-saga-3-medium.jpg" alt="Kostlivec" loading="lazy"><figcaption>2024 · Kostlivec</figcaption></figure>
+      <figure class="nv-tile" data-i="5"><div class="nv-txt">Dítě, které pláče jinak.</div><figcaption>14. 11. · Český lid</figcaption></figure>
+      <figure class="nv-tile" data-i="6"><img src="../../assets/images/Ludomancer/medium/ludomancer-4-medium.jpg" alt="kostky" loading="lazy"><figcaption>6. 11. · kostky</figcaption></figure>
+      <figure class="nv-tile" data-i="7"><img src="../../assets/images/Changeling-gafu/medium/changeling-gafu-12-medium.jpg" alt="tažení" loading="lazy"><figcaption>30. 10. · tažení</figcaption></figure>
+      <figure class="nv-tile" data-i="8"><div class="nv-txt">Na co postava dlouho nemyslí, to se zamlží.</div><figcaption>8. 12. · Mlha</figcaption></figure>
+      <figure class="nv-tile" data-i="9"><img src="../../assets/images/Changeling-gafu/medium/changeling-gafu-16-medium.jpg" alt="Hodiny kresby" loading="lazy"><figcaption>28. 10. · Hodiny kresby</figcaption></figure>
+      <figure class="nv-tile" data-i="10"><img src="../../assets/images/Ludomancer/medium/ludomancer-7-medium.jpg" alt="Ludomancer" loading="lazy"><figcaption>2. 10. · Ludomancer</figcaption></figure>
+      <figure class="nv-tile" data-i="11"><img src="../../assets/images/The-boar-attack-the-first-episode-of-the-euro-medieval-saga/medium/the-boar-attack-the-first-episode-of-the-euro-medieval-saga-2-medium.jpg" alt="kanec" loading="lazy"><figcaption>2023 · kanec</figcaption></figure>
+      <figure class="nv-tile" data-i="12"><div class="nv-txt">6 h spánku → lehčí týden</div><figcaption>5. 12. · TRN</figcaption></figure>
+      <figure class="nv-tile" data-i="13"><img src="../../assets/images/Changeling-gafu/medium/changeling-gafu-15-medium.jpg" alt="kvádr" loading="lazy"><figcaption>29. 10. · kvádr</figcaption></figure>
+      <figure class="nv-tile" data-i="14"><img src="../../assets/images/In-the-shadows-of-the-main-character/medium/in-the-shadows-of-the-main-character-2-medium.jpg" alt="stíny" loading="lazy"><figcaption>3. 10. · stíny</figcaption></figure>
+    </div>
+  </td></tr></table>
+  <div class="nv-modal" id="nvModal"><div class="nv-modal-in"></div></div>
+  <script src="../../assets/js/about.js"></script>
+  <script>
+  const m = document.getElementById('nvModal'), mi = m.querySelector('.nv-modal-in');
+  document.querySelectorAll('.nv-tile').forEach(t => t.addEventListener('click', () => {
+    const im = t.querySelector('img'), tx = t.querySelector('.nv-txt');
+    mi.innerHTML = (im ? '<img src="' + im.src.replace('/thumbnail/', '/medium/') + '">' : '<div class="nv-txt">' + tx.innerHTML + '</div>')
+      + '<div style="margin-top:8px">' + t.querySelector('figcaption').innerHTML + '</div>';
+    m.classList.add('open');
+  }));
+  m.addEventListener('click', () => m.classList.remove('open'));
+  </script>
+</body>
+</html>
