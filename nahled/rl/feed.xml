@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Viktor Dedek – Research a Log (náhled)</title>
+  <link href="https://viktordedek.com/nahled/rl/feed.xml" rel="self"/>
+  <link href="https://viktordedek.com/nahled/rl/v1.html"/>
+  <id>https://viktordedek.com/nahled/rl/feed.xml</id>
+  <updated>2026-12-13T12:00:00Z</updated>
+  <author><name>Viktor Dedek</name><uri>https://viktordedek.com/</uri></author>
+  <entry>
+    <title>Měňavec</title>
+    <link href="https://viktordedek.com/nahled/rl/research-menavec.html"/>
+    <id>https://viktordedek.com/nahled/rl/research-menavec.html</id>
+    <updated>2026-12-13T12:00:00Z</updated>
+    <summary>Voskové miniatury zvětšené na sochu, na kterou se dá sáhnout a která vysílá.</summary>
+  </entry>
+  <entry>
+    <title>Halo 2: posledních 14 hráčů</title>
+    <link href="https://viktordedek.com/nahled/rl/log-2022-09-14-halo-2.html"/>
+    <id>https://viktordedek.com/nahled/rl/log-2022-09-14-halo-2.html</id>
+    <updated>2022-09-14T12:00:00Z</updated>
+    <summary>When Microsoft dropped the multiplayer support for Halo 2, 14 players stayed connected to the server, prolonging the end. Last one, APACHE N4SIR, leaving 25 days after the deadline.</summary>
+  </entry>
+</feed>
