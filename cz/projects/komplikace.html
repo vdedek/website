@@ -366,6 +366,18 @@
       touchEndX = event.changedTouches[0].screenX;
       handleSwipe();
     }, false);
+
+    // Tap on the left or right half of the photo: previous or next
+    document.querySelector('.gallery-modal-content').addEventListener('click', function(event) {
+      if (Math.abs(touchStartX - touchEndX) > 10) return;
+      const rect = this.getBoundingClientRect();
+      if (event.clientX < rect.left + rect.width / 2) {
+        currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+      } else {
+        currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+      }
+      updateGalleryImage();
+    });
     
     function handleSwipe() {
       const swipeThreshold = 50;
