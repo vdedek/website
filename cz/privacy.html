@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zásady ochrany soukromí aplikace Omnimail - Viktor Dedek</title>
+  <meta name="description" content="Zásady ochrany soukromí aplikace Omnimail, osobního nástroje Viktora Dedka na třídění vlastní pošty v Gmailu přes Gmail API.">
+  <meta name="author" content="Viktor Dedek">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://viktordedek.com/cz/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://viktordedek.com/en/privacy.html">
+  <link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/privacy.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Policy page: links read as text links, lists keep their bullets. */
+    .policy .body-text a{display:inline;padding:0;background:none;border:0;text-decoration:underline;white-space:normal;font-family:inherit;font-size:inherit;color:#000}
+    .policy .body-text ul{margin:0;padding-left:1.3em}
+    .policy .body-text li{margin:0 0 4px}
+    .policy .body-text p{margin:0 0 8px;width:auto}
+    .policy .body-text p:last-child{margin-bottom:0}
+    .policy h1.section-header,.policy h2.section-header{margin:0;font-weight:normal;font-size:16px;white-space:normal;text-align:left}
+    .policy h1.section-header{padding-right:48px}
+    .policy .updated{font-family:times_regular,serif;font-size:14px;font-style:italic}
+  </style>
+</head>
+<body class="work-page policy">
+  <a href="../en/privacy.html" class="lang-switch" hreflang="en" lang="en" title="English version">EN</a>
+
+  <nav class="nav-area">
+    <table class="nav-table" cellspacing="1" cellpadding="0">
+      <tr>
+        <td class="nav-cell">
+          <a href="work.html" class="nav-link">
+            <img src="../assets/gif_intro/Lightningfast1.gif" alt="Práce" class="nav-gif">
+          </a>
+        </td>
+        <td class="nav-cell">
+          <a href="progress.html" class="nav-link">
+            <img src="../assets/gif_intro/rollingpin_rolling_lg_clr.gif" alt="Rozpracované" class="nav-gif">
+          </a>
+        </td>
+        <td class="nav-cell">
+          <a href="about.html" class="nav-link">
+            <img src="../assets/gif_intro/anm_torch.gif" alt="O mně" class="nav-gif">
+          </a>
+        </td>
+      </tr>
+    </table>
+  </nav>
+
+  <main>
+  <table class="projects-table" cellspacing="1" cellpadding="0">
+    <tr>
+      <td class="content-cell">
+        <h1 class="section-header">Zásady ochrany soukromí aplikace Omnimail</h1>
+        <div class="updated">Platí od 17. prosince 2026</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Co je Omnimail</h2>
+        <div class="body-text">
+          <p>Omnimail je osobní nástroj, který si Viktor Dedek napsal pro sebe na třídění své vlastní pošty v Gmailu. Veřejnosti se nenabízí: je k němu připojený jen jeho vlastní účet Google a běží jen na jeho počítači.</p>
+          <p>Tyto zásady popisují, k jakým datům uživatele Google má Omnimail přístup, jak je používá, ukládá a komu je předává a jak lze přístup zrušit.</p>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">K jakým datům má Omnimail přístup</h2>
+        <div class="body-text">
+          <p>Omnimail používá Gmail API se dvěma oprávněními (scopes):</p>
+          <ul><li><b>gmail.modify</b>: číst zprávy, měnit jejich štítky, přesouvat je do koše a odesílat zprávy, které Viktor napsal nebo schválil;</li><li><b>gmail.settings.basic</b>: vytvářet filtry v Gmailu.</li></ul>
+          <p>S jejich pomocí čte:</p>
+          <ul><li>hlavičky zpráv: odesílatele, předmět, datum, štítky a hlavičky List-Unsubscribe;</li><li>úryvek a čistý text (nejvýš prvních 4 000 znaků) zpráv, které právě třídí;</li><li>štítky a filtry účtu.</li></ul>
+          <p>Nestahuje přílohy a nemá přístup ke kontaktům, Disku Google, Kalendáři ani jiným službám Google.</p>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">K čemu data slouží</h2>
+        <div class="body-text">
+          <p>Jen k tomu, aby Omnimail fungoval pro Viktora:</p>
+          <ul><li>třídí zprávy do kategorií, ke každé napíše shrnutí na jednu větu a navrhne, co s ní udělat;</li><li>uklízí doručenou poštu: štítky, archivace, filtry a odhlašování z rozesílek. To dělá podle Viktorova obecného pokynu a po každém běhu mu podá hlášení;</li><li>přesun do koše, odeslání zprávy a odpověď proběhnou jen po Viktorově schválení každé z nich. Koš jde 30 dní vrátit; Omnimail žádnou zprávu nemaže natrvalo.</li></ul>
+          <p>Data se nepoužívají k reklamě, neprodávají se a nepoužívají se k vývoji, zlepšování ani trénování obecných modelů umělé inteligence nebo strojového učení. Kromě Viktora je nečte žádný člověk.</p>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Kam data putují</h2>
+        <div class="body-text">
+          <ul><li><b>Anthropic (Claude).</b> Kvůli třídění a shrnutí posílá Omnimail odesílatele, předmět a úryvek nebo text tříděných zpráv modelu Claude od společnosti Anthropic, a to pod Viktorovým osobním účtem Claude. Model běží bez nástrojů a bez přístupu k internetu a smí vrátit jen kategorii, shrnutí do 200 znaků a navrženou akci. Zpracování se řídí <a href="https://www.anthropic.com/legal/privacy" rel="noopener">zásadami ochrany soukromí Anthropicu</a> a nastavením soukromí Viktorova účtu.</li><li><b>Viktorova soukromá nástěnka úkolů.</b> Souhrny navržených akcí (jména odesílatelů, předměty, počty a u plateb částka a splatnost) se zobrazují na Viktorově vlastní nástěnce na kompas.viktordedek.com. Běží na Cloudflare za přihlášením, kterým projde jen Viktor. Celá těla zpráv se tam neukládají nikdy.</li><li><b>Odesílatelé rozesílek.</b> Při odhlášení odchází jen požadavek, o který si odesílatel sám řekl v hlavičce List-Unsubscribe (webový požadavek nebo krátký e-mail na jeho adresu).</li></ul>
+          <p>Nic dalšího Viktorův počítač neopouští. Data se nesdílejí s žádnou jinou firmou ani osobou a nikdy se nedostanou k obchodníkům s daty ani inzerentům.</p>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Ukládání a zabezpečení</h2>
+        <div class="body-text">
+          <ul><li>Přístupový token Google a přihlašovací údaje aplikace jsou uložené v Klíčence (macOS Keychain) na Viktorově počítači.</li><li>Pracovní soubory (soupis hlaviček zpráv, denní třídění, schválené dávky akcí a záznamy) jsou jen v místní složce na stejném počítači. Nenahrávají se na žádný server a po 90 dnech se automaticky mažou.</li><li>Omnimail se ke Googlu připojuje jen přes oficiální Gmail API šifrovaným spojením.</li></ul>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Omezené použití (Limited Use)</h2>
+        <div class="body-text">
+          <p>Omnimail při používání informací získaných z Google API a při jejich předávání jiným aplikacím dodržuje <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">zásady Google API Services User Data Policy</a> včetně <a href="https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes" rel="noopener">požadavků na omezené použití (Limited Use)</a>.</p>
+          <p><i lang="en">Omnimail's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</i></p>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Zrušení přístupu a smazání dat</h2>
+        <div class="body-text">
+          <p>Přístup lze kdykoli zrušit v účtu Google v části <a href="https://myaccount.google.com/connections" rel="noopener">Aplikace a služby třetích stran</a>. Potom už Omnimail nic nepřečte ani nezmění. Smazáním místní pracovní složky zmizí všechny kopie, které Omnimail uchovává.</p>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Lidé, kteří Viktorovi píšou</h2>
+        <div class="body-text">
+          <p>Zprávy ve schránce obsahují i údaje lidí, kteří je poslali. Ty se zpracovávají jen tak, jak je popsáno výše. Kdo chce vědět, co se o něm uchovává, nebo chce údaje smazat, může napsat na kontakt níže.</p>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Kontakt</h2>
+        <div class="body-text">
+          <p>Viktor Dedek, Praha<br>E-mail: <a href="mailto:viktor@viktordedek.com" rel="noopener">viktor@viktordedek.com</a></p>
+          <p>Změny těchto zásad se zveřejní na této stránce s novým datem platnosti.</p>
+        </div>
+      </td>
+    </tr>
+  </table>
+  </main>
+</body>
+</html>

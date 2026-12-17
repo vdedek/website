@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omnimail Privacy Policy - Viktor Dedek</title>
+  <meta name="description" content="Privacy policy of Omnimail, Viktor Dedek's personal tool for sorting his own Gmail inbox through the Gmail API.">
+  <meta name="author" content="Viktor Dedek">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://viktordedek.com/en/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://viktordedek.com/en/privacy.html">
+  <link rel="alternate" hreflang="cs" href="https://viktordedek.com/cz/privacy.html">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* Policy page: links read as text links, lists keep their bullets. */
+    .policy .body-text a{display:inline;padding:0;background:none;border:0;text-decoration:underline;white-space:normal;font-family:inherit;font-size:inherit;color:#000}
+    .policy .body-text ul{margin:0;padding-left:1.3em}
+    .policy .body-text li{margin:0 0 4px}
+    .policy .body-text p{margin:0 0 8px;width:auto}
+    .policy .body-text p:last-child{margin-bottom:0}
+    .policy h1.section-header,.policy h2.section-header{margin:0;font-weight:normal;font-size:16px;white-space:normal;text-align:left}
+    .policy h1.section-header{padding-right:48px}
+    .policy .updated{font-family:times_regular,serif;font-size:14px;font-style:italic}
+  </style>
+</head>
+<body class="work-page policy">
+  <a href="../cz/privacy.html" class="lang-switch" hreflang="cs" lang="cs" title="Česká verze">CZ</a>
+
+  <nav class="nav-area">
+    <table class="nav-table" cellspacing="1" cellpadding="0">
+      <tr>
+        <td class="nav-cell">
+          <a href="work.html" class="nav-link">
+            <img src="../assets/gif_intro/Lightningfast1.gif" alt="Work" class="nav-gif">
+          </a>
+        </td>
+        <td class="nav-cell">
+          <a href="progress.html" class="nav-link">
+            <img src="../assets/gif_intro/rollingpin_rolling_lg_clr.gif" alt="Progress" class="nav-gif">
+          </a>
+        </td>
+        <td class="nav-cell">
+          <a href="about.html" class="nav-link">
+            <img src="../assets/gif_intro/anm_torch.gif" alt="About" class="nav-gif">
+          </a>
+        </td>
+      </tr>
+    </table>
+  </nav>
+
+  <main>
+  <table class="projects-table" cellspacing="1" cellpadding="0">
+    <tr>
+      <td class="content-cell">
+        <h1 class="section-header">Omnimail Privacy Policy</h1>
+        <div class="updated">Effective from 17 December 2026</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">What Omnimail is</h2>
+        <div class="body-text">
+          <p>Omnimail is a personal tool that Viktor Dedek wrote for himself to sort his own Gmail inbox. It is not offered to the public: the only Google account connected to it is his own, and it runs only on his computer.</p>
+          <p>This policy describes which Google user data Omnimail accesses, how it uses, stores and shares that data, and how access can be revoked.</p>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Data Omnimail accesses</h2>
+        <div class="body-text">
+          <p>Omnimail uses the Gmail API with two permissions (scopes):</p>
+          <ul><li><b>gmail.modify</b>: to read messages, change their labels, move them to the trash and send messages Viktor has written or approved;</li><li><b>gmail.settings.basic</b>: to create Gmail filters.</li></ul>
+          <p>With them it reads:</p>
+          <ul><li>message headers: sender, subject, date, labels and the List-Unsubscribe headers;</li><li>the snippet and the plain-text body (at most the first 4,000 characters) of the messages being sorted;</li><li>the account's labels and filters.</li></ul>
+          <p>It does not download attachments and does not access contacts, Google Drive, Calendar or any other Google service.</p>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">How the data is used</h2>
+        <div class="body-text">
+          <p>Only to provide Omnimail's features to Viktor:</p>
+          <ul><li>to sort messages into categories, write a one-sentence summary of each and propose an action;</li><li>to tidy the inbox: labels, archiving, filters and unsubscribing from mailing lists. These run under Viktor's standing instruction and he gets a report of them after each run;</li><li>moving messages to the trash, sending messages and replying happen only after Viktor approves each one. The trash can be undone for 30 days; Omnimail never deletes a message permanently.</li></ul>
+          <p>The data is not used for advertising, not sold, and not used to develop, improve or train generalized AI or machine-learning models. No person other than Viktor reads it.</p>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Where the data goes</h2>
+        <div class="body-text">
+          <ul><li><b>Anthropic (Claude).</b> To sort and summarize, Omnimail sends the sender, subject and snippet or text of the messages being sorted to Claude, Anthropic's AI model, under Viktor's personal Claude account. The model runs without tools or internet access and can only return a category, a summary of up to 200 characters and a proposed action. The processing follows <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic's privacy policy</a> and the privacy settings of Viktor's account.</li><li><b>Viktor's private task board.</b> Summaries of the proposed actions (sender names, subjects, counts, and for bills the amount and due date) appear on Viktor's own task board at kompas.viktordedek.com. It runs on Cloudflare behind a login that only Viktor can pass. Full message bodies are never stored there.</li><li><b>Senders of mailing lists.</b> Unsubscribing sends only the request the sender itself asked for in its List-Unsubscribe header (a web request or a short email to its address).</li></ul>
+          <p>Nothing else leaves Viktor's computer. The data is not shared with any other company or person, and it never goes to data brokers or advertisers.</p>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Storage and security</h2>
+        <div class="body-text">
+          <ul><li>The Google access token and the app's credentials are stored in the macOS Keychain on Viktor's computer.</li><li>Working files (an inventory of message headers, the day's sorting, the approved batches of actions and logs) are stored only in a local folder on the same computer. They are not uploaded to any server and they are deleted automatically after 90 days.</li><li>Omnimail connects to Google only through the official Gmail API over an encrypted connection.</li></ul>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Limited Use</h2>
+        <div class="body-text">
+          <p>Omnimail's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the <a href="https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes" rel="noopener">Limited Use requirements</a>.</p>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Revoking access and deleting data</h2>
+        <div class="body-text">
+          <p>Access can be revoked at any time in the Google Account under <a href="https://myaccount.google.com/connections" rel="noopener">Third-party apps and services</a>. After that Omnimail can no longer read or change anything. Deleting the local working folder removes every copy that Omnimail keeps.</p>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">People who write to Viktor</h2>
+        <div class="body-text">
+          <p>Messages in the inbox also contain data of the people who sent them. That data is processed only as described above. Anyone who wants to know what is held about them, or wants it deleted, can write to the contact below.</p>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="content-cell">
+        <h2 class="section-header">Contact</h2>
+        <div class="body-text">
+          <p>Viktor Dedek, Prague, Czech Republic<br>E-mail: <a href="mailto:viktor@viktordedek.com" rel="noopener">viktor@viktordedek.com</a></p>
+          <p>Changes to this policy are published on this page with a new effective date.</p>
+        </div>
+      </td>
+    </tr>
+  </table>
+  </main>
+</body>
+</html>

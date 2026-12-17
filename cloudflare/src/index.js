@@ -11,6 +11,8 @@ const REDIRECTS = {
   "/cz": "/cz/work.html",
   "/cs": "/cz/work.html",
   "/en/welcome.html": "/", // old intro page, removed
+  "/privacy": "/en/privacy.html", // Omnimail privacy policy (Google OAuth consent screen)
+  "/soukromi": "/cz/privacy.html",
 };
 
 export default {
