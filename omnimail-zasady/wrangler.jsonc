@@ -1,0 +1,10 @@
+// Omnimail privacy policy on its own subdomain (needed for the Google OAuth consent screen).
+// Static files only; not linked from the portfolio, noindex. Deploy: npx -y wrangler@latest deploy
+{
+  "name": "omnimail-zasady",
+  "account_id": "d857b07112b191b0603352a339e797ee",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "omnimail.viktordedek.com", "custom_domain": true }],
+  "workers_dev": false
+}
