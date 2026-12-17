@@ -8,8 +8,9 @@ materials:: živá performance pro dva herce, vodní plocha (jezero, rybník)
 description:: Performance o komunikaci a nedorozumění přes fyzickou překážku – vizuální dialog dvou herců oddělených vodou
 link:: 
 tag:: #actors #performance #public-space
+hero-scan:: dialog-herci
 
-- ![Dialog (herci)](../assets/famous3_1711301361382_0.jpg)
+- ![Dialog (herci), sken](../assets/dialog-herci-sken.jpg)
 -
 - exhibitions::
 	- Červen 2017: Skupinová performativní výstava „Slavná spisovatelka“
@@ -38,6 +39,5 @@ tag:: #actors #performance #public-space
 -
 - #### Documentation
 - Skupinová performativní výstava „Slavná spisovatelka“, Galerie AVU, Praha
-- ![Dialog (herci)](../assets/famous3_1711301361382_0.jpg)
 - ![Dialog (herci)](../assets/famous_1711301365793_0.jpg)
 - ![Dialog (herci)](../assets/famous2_1711301369872_0.jpg)

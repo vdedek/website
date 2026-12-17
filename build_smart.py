@@ -1291,7 +1291,11 @@ def generate_project_from_template(md_file, template_content, project_slug, lang
         # Hero image (first one) - use full size
         hero_img_data = image_paths[0]
         hero_img_path = hero_img_data.get('full', hero_img_data.get('medium', hero_img_data))
-        gallery_js_images.append(hero_img_path)
+        # hero-scan:: <name> puts assets/sken/<name>.bin.gz over the hero (see assets/js/sken.js);
+        # the hero photo is then only its still, so the lightbox holds the documentation photos alone
+        hero_scan = (metadata.get('hero-scan') or '').strip()
+        if not hero_scan:
+            gallery_js_images.append(hero_img_path)
         
         # Documentation images (rest)
         if len(image_paths) > 1:
@@ -1330,7 +1334,7 @@ def generate_project_from_template(md_file, template_content, project_slug, lang
                 
                 gallery_html += f'''    <tr class="project-cell visible">
       <td style="padding: 0 1px 1px 0;">
-        <img src="{img_path_full}" alt="{project_name} {t("image_view")} {idx}"{title_attr} style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery({idx})">
+        <img src="{img_path_full}" alt="{project_name} {t("image_view")} {idx}"{title_attr} style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery({idx - 1 if hero_scan else idx})">
 '''
                 
                 # Add caption/link if exists (always with arrow ↪)
@@ -1522,6 +1526,15 @@ def generate_project_from_template(md_file, template_content, project_slug, lang
             f'<img src="{hero_img_path}" alt="{project_name} {t("hero_image")}"{hero_title_attr} style="width: 100%; height: auto; display: block;">',
             html
         )
+        hero_scan = (metadata.get('hero-scan') or '').strip()
+        if hero_scan:
+            html = html.replace('<div class="hero-image" style="margin: 0; padding: 0;" onclick="openGallery(0)">',
+                                '<div class="hero-image has-scan" style="margin: 0; padding: 0;">', 1)
+            html = re.sub(r'(<div class="hero-image has-scan"[^>]*>\s*<img [^>]*>)',
+                          lambda m: m.group(1) + f'\n          <canvas class="hero-scan" data-src="../../assets/sken/{hero_scan}.bin.gz" aria-hidden="true"></canvas>',
+                          html, count=1)
+            html = html.replace('<script src="../../assets/js/work.js"></script>',
+                                '<script src="../../assets/js/sken.js" defer></script>\n  <script src="../../assets/js/work.js"></script>', 1)
     
     # Replace metadata section
     # Match from <!-- Project Info --> to the closing </tr> of metadata-chips-container

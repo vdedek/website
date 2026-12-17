@@ -8,8 +8,9 @@ materials:: live performance for two actors, body of water (lake, pond)
 description:: Performance exploring communication and misunderstanding across physical barriers using visual dialogue between actors separated by water
 link:: 
 tag:: #actors #performance #public-space
+hero-scan:: dialog-herci
 
-- ![famous3.jpg](../assets/famous3_1711301361382_0.jpg)
+- ![Dialogue (actors), scan](../assets/dialog-herci-sken.jpg)
 -
 - exhibitions::
 	- Jun 2017: Group performance exhibition "The Famous Writer"
@@ -37,6 +38,5 @@ tag:: #actors #performance #public-space
 -
 - #### Documentation
 - Group performance exhibition "The Famous Writer", Galerie AVU, Prague
-- ![famous3.jpg](../assets/famous3_1711301361382_0.jpg)
 - ![famous.jpg](../assets/famous_1711301365793_0.jpg)
 - ![famous2.jpg](../assets/famous2_1711301369872_0.jpg)

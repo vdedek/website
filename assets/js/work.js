@@ -183,7 +183,9 @@ document.addEventListener('DOMContentLoaded', function() {
   // Add click handlers for project cells on mobile
   if (window.innerWidth <= 768) {
     projectCells.forEach(cell => {
-      const title = cell.querySelector('.project-title').textContent;
+      const heading = cell.querySelector('.project-title');
+      if (!heading) return;   // project pages and the work list have no such cells: nothing to wire up
+      const title = heading.textContent;
       // Convert title to URL-friendly format
       const url = title.toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')

@@ -65,8 +65,7 @@
         "image": [
           "https://viktordedek.com/assets/images/Dialogue-actors/full/dialogue-actors-1-full.jpg",
           "https://viktordedek.com/assets/images/Dialogue-actors/full/dialogue-actors-2-full.jpg",
-          "https://viktordedek.com/assets/images/Dialogue-actors/full/dialogue-actors-3-full.jpg",
-          "https://viktordedek.com/assets/images/Dialogue-actors/full/dialogue-actors-4-full.jpg"
+          "https://viktordedek.com/assets/images/Dialogue-actors/full/dialogue-actors-3-full.jpg"
         ]
       },
       {
@@ -208,8 +207,9 @@
     <!-- Hero Image -->
     <tr class="project-cell visible">
       <td style="padding: 0 1px 1px 0;">
-        <div class="hero-image" style="margin: 0; padding: 0;" onclick="openGallery(0)">
-          <img src="../../assets/images/Dialogue-actors/full/dialogue-actors-1-full.jpg" srcset="../../assets/images/Dialogue-actors/medium/dialogue-actors-1-medium.jpg 1200w, ../../assets/images/Dialogue-actors/full/dialogue-actors-1-full.jpg 1395w" sizes="(max-width: 800px) 100vw, 800px" alt="famous3.jpg" title="famous3.jpg" width="1395" height="822" fetchpriority="high" decoding="async" style="width: 100%; height: auto; display: block;">
+        <div class="hero-image has-scan" style="margin: 0; padding: 0;">
+          <img src="../../assets/images/Dialogue-actors/full/dialogue-actors-1-full.jpg" srcset="../../assets/images/Dialogue-actors/medium/dialogue-actors-1-medium.jpg 1200w, ../../assets/images/Dialogue-actors/full/dialogue-actors-1-full.jpg 1395w" sizes="(max-width: 800px) 100vw, 800px" alt="Dialogue (actors): the scene as a point-cloud scan, two actors on opposite banks of a pond" width="1395" height="822" fetchpriority="high" decoding="async" style="width: 100%; height: auto; display: block;">
+          <canvas class="hero-scan" data-src="../../assets/sken/dialog-herci.bin.gz" aria-hidden="true"></canvas>
         </div>
       </td>
     </tr>
@@ -281,17 +281,12 @@
     </tr>
     <tr class="project-cell visible">
       <td style="padding: 0 1px 1px 0;">
-        <img src="../../assets/images/Dialogue-actors/full/dialogue-actors-2-full.jpg" srcset="../../assets/images/Dialogue-actors/medium/dialogue-actors-2-medium.jpg 1200w, ../../assets/images/Dialogue-actors/full/dialogue-actors-2-full.jpg 1395w" sizes="(max-width: 800px) 100vw, 800px" alt="famous3.jpg (2)" title="famous3.jpg" width="1395" height="822" loading="lazy" decoding="async" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(1)">
+        <img src="../../assets/images/Dialogue-actors/full/dialogue-actors-2-full.jpg" alt="Dialogue (actors) (2)" title="Dialogue (actors)" width="1069" height="867" loading="lazy" decoding="async" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(0)">
       </td>
     </tr>
     <tr class="project-cell visible">
       <td style="padding: 0 1px 1px 0;">
-        <img src="../../assets/images/Dialogue-actors/full/dialogue-actors-3-full.jpg" alt="famous.jpg" title="famous.jpg" width="1069" height="867" loading="lazy" decoding="async" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(2)">
-      </td>
-    </tr>
-    <tr class="project-cell visible">
-      <td style="padding: 0 1px 1px 0;">
-        <img src="../../assets/images/Dialogue-actors/full/dialogue-actors-4-full.jpg" alt="famous2.jpg" title="famous2.jpg" width="1069" height="867" loading="lazy" decoding="async" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(3)">
+        <img src="../../assets/images/Dialogue-actors/full/dialogue-actors-3-full.jpg" alt="Dialogue (actors) (3)" title="Dialogue (actors)" width="1069" height="867" loading="lazy" decoding="async" style="width: 100%; height: auto; display: block; cursor: pointer;" onclick="openGallery(1)">
       </td>
     </tr>
 
@@ -333,14 +328,13 @@
   </table>
 
 
+  <script src="../../assets/js/sken.js" defer></script>
   <script src="../../assets/js/work.js"></script>
   <script>
     // Gallery functionality
     const galleryImages = [
-      "../../assets/images/Dialogue-actors/full/dialogue-actors-1-full.jpg",
       "../../assets/images/Dialogue-actors/full/dialogue-actors-2-full.jpg",
-      "../../assets/images/Dialogue-actors/full/dialogue-actors-3-full.jpg",
-      "../../assets/images/Dialogue-actors/full/dialogue-actors-4-full.jpg"
+      "../../assets/images/Dialogue-actors/full/dialogue-actors-3-full.jpg"
     ];
     
     let currentImageIndex = 0;
