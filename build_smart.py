@@ -1625,6 +1625,62 @@ def map_project_to_filters(metadata: Dict, master_tags: Dict) -> List[str]:
     
     return filters
 
+def _rotated_overview(versions: Dict, folder: Path, base: str, degrees: float) -> Dict:
+    """Straightened copy of a gallery image for the work list (positive degrees = to the left,
+    counter-clockwise), cropped inside so no corners show. Written to <folder>/overview/<size>/."""
+    import math
+    from PIL import Image
+    out = {}
+    for size in ('full', 'medium'):
+        src_rel = versions.get(size, '')
+        src = Path(os.path.normpath(Path(EN_DIR / 'projects') / src_rel))
+        # the angle is part of the name, so changing overview-rotate:: makes a new file
+        dest = folder / 'overview' / size / f"{base}-overview-r{degrees:g}-{size}.jpg"
+        if not (dest.exists() and dest.stat().st_mtime >= src.stat().st_mtime):
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with Image.open(src) as im:
+                w, h = im.size
+                turned = im.convert('RGB').rotate(degrees, resample=Image.BICUBIC, expand=False)
+                t = math.radians(abs(degrees))
+                dx = math.ceil(h * math.sin(t) / 2) + 1
+                dy = math.ceil(w * math.sin(t) / 2) + 1
+                turned.crop((dx, dy, w - dx, h - dy)).save(dest, 'JPEG', quality=88, optimize=True, progressive=True)
+        out[size] = f"../../assets/images/{folder.name}/overview/{size}/{dest.name}"
+    return out
+
+
+def get_project_overview_image(html_file: Path, metadata: Dict, project_slug: str) -> Optional[str]:
+    """
+    Image for the project's row on the work page, relative to en/work.html.
+
+    By default it is the hero image of the published project page. In the project's
+    Logseq page, `overview-image:: N` uses gallery image N instead (N counts the hero
+    as 1, in page order) and `overview-rotate:: D` straightens it by D degrees
+    (positive = to the left).
+    """
+    pick = None
+    wanted = str(metadata.get('overview-image', '')).strip()
+    if wanted.isdigit():
+        folder = IMAGES_DIR / project_slug.capitalize()
+        versions = find_generated_image_versions(folder, project_slug, int(wanted))
+        if versions:
+            rotate = str(metadata.get('overview-rotate', '')).strip()
+            if rotate and float(rotate) != 0 and not versions['full'].lower().endswith('.gif'):
+                versions = _rotated_overview(versions, folder, f"{project_slug}-{wanted}", float(rotate))
+            pick = versions.get('full') or versions.get('medium')
+        else:
+            print(f"  ⚠ overview-image:: {wanted} not found for {project_slug}, using the hero image")
+    if not pick:
+        page = html_file.read_text(encoding='utf-8')
+        hero = re.search(r'<div class="hero-image"[^>]*>\s*<img src="([^"]+)"', page)
+        if hero:
+            pick = hero.group(1)
+    if not pick:
+        return get_project_preview_image(project_slug)
+    # paths in project pages are relative to <lang>/projects/, the work page is one level up
+    return pick[3:] if pick.startswith('../../') else pick
+
+
 def get_project_preview_image(project_slug: str) -> Optional[str]:
     """
     Find preview/hero image for a project.
@@ -1936,8 +1992,8 @@ def generate_work_html():
         # Join with comma
         type_display = ', '.join(display_parts) if display_parts else 'Project'
         
-        # Get preview image
-        preview_image = get_project_preview_image(project_slug)
+        # Image for the work list: the page's hero, or overview-image:: if set
+        preview_image = get_project_overview_image(html_file, metadata, project_slug)
         
         # Determine symbol class
         symbol_class = 'solo' if 'solo' in filters else 'group'

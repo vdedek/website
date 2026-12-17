@@ -690,6 +690,38 @@ body.work-page {
   color: inherit;
 }
 
+/* Desktop work list: each project shows its overview photo (hero, or overview-image::)
+   uncropped at the full width of the cell, no frame. Mobile keeps its own rules below. */
+@media (min-width: 769px) {
+  .project-cell td {
+    padding: 14px 14px 30px;
+  }
+
+  .project-link {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .project-header {
+    margin-bottom: 0;
+  }
+
+  .project-preview {
+    max-height: none;
+    overflow: visible;
+    transition: none;
+    margin-top: 14px;
+  }
+
+  .project-preview img {
+    display: block;
+    max-width: none;
+    width: 100%;
+    height: auto;
+    border: 0;
+  }
+}
+
 /* Mobile Styles */
 @media (max-width: 768px) {
   body.work-page {
