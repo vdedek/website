@@ -12,8 +12,6 @@ audio-url-cz:: Listen here (CZ) | https://soundcloud.com/viktor-dedek-106155248/
 link:: [Roman Štětina a Viktor Dedek: Měňavec | Faculty of Fine Arts, University of Ostrava](https://fu.osu.cz/33785/roman-stetina-a-viktor-dedek-menavec/)
 tag:: #installation #object #audio #voice #gaming #narrative #player #transformation #collaboration
 featured:: yes
-overview-image:: 9
-overview-rotate:: 0.6
 
 -
 - ![Měňavec, lettering on the gallery glass](../assets/menavec-gafu-01.jpg)
