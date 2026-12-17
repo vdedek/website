@@ -3,6 +3,9 @@
 /assets/images/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/assets/sken/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /assets/gif_intro/*
   Cache-Control: public, max-age=604800
 

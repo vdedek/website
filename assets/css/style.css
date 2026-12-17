@@ -1682,8 +1682,9 @@ html[lang="cs"] .read-more-section[open] > .read-more-tab .read-more-text::after
 }
 
 /* Point-cloud scan over the hero photo (assets/js/sken.js); the photo stays underneath as the still */
-.hero-image.has-scan { position: relative; cursor: grab; }
+.has-scan { position: relative; }
+.hero-image.has-scan { cursor: grab; }
 .hero-image.has-scan:hover { opacity: 1; }
-.hero-image.has-scan:active { cursor: grabbing; }
+.has-scan .hero-scan:active { cursor: grabbing; }
 .hero-scan { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .5s; touch-action: pan-y; }
 .hero-scan.ready { opacity: 1; }

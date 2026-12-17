@@ -1,5 +1,5 @@
 // A point-cloud scan in place of a project's hero photo (first used for Dialog (herci)).
-// <canvas class="hero-scan" data-src="….bin.gz"> sits over the hero <img>, which stays as the still and the fallback.
+// <canvas class="hero-scan" data-src="….bin.gz"> sits over the hero <img> (or the still in the work list), which stays as the still and the fallback.
 // The view turns a little as the page scrolls and can be dragged sideways. It draws only when the view changes.
 (() => {
   const INK = [0.08, 0.075, 0.07], BG = [0xe8 / 255, 0xe5 / 255, 0xde / 255];
@@ -74,10 +74,14 @@
     addEventListener('scroll', ask, { passive: true });
     addEventListener('resize', () => { size(); ask(); });
     new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) ask(); }).observe(cv);
-    cv.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; });
+    let moved = 0;
+    cv.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; moved = 0; });
     addEventListener('pointerup', () => { dragging = false; });
+    // in the work list the scan sits inside a link: a drag turns the scene, only a plain click opens the work
+    cv.addEventListener('click', e => { if (moved > 4) { e.preventDefault(); e.stopPropagation(); } }, true);
+    (cv.closest('a') || cv).addEventListener('dragstart', e => { if (dragging) e.preventDefault(); });   // the link itself would start a drag
     addEventListener('pointercancel', () => { dragging = false; });
-    addEventListener('pointermove', e => { if (!dragging) return; drag += (e.clientX - lastX) * 0.004; lastX = e.clientX; ask(); });
+    addEventListener('pointermove', e => { if (!dragging) return; moved += Math.abs(e.clientX - lastX); drag += (e.clientX - lastX) * 0.004; lastX = e.clientX; ask(); });
   }
 
   const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } }, { rootMargin: '300px' });

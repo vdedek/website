@@ -1685,7 +1685,7 @@ def get_project_overview_image(html_file: Path, metadata: Dict, project_slug: st
             print(f"  ⚠ overview-image:: {wanted} not found for {project_slug}, using the hero image")
     if not pick:
         page = html_file.read_text(encoding='utf-8')
-        hero = re.search(r'<div class="hero-image"[^>]*>\s*<img src="([^"]+)"', page)
+        hero = re.search(r'<div class="hero-image[^"]*"[^>]*>\s*<img src="([^"]+)"', page)
         if hero:
             pick = hero.group(1)
     if not pick:
@@ -2018,6 +2018,7 @@ def generate_work_html():
             'type_display': type_display,
             'filters': filters,
             'preview_image': preview_image,
+            'scan': (metadata.get('hero-scan') or '').strip(),
             'symbol_class': symbol_class
         })
         
@@ -2058,8 +2059,11 @@ def generate_work_html():
             # Build preview image HTML
             preview_html = ''
             if proj['preview_image']:
-                preview_html = f'''              <div class="project-preview">
-                <img src="{proj['preview_image']}" alt="{proj['name']} preview">
+                scan_html = (f'''
+                <canvas class="hero-scan" data-src="../assets/sken/{proj['scan']}.bin.gz" aria-hidden="true"></canvas>'''
+                             if proj.get('scan') else '')
+                preview_html = f'''              <div class="project-preview{' has-scan' if scan_html else ''}">
+                <img src="{proj['preview_image']}" alt="{proj['name']} preview">{scan_html}
               </div>
 '''
             
@@ -2097,6 +2101,11 @@ def generate_work_html():
     replacement = r'\1\n' + projects_html + r'  \2'
     
     html = re.sub(pattern, replacement, html, flags=re.DOTALL)
+    # the scan viewer, when a project shows its scan in the list
+    html = html.replace('  <script src="../assets/js/sken.js" defer></script>\n', '')
+    if any(p.get('scan') for p in projects_data):
+        html = html.replace('<script src="../assets/js/work.js"></script>',
+                            '<script src="../assets/js/sken.js" defer></script>\n  <script src="../assets/js/work.js"></script>', 1)
     
     # Write output
     output_file = EN_DIR / 'work.html'
